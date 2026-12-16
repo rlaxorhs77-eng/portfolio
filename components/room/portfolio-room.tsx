@@ -19,12 +19,14 @@ export function PortfolioRoom() {
   const selected = useRef({ persona, season });
   const pausedByVisitor = useRef(false);
   const wasVisible = useRef(true);
+  const [interactive, setInteractive] = useState(false);
   const [entered, setEntered] = useState(false);
   const [state, setState] = useState<State>("preview");
   const [view, setView] = useState<RoomView>("room");
   const [near, setNear] = useState<Exhibit | null>(null);
   const [mediaError, setMediaError] = useState(false);
   const weather = seasons.find((s) => s.id === season)!;
+  useEffect(() => setInteractive(true), []);
   useEffect(() => {
     selected.current.persona = persona;
     controls.current?.setPersona(persona);
@@ -131,7 +133,13 @@ export function PortfolioRoom() {
     <div className="room-game" id="방체험">
       <div className="room-personas" role="group" aria-label="플레이할 캐릭터">
         {personas.map((p) => (
-          <button key={p.id} type="button" aria-pressed={persona === p.id} onClick={() => setPersona(p.id)}>
+          <button
+            key={p.id}
+            type="button"
+            disabled={!interactive}
+            aria-pressed={persona === p.id}
+            onClick={() => setPersona(p.id)}
+          >
             <img src={p.image} alt="" width="52" height="58" loading="lazy" />
             <span>
               <strong>{p.animal}</strong>
@@ -197,7 +205,7 @@ export function PortfolioRoom() {
           onError={() => setMediaError(true)}
         />
         {(state === "preview" || state === "loading") && (
-          <button type="button" className="room-enter" disabled={entered} onClick={enter}>
+          <button type="button" className="room-enter" disabled={!interactive || entered} onClick={enter}>
             {state === "loading" ? "방을 여는 중…" : "방에 들어가기"} <span aria-hidden="true">›</span>
           </button>
         )}

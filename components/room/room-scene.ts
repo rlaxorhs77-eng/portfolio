@@ -126,7 +126,7 @@ export async function createRoom(
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.8));
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  renderer.shadowMap.type = T.PCFShadowMap;
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
