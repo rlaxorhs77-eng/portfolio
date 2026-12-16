@@ -71,7 +71,7 @@ export function seasonMotion(room: T.Object3D, sun: T.DirectionalLight, ambient:
     });
     props.drifting.forEach(({ node, origin }, i) => {
       const falling = (t + i * (active === "Spring" ? 0.127 : 0.191)) % 1;
-      const span = active === "Spring" ? 0.59 : active === "Autumn" ? 0.29 : 0.16;
+      const span = active === "Spring" ? 0.59 : active === "Autumn" ? 0.115 : 0.16;
       node.visible = !reduced && falling < span && (active !== "Summer" || (t > 0.42 && t < 0.7));
       if (!node.visible) return;
       const f = falling / span;
