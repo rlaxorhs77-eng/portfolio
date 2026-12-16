@@ -2,9 +2,19 @@
 // Only cases with strong, personally attributable commit evidence are selected.
 // New-DB reproduction results are not presented as completed live cutover.
 export const troubleshooting = {
-  description: "커밋과 검증 기록이 남아 있는 네 가지 사례입니다. 증상에서 출발해 원인을 좁히고, 수정 뒤 무엇을 다시 확인했는지 정리했습니다.",
+  description: "커밋과 검증 기록이 남아 있는 사례입니다. 증상에서 출발해 원인을 좁히고, 수정 뒤 무엇을 다시 확인했는지 정리했습니다.",
   labels: { problem: "문제", cause: "원인", action: "조치", result: "검증" },
   cases: [
+    {
+      id: "report-access",
+      area: "관제 웹 · 접근 제어",
+      title: "로그인 없이 열리던 주간보고서의 접근 권한을 바로잡았습니다",
+      problem: "로그인을 거치지 않은 상태에서도 주간보고서 화면이 열렸습니다.",
+      cause: "메인 화면의 로그인 확인이 독립된 검증 화면에는 적용되지 않았습니다. 보고서를 제공하는 서버에서도 사용자의 담당 업무를 확인할 필요가 있었습니다.",
+      action: "내부 페이지 7곳에서 로그인 여부를 확인하도록 수정했습니다. 이어 서버 API 3곳에서도 사용자의 세션과 소속 기관의 업무 권한을 확인한 뒤 자료를 보내도록 변경했습니다.",
+      result: "안전관리비와 보조금 검증을 맡는 기관별로 열람 범위를 나눴습니다. 권한이 없는 계정의 요청을 거부하는 동작을 회귀 테스트에 포함했습니다.",
+      evidence: "2026.08.27–28 · c5514f90 · 963dc9cf",
+    },
     {
       id: "global-threshold-rls",
       area: "DB · 권한 경계",

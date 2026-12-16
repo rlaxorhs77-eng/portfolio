@@ -2,8 +2,12 @@ export const about = {
   title: "다른 분야에서 배운 것을, 하나의 제품으로",
   // 학력·교육 기간과 시간: TASK_P2_restyle.md §3(직접 입력), TASK_P1_scaffold.md §6.
   education: [
-    { label: "학력", name: "전남대학교 경제학부", detail: "학사", period: "2019.03–2026.02" },
+    { label: "학력", name: "전남대학교 경제학부", detail: "학사 졸업 · 철학과 부전공", period: "2019.03–2026.02" },
     { label: "교육", name: "스마트인재개발원", detail: "엣지 AI 기반 헬스케어 서비스 개발자 과정", period: "2026.03.24–2026.10.06", hours: "1,040시간" },
+  ],
+  credentials: [
+    { name: "유통관리사 3급", detail: "대한상공회의소", date: "2024.12 취득" },
+    { name: "G-TELP Level 2 · 65점", detail: "한국지텔프", date: "2025.06 응시" },
   ],
   essays: [
     {

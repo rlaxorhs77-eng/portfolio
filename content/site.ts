@@ -4,13 +4,13 @@ export const ORG_REPO_URL = "https://github.com/VitAlGuard-jodal/vitalguard-joda
 
 export const site = {
   name: "김태곤",
-  title: "김태곤 | IoT · 임베디드 풀스택 개발자",
-  description: "김태곤의 포트폴리오. VitAlGuard에서 맡은 DB 설계, GasPod와 AED-alert, 태블릿 요구정의·검수, 워치 낙상 ML 학습·검증을 소개합니다.",
+  title: "김태곤 | IoT·AI 개발과 서비스 기획",
+  description: "김태곤이 맡은 VitAlGuard의 HyperCLOVA X 챗봇, 관제 웹 접근 제어, 현장 장치와 수익모델 설계, 농넷 농산물 가격예측 분석을 확인할 수 있습니다.",
   github: "https://github.com/rlaxorhs77-eng",
   githubLabel: "@rlaxorhs77-eng",
   email: "rlaxorhs77@gmail.com",
-  // 사이트 기준일·푸터 연도: TASK_P1_scaffold.md §9 H-2·§6.
-  asOf: "2026-10-08",
+  // 사이트 콘텐츠 기준일. 개별 프로젝트의 측정·검증일은 각 사례에 표시한다.
+  asOf: "2026-12-16",
   asOfLabel: "내용 기준일",
   copyright: "© 2026 김태곤",
   fontStylesheet: "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-gov-dynamic-subset.min.css",
@@ -25,6 +25,7 @@ export const attributionLabels = {
 
 export const navigation = [
   { label: "소개", href: "#요약" },
+  { label: "AI·기획", href: "#AI기획" },
   { label: "기술 스택", href: "#기술스택" },
   { label: "경험", href: "#이력" },
   { label: "프로젝트", href: "#프로젝트" },

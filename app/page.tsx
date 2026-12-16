@@ -17,6 +17,7 @@ import { RoleDetail } from "@/components/role-detail";
 import { VideoPlayer } from "@/components/video-player";
 import { Troubleshooting } from "@/components/troubleshooting";
 import { SkillStack } from "@/components/skill-stack";
+import { ProjectStudies } from "@/components/project-studies";
 import { UiIcon, type IconName } from "@/components/ui-icon";
 
 function Chapter({ id, title, description, icon, children }: { id: string; title: string; description?: string; icon: IconName; children: ReactNode }) {
@@ -52,13 +53,13 @@ export default function Home() {
       <section id="요약" className="portfolio-hero document-section" aria-labelledby="hero-title">
         <div className="container hero-layout">
           <div className="hero-intro" data-reveal>
-            <p className="hero-kicker">IoT · 임베디드 풀스택 개발자</p>
-            <h1 id="hero-title">현장부터 데이터까지,<br /><strong>김태곤</strong>입니다.</h1>
-            <p className="hero-description">장치를 만들고, 데이터를 설계하고, 모델을 검증합니다.<br />현장에서 시작한 문제를 실제 동작하는 결과로 연결합니다.</p>
+            <p className="hero-kicker">IoT · 임베디드 풀스택 · AI 서비스 기획</p>
+            <h1 id="hero-title">현장 데이터를 다루는 개발자<br /><strong>김태곤</strong>입니다.</h1>
+            <p className="hero-description">VitAlGuard의 가스 측정 장치와 데이터베이스를 설계했습니다. 현장 관리자를 위한 챗봇을 만들고, 이 서비스를 누가 어떤 예산으로 구매할지도 조사했습니다.</p>
             <div className="hero-actions">
-              <a className="primary-action" href="#프로젝트">프로젝트 보기<UiIcon name="arrow" /></a>
+              <a className="primary-action" href="#AI기획">AI·사업 기획 사례 보기<UiIcon name="arrow" /></a>
               <a className="social-button" href={site.github} target="_blank" rel="noopener noreferrer"><UiIcon name="github" />GitHub</a>
-              <a className="social-button" href={video.youtube} target="_blank" rel="noopener noreferrer"><UiIcon name="youtube" />YouTube</a>
+              <a className="social-button" href="#프로젝트"><UiIcon name="cpu" />개발 프로젝트</a>
             </div>
           </div>
           <figure className="hero-work" data-reveal>
@@ -67,27 +68,37 @@ export default function Home() {
           </figure>
         </div>
         <div className="container hero-bottom" id="소개">
-          <p>경제학에서 시작해 <strong>현장 장치, 데이터베이스, 온디바이스 ML</strong>을 함께 다루고 있습니다.</p>
+          <p>조달청 공공조달데이터·AI 활용 창업경진대회에서 <strong>VitAlGuard 팀이 아이디어 기획 부문 대상</strong>을 받았습니다. 저는 시장조사와 사업계획서, 발표자료를 맡았습니다.</p>
           <details className="about-more"><summary>제가 일하는 방식<UiIcon name="chevron" /></summary><div className="essays">{about.essays.map(essay => <article key={essay.title}><h3>{essay.title}</h3>{essay.paragraphs.map(p => <p key={p}>{p}</p>)}</article>)}</div></details>
         </div>
       </section>
 
-      <Chapter id="기술스택" title="기술 스택" icon="cpu" description="이름을 나열하기보다, 실제로 어떻게 사용했는지 정리했습니다.">
+      <Chapter id="AI기획" title="AI 서비스와 사업 기획" icon="briefcase">
+        <ProjectStudies />
+      </Chapter>
+
+      <Chapter id="기술스택" title="기술 스택" icon="cpu">
         <SkillStack />
       </Chapter>
 
-      <Chapter id="이력" title="경험과 교육" icon="briefcase" description="배운 것을 만들고, 만든 것을 현장에서 검증해 온 과정입니다.">
+      <Chapter id="이력" title="경험과 교육" icon="briefcase">
         <div className="experience-layout">
           <ol className="experience-timeline" id="타임라인">
+            <li><span className="timeline-symbol"><UiIcon name="activity" /></span><div><p className="experience-date">2026.11</p><h3>우나보 (UnaVo)</h3><p className="experience-role">현대차 앱 공모전</p><p>두 생성형 AI가 같은 코드를 검토하고 의견이 갈린 네 건을 대조했습니다. 방을 나가는 동안 요청이 처리되는 경우를 확인해, 한 모델이 삭제를 제안한 사용자 확인 절차를 유지했습니다.</p></div></li>
+            <li><span className="timeline-symbol"><UiIcon name="python" /></span><div><p className="experience-date">2026.10</p><h3>농넷 가격예측 해커톤</h3><p>농산물 다섯 품목의 도매가격 예측 오차를 품목과 기간별로 분석했습니다.</p><a className="inline-action" href="#농넷">분석 결과 보기<UiIcon name="arrow" /></a></div></li>
             <li><span className="timeline-symbol"><UiIcon name="briefcase" /></span><div><p className="experience-date">2026.06 - 2026.10</p><h3>VitAlGuard</h3><p className="experience-role">산업현장 안전관리 프로젝트</p><p>DB 설계, 현장 하드웨어 제작, 태블릿 요구정의·검수, 워치 ML을 담당했습니다.</p><a className="inline-action" href="#프로젝트">프로젝트 보기<UiIcon name="arrow" /></a></div></li>
             <li><span className="timeline-symbol"><UiIcon name="school" /></span><div><p className="experience-date">2026.03.24 - 2026.10.06</p><h3>스마트인재개발원</h3><p className="experience-role">엣지 AI 기반 헬스케어 서비스 개발자 과정</p><p>1,040시간 교육 수료. 데이터, 장치, 앱을 연결하는 프로젝트를 진행했습니다.</p></div></li>
-            <li><span className="timeline-symbol"><UiIcon name="school" /></span><div><p className="experience-date">2019.03 - 2026.02</p><h3>전남대학교 경제학부</h3><p className="experience-role">학사</p><p>경제학을 전공하며 컴퓨터공학, 조소학, 심리학, 경영학 수업을 함께 들었습니다.</p></div></li>
+            <li><span className="timeline-symbol"><UiIcon name="school" /></span><div><p className="experience-date">2019.03 - 2026.02</p><h3>전남대학교 경제학부</h3><p className="experience-role">{about.education[0].detail}</p><p>경제학을 전공하며 컴퓨터공학, 조소학, 심리학, 경영학 수업을 함께 들었습니다.</p></div></li>
           </ol>
           <aside className="recognition">
             <h3><UiIcon name="trophy" />수상과 발표</h3>
-            <article><p className="experience-date">2026.08.03</p><h4>대상 <span>조달청장상</span></h4><p>공공조달데이터·AI 활용 창업경진대회</p><span className="scope-note">VitAlGuard 팀 성과</span></article>
+            <article><p className="experience-date">2026.08.03</p><h4>대상 <span>조달청장상</span></h4><p>공공조달데이터·AI 활용 창업경진대회</p><span className="scope-note">아이디어 기획 부문 · VitAlGuard 팀 수상</span></article>
             <article><p className="experience-date">2026.09.30</p><h4>범정부 통합본선 발표</h4><p>공공데이터 활용 창업경진대회 아이디어 부문</p><span className="scope-note">조달청 추천 · 왕중왕전 미진출</span></article>
             <details className="evidence-disclosure"><summary>수상·발표 증빙<UiIcon name="chevron" /></summary><ImageGallery images={hero.awards} className="award-gallery" /></details>
+            <div className="credential-list">
+              <h3>자격과 어학</h3>
+              <ul>{about.credentials.map(item => <li key={item.name}><strong>{item.name}</strong><span>{item.detail} · {item.date}</span></li>)}</ul>
+            </div>
           </aside>
         </div>
       </Chapter>
@@ -104,7 +115,7 @@ export default function Home() {
             <a href="#영상" className="inline-action"><UiIcon name="youtube" />시연 영상 보기<UiIcon name="arrow" /></a>
           </div>
         </article>
-        <div className="project-numbers"><Metrics items={hero.metrics} prominent /><p className="scope-note">DB 수치는 신규 스키마 설계·검증 기준이며, 라이브 전환은 대기 중입니다. {commitCopy.resume}</p></div>
+        <div className="project-numbers"><Metrics items={hero.metrics} prominent /><p className="scope-note">DB 수치는 2026년 9월 신규 스키마 검증 기준입니다. {commitCopy.resume}</p></div>
         <div id="역할" className="contribution-section">
           <h3>제가 맡은 일</h3>
           <div className="contribution-grid">{roles.map((role,index) => <details className="contribution" key={role.id}>

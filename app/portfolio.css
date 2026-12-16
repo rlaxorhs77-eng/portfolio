@@ -187,6 +187,36 @@
 .contact-socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 .portfolio-footer .container { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
 .portfolio-footer a { text-decoration: underline; text-underline-offset: 4px; }
+
+.study-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.work-study, .forecast-study { min-width: 0; padding: clamp(22px, 3vw, 36px); background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+.work-study { display: flex; flex-direction: column; gap: 15px; }
+.study-context { color: var(--accent); font-size: 13px; font-weight: 650; }
+.work-study h3, .forecast-study h3 { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.45; letter-spacing: -.035em; word-break: keep-all; }
+.work-study > p:not(.study-context), .forecast-study p:not(.study-context) { font-size: 15px; line-height: 1.8; color: var(--muted); }
+.study-exhibit { margin: 4px 0 3px; }
+.study-exhibit .image-grid { display: block; margin: 0; }
+.study-exhibit .image-figure > a { display: grid; place-items: center; height: clamp(200px, 19vw, 248px); border-radius: 10px; padding: 10px; background: var(--surface); }
+.study-exhibit .image-figure img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; aspect-ratio: auto; }
+.study-exhibit .image-figure figcaption { font-size: 12px; }
+.forecast-study { display: grid; grid-template-columns: 1fr minmax(250px, .86fr); gap: 18px 48px; align-items: start; margin-top: 24px; scroll-margin-top: 110px; }
+.forecast-study h3 { margin: 10px 0; }
+.forecast-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.forecast-table caption { text-align: left; font-size: 14px; font-weight: 650; margin-bottom: 9px; }
+.forecast-table th, .forecast-table td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+.forecast-table thead { background: var(--surface); }
+.forecast-table th:first-child { text-align: left; }
+.forecast-table tbody th { font-weight: 500; }
+.forecast-study .forecast-note { grid-column: 1 / -1; font-size: 13px; padding-top: 12px; border-top: 1px solid var(--line); }
+.study-pdf { margin-top: 15px; }
+.credential-list { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+.credential-list h3 { font-size: 17px; margin-bottom: 12px; }
+.credential-list ul { list-style: none; display: grid; gap: 10px; }
+.credential-list li strong, .credential-list li span { display: block; }
+.credential-list li strong { font-size: 15px; }
+.credential-list li span { margin-top: 2px; color: var(--muted); font-size: 13px; }
+.portfolio-main #AI기획 { background: #f2f4ef; }
+
 @media (prefers-reduced-motion: no-preference) {
   .portfolio-page .primary-action, .portfolio-page .social-button { transition: transform 180ms var(--motion-ease), background-color 180ms; }
   .portfolio-page summary .icon-chevron { transition: transform 180ms var(--motion-ease); }
@@ -201,12 +231,16 @@
   .project-brief { padding: 26px; }
 }
 @media (max-width: 900px) {
+  .study-pair, .forecast-study { grid-template-columns: minmax(0, 1fr); }
+  .study-exhibit .image-figure > a { height: auto; min-height: 140px; }
+  .study-exhibit .image-figure img { max-height: 220px; }
+
   .portfolio-page .container { padding-left: 24px; padding-right: 58px; }
   .portfolio-page .header-inner { padding-inline: 24px; min-height: 60px; flex-wrap: wrap; gap: 0 16px; }
   .portfolio-page .brand { min-height: 56px; }
   .portfolio-page .brand .brand-name { display: inline; }
   .portfolio-page .site-header nav { width: 100%; order: 3; }
-  .portfolio-page .site-header nav ul { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0; }
+  .portfolio-page .site-header nav ul { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 0; }
   .portfolio-page .site-header nav a { padding-block: 9px; min-height: 42px; }
   .hero-layout { grid-template-columns: 1fr; gap: 32px; }
   .hero-work { max-width: 540px; transform: none; }
@@ -228,6 +262,10 @@
   .portfolio-page .hero-bottom { margin-top: 34px; }
 }
 @media (max-width: 540px) {
+  .portfolio-page .site-header nav a { font-size: 12px; }
+  .work-study, .forecast-study { padding: 17px; }
+  .forecast-table th, .forecast-table td { padding-inline: 5px; }
+
   .portfolio-page .container { padding-left: 20px; padding-right: 51px; }
   .portfolio-main .document-section { padding-block: 50px; }
   .portfolio-main .portfolio-hero { padding-block: 32px; }

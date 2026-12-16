@@ -12,6 +12,9 @@ const groups: readonly { id: string; name: string; description: string; items: r
     { icon: "espressif", name: "ESP32", detail: "펌웨어 · OTA" },
     { icon: "raspberrypi", name: "Raspberry Pi", detail: "GPIO · 경광등 제어" },
   ] },
+  { id: "llm", name: "생성형 AI", description: "현장 질의응답과 답변 근거 확인", items: [
+    { icon: "microphone", name: "HyperCLOVA X", detail: "현장 정보 · 법령 설명 챗봇" },
+  ] },
   { id: "ml", name: "온디바이스 ML", description: "학습과 검증, 추론 모듈 전달", items: [
     { icon: "python", name: "Python", detail: "모델 학습 · 검증" },
     { icon: "swift", name: "Swift / Core ML", detail: "모델 변환 · 판정 모듈" },

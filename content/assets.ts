@@ -8,6 +8,8 @@ import { dashboardContribution } from "./commits";
 // DB SVG는 P1에서 작성한 설명용 도식이다. 관계·방어 원문: content-inventory.md:114-131,254-255.
 // P3에서 DB SVG 하단의 원문 참조·저장소 출처 주석을 제거하고, RLS 설명은 행 접근 제어 문장으로 정리했다.
 export const assets = {
+  revenueProposal: { src: "/img/work/revenue-proposal.webp", width: 503, height: 203, alt: "시공사용 장비 임대·관제 월 요금과 발주기관용 검증 서비스 연간 구독을 나란히 제안한 발표자료", caption: "통합본선 발표자료 19쪽 · 수익모델 발췌", attribution: "self" },
+  lawChat: { src: "/img/work/law-chat.webp", width: 411, height: 213, alt: "실내 온도·습도 조절에 관한 제560조를 설명해 달라는 질문과 챗봇 답변", caption: "현장 어시스턴트 · 법령 질의 시연 발췌", attribution: "self" },
   logo: { src: "/img/brand/vitalguard-dark.svg", width: 1024, height: 1024, alt: "방패와 심전도를 결합한 VitAlGuard 로고", caption: "VitAlGuard · 팀 로고", attribution: "team" },
   webOverview: { src: "/img/web/control-overview.webp", width: 1511, height: 812, alt: "현장 상태와 CCTV 관제 영역을 함께 보여 주는 관제 웹", caption: `관제 웹 · 실시간 현장 관제 — ${dashboardContribution.scope}`, attribution: "teammate", attributionLabel: dashboardContribution.screenLabel },
   webWorkers: { src: "/img/web/worker-monitoring.webp", width: 1511, height: 812, alt: "작업자 식별 정보가 마스킹된 생체 신호와 전송 상태 목록", caption: `관제 웹 · 작업자 모니터링 — ${dashboardContribution.scope}`, attribution: "teammate", attributionLabel: dashboardContribution.screenLabel },

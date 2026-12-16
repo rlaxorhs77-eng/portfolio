@@ -9,6 +9,15 @@ export type Credit = Readonly<{
 
 export const credits = [
   {
+    id: "project-studies", category: "사업 기획·챗봇 시연 및 프로젝트 PDF",
+    files: ["public/img/work/revenue-proposal.webp", "public/img/work/law-chat.webp", "public/files/kim-taegon-projects.pdf"],
+    source: "김태곤 · VitAlGuard 본선 발표자료와 현장 어시스턴트 시연, 농넷 자체 평가표",
+    sourceUrl: "", channel: "직접 작성한 자료에서 발췌", received: "2026-12-16",
+    license: "문서 김태곤 · 프로젝트 화면 팀 VitAlGuard", licenseUrl: "",
+    notice: "포트폴리오 게재", changes: "발표 슬라이드와 시연 화면 일부를 잘라 WebP로 변환",
+    ai: "별도 허락 없는 재배포 권한을 부여하지 않음", check: "공개 부분 육안 확인", privateSource: false,
+  },
+  {
     "id": "font",
     "category": "Pretendard GOV",
     "files": [

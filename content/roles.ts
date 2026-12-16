@@ -46,6 +46,11 @@ export const roles = [
         result: "재현된 결함 12건을 수정했고, 신규 스키마의 마이그레이션 101개를 확인했습니다.",
         // 출처: content-inventory.md:250-251,256,261
       },
+      {
+        title: "관제 서버와 DB 사이의 연결을 암호화했습니다",
+        paragraphs: ["PostgreSQL이 TLS 접속을 허용해도 앱이 평문으로 접속할 수 있었습니다. 관제 서버의 DB 연결에 TLS를 적용하고 실제 연결 상태를 확인했습니다."],
+        result: "당시 확인한 범위는 서버와 DB 사이의 전송 암호화였습니다. 서버 인증서 검증은 후속 과제로 기록했습니다.",
+      },
       dbCutover,
     ],
     paths: ["db/erd-vitalguard2/", "db/audit/", "db/integrated/"],

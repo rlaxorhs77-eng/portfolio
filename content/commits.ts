@@ -24,7 +24,7 @@ export const commitCopy = {
     value: String(c.total),
     label: `조직 레포 커밋 · ${c.first.slice(0, 7).replace("-", ".")}–${c.last.slice(5, 7)} · 전 브랜치`,
   },
-  resume: `조직 레포 기여: 커밋 ${c.total}건(전 브랜치) · main ${c.mainTotal}건 · 담당하지 않은 구 iPhone·Apple Watch 앱 관련 커밋 제외`,
+  resume: `10월 8일 기준 제 커밋은 전체 브랜치 ${c.total}건, main 브랜치 ${c.mainTotal}건입니다. 구 iPhone·Apple Watch 앱 관련 커밋은 집계에서 제외했습니다.`,
   roles: {
     db: `커밋 근거 — 관제 웹·서버 ${c.dashboard}건 · db/ ${c.db}건 (${c.first.slice(0, 7)} ~ ${c.last.slice(5, 7)}). 경로별 집계는 중복될 수 있습니다`,
     hardware: `커밋 근거 — Final_GasPod ${c.gaspod.count}건 · hardware/ ${c.hardware}건 (${c.gaspod.first.slice(0, 7)} ~ ${c.gaspod.last.slice(5, 7)}). 펌웨어·회로·케이스는 실물 작업이 대부분이라 커밋 수는 적다`,
@@ -36,8 +36,8 @@ export const commitCopy = {
 
 // TASK_P5c §1–2: contribution scope from the supplied commit-title summary.
 export const dashboardContribution = {
-  scope: "화면·API 구현은 팀원 담당 / 신 DB 연동·판정 SQL·크론·테스트는 내 담당",
-  statement: "관제 웹·서버 — 화면·API 구현은 팀원 담당 / 신 DB 연동·판정 SQL·크론·테스트는 내 담당",
+  scope: "기본 관제 화면·API는 팀원 담당 / 챗봇·검증 화면 권한·신 DB 연동·판정 SQL·크론·테스트는 내 담당",
+  statement: "관제 웹의 기본 화면과 API는 팀원이 구현했습니다. 저는 챗봇, 검증 화면·API의 접근 제어, 신 DB 연동, 판정 SQL과 정기 작업 및 테스트를 맡았습니다",
   screenLabel: "화면 · 팀원 담당",
 } as const;
 

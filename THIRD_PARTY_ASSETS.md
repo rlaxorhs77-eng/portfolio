@@ -52,3 +52,9 @@ Pretendard 및 21st.dev 조건은 2026-10-08 제공된 조사와 작업 지시�
 - 출처·해시: 작업기록/qa/p7/icon-sources.json. 위 초기 '외부 아이콘 세트 미사용' 문구는 P5 시점 기록이며 현재는 신규 두 세트가 추가됨.
 - 21st MCP: Proximity Sidebar / Scroll Spy 검색·공개 미리보기 참고. 원 컴포넌트 소스 코드 복사·구매 없음. https://21st.dev/@amitgajare2/components/proximity-sidebar
 - 구조도: Archify의 노드 관계를 보존하며 공통 입력선과 좌우 열로 재배치. 독립 뷰어는 인라인 SVG에서 생성한 자체 한국어 확대/축소 UI로 교체했고 외부 네트워크 요청 없음. 기존 LICENSE 고지는 남김.
+
+
+## 2026-12-16 프로젝트 사례
+
+- `public/img/work/revenue-proposal.webp` 및 `law-chat.webp`는 김태곤이 제작한 VitAlGuard 통합본선 발표자료와 챗봇 시연 화면에서 해당 부분을 발췌했다.
+- `public/files/kim-taegon-projects.pdf`는 김태곤의 사업 기획, 챗봇, 농넷 가격예측 자체 평가를 정리한 3쪽 문서다. VitAlGuard 화면은 팀 프로젝트의 포트폴리오 게재 범위로 사용한다.
