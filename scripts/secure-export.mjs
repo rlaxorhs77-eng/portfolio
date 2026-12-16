@@ -27,8 +27,9 @@ for (const file of (await walk(root)).filter(file => file.endsWith(".html"))) {
     "script-src-attr 'none'",
     "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
     "font-src 'self' https://cdn.jsdelivr.net",
-    "img-src 'self' data:",
-    "connect-src 'self'",
+    // The room model embeds its TV still. Three.js decodes it with a temporary object URL.
+    "img-src 'self' data: blob:",
+    "connect-src 'self' blob:",
     "frame-src https://www.youtube-nocookie.com https://www.youtube.com",
     "base-uri 'self'",
     "object-src 'none'",

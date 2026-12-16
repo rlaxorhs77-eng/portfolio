@@ -21,7 +21,7 @@ export const roles = [
   {
     id: "db",
     title: "DB 설계",
-    summary: "데이터를 쌓는 구조에서, 근거를 지키는 구조로.",
+    summary: "관제 데이터의 현장별 열람 범위와 변경 이력을 설계했습니다.",
     scope: `담당 범위 — 신규 스키마·RLS·트리거·마이그레이션 설계와 외부 감사 대응. ${dashboardContribution.statement}`,
     commitEvidence: commitCopy.roles.db,
     owned: "신규 스키마 전체 설계, 법 요건 반영, 외부 감사 대응을 맡았습니다. 조직·현장·장치·증빙을 관계로 연결하고, 수집 항목과 동의 구조를 함께 정리했습니다.",

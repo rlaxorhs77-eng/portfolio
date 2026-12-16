@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { site, SITE_URL } from "@/content/site";
 import "./globals.css";
 import "./portfolio.css";
+import "./room.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

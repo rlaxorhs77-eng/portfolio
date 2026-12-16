@@ -17,6 +17,7 @@ import { RoleDetail } from "@/components/role-detail";
 import { VideoPlayer } from "@/components/video-player";
 import { Troubleshooting } from "@/components/troubleshooting";
 import { SkillStack } from "@/components/skill-stack";
+import { PortfolioRoom } from "@/components/room/portfolio-room";
 import { ProjectStudies } from "@/components/project-studies";
 import { UiIcon, type IconName } from "@/components/ui-icon";
 
@@ -73,6 +74,10 @@ export default function Home() {
         </div>
       </section>
 
+      <Chapter id="작업실" title="태곤의 작업실" icon="tablet">
+        <PortfolioRoom />
+      </Chapter>
+
       <Chapter id="AI기획" title="AI 서비스와 사업 기획" icon="briefcase">
         <ProjectStudies />
       </Chapter>
@@ -128,7 +133,7 @@ export default function Home() {
         <details className="project-document" id="화면"><summary><span><UiIcon name="tablet" />서비스 화면과 제작 장치</span><UiIcon name="chevron" /></summary><div className="project-document-body">{gallery.groups.map(group => <div className="gallery-group" key={group.id}><h4>{group.title}</h4><p className="small muted">{group.scope} · {group.description}</p><ImageGallery images={group.images} compact={"compact" in group && group.compact} /></div>)}</div></details>
       </Chapter>
 
-      <Chapter id="문제해결" title="문제를 풀어낸 기록" icon="activity" description="증상과 원인을 구분하고, 수정한 결과를 다시 확인했습니다."><Troubleshooting /></Chapter>
+      <Chapter id="문제해결" title="문제 해결 기록" icon="activity"><Troubleshooting /></Chapter>
 
       <Chapter id="영상" title="영상으로 보는 VitAlGuard" icon="youtube" description="현장의 장치부터 태블릿과 관제 화면까지, 서비스의 흐름을 담았습니다.">
         <VideoPlayer />
@@ -141,7 +146,7 @@ export default function Home() {
         <details className="project-document"><summary><span>전체 기사·보도자료 보기 <small>{press.length}건</small></span><UiIcon name="chevron" /></summary><div className="project-document-body"><PressCoverage /></div></details>
       </Chapter>
 
-      <Chapter id="연락" title="함께 만들 이야기를 기다립니다." icon="mail" description="프로젝트와 제가 맡은 일에 관해 편하게 연락해 주세요.">
+      <Chapter id="연락" title="연락처" icon="mail">
         <a className="contact-email" href={`mailto:${site.email}`}><UiIcon name="mail" />{site.email}<UiIcon name="external" /></a>
         <div className="contact-socials"><a className="social-button" href={site.github} target="_blank" rel="noopener noreferrer"><UiIcon name="github" />GitHub<UiIcon name="external" /></a><a className="social-button" href={video.youtube} target="_blank" rel="noopener noreferrer"><UiIcon name="youtube" />YouTube<UiIcon name="external" /></a><a className="social-button" href={resume.portfolioSource.href} target="_blank" rel="noopener noreferrer"><UiIcon name="link" />포트폴리오 소스<UiIcon name="external" /></a></div>
       </Chapter>

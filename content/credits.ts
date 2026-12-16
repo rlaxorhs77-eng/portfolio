@@ -9,6 +9,17 @@ export type Credit = Readonly<{
 
 export const credits = [
   {
+    id: "room-art", category: "3D 작업실과 사진첩",
+    files: ["public/room/"], source: "작업실 전용 CAD·3D 모델, VitAlGuard 장치 실물 사진 및 팀 시연 영상",
+    sourceUrl: "", channel: "포트폴리오 작업실", received: "2026-12-16", license: "작업실 모델 및 프로젝트 자료의 저작권은 각 제작자에게 있습니다.", licenseUrl: "",
+    notice: "실물 사진 부분 발췌 · 시연 영상 웹용 인코딩", changes: "장치 사진을 사진첩 비율로 자르고 영상을 경량화", ai: "", check: "렌더 및 재생 검증", privateSource: false,
+  },
+  {
+    id: "threejs", category: "웹 3D 렌더러", files: ["three"], source: "Three.js",
+    sourceUrl: "https://threejs.org/", channel: "npm", received: "2026-12-16", license: "MIT", licenseUrl: "/licenses/three.txt",
+    notice: "저작권 및 라이선스 고지 보존", changes: "방 모델과 동영상 텍스처 렌더링", ai: "", check: "패키지 LICENSE 확인", privateSource: false,
+  },
+  {
     id: "project-studies", category: "사업 기획·챗봇 시연 및 프로젝트 PDF",
     files: ["public/img/work/revenue-proposal.webp", "public/img/work/law-chat.webp", "public/files/kim-taegon-projects.pdf"],
     source: "김태곤 · VitAlGuard 본선 발표자료와 현장 어시스턴트 시연, 농넷 자체 평가표",
@@ -643,6 +654,6 @@ export const creditsCopy = {
     "라이선스",
     "표기"
   ],
-  "unused": "스톡 사진 0 · 일러스트(unDraw 등) 0 · Lottie 0 · 디바이스 목업 이미지 0 · Figma 키트 0. 사이트 이미지로 게시한 AI 생성 이미지 0장.",
+  "unused": "작업실 사진첩에는 팀이 촬영한 장치 사진을, TV에는 VitAlGuard 팀 시연 영상을 사용했습니다.",
   "rights": "프로젝트 이미지·영상·로고는 팀 VitAlGuard의 자산입니다. 외부 아이콘에는 위에 명시한 각 라이선스가 적용됩니다. 포트폴리오 코드와 문서 구조는 김태곤."
 } as const;

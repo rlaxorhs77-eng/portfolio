@@ -58,3 +58,8 @@ Pretendard 및 21st.dev 조건은 2026-10-08 제공된 조사와 작업 지시�
 
 - `public/img/work/revenue-proposal.webp` 및 `law-chat.webp`는 김태곤이 제작한 VitAlGuard 통합본선 발표자료와 챗봇 시연 화면에서 해당 부분을 발췌했다.
 - `public/files/kim-taegon-projects.pdf`는 김태곤의 사업 기획, 챗봇, 농넷 가격예측 자체 평가를 정리한 3쪽 문서다. VitAlGuard 화면은 팀 프로젝트의 포트폴리오 게재 범위로 사용한다.
+
+
+## 3D 작업실
+
+작업실 전용 모델과 캐릭터를 사용한다. 장치 사진은 기존 GasPod와 AED-alert 실물 사진에서 발췌했다. TV에는 기존 팀 시연 영상의 3분 37초 웹용 판본을 재생한다. 웹 렌더러 Three.js의 MIT 고지는 `public/licenses/three.txt`에 있다.

@@ -17,7 +17,7 @@ export function ProjectStudies() {
       <div className="study-pair">
         <article className="work-study">
           <p className="study-context">VitAlGuard · 시장조사와 사업계획서</p>
-          <h3>발주기관과 시공사에 서로 다른 과금 방식을 제안했습니다</h3>
+          <h3>발주기관에는 연간 구독, 시공사에는 장비 임대</h3>
           <div className="study-exhibit">
             <ImageGallery images={[assets.revenueProposal]} />
           </div>
@@ -26,7 +26,7 @@ export function ProjectStudies() {
         </article>
         <article className="work-study">
           <p className="study-context">VitAlGuard · HyperCLOVA X</p>
-          <h3>현장 관리자가 안전 규정을 물으면 답변의 근거를 함께 보여줍니다</h3>
+          <h3>안전 규정에 답하는 현장 챗봇</h3>
           <div className="study-exhibit">
             <ImageGallery images={[assets.lawChat]} />
           </div>
@@ -38,7 +38,7 @@ export function ProjectStudies() {
       <article className="forecast-study" id="농넷">
         <div>
           <p className="study-context">농넷 가격예측 해커톤 · 2026.10</p>
-          <h3>건고추 예측은 어느 기간에 평가하느냐에 따라 달랐습니다</h3>
+          <h3>건고추 예측 오차는 가을 6.30%, 연중 13.62%</h3>
           <p>Python으로 농산물 다섯 품목의 도매가격 예측을 검토했습니다. 같은 3년의 자료에서도 건고추 오차는 가을 6.30%, 연중 13.62%였고 깐마늘은 두 기간 모두 5%대였습니다. 기술서에 품목별 오차와 평가 기간을 함께 기록했습니다.</p>
         </div>
         <table className="forecast-table">

@@ -25,6 +25,7 @@ export const attributionLabels = {
 
 export const navigation = [
   { label: "소개", href: "#요약" },
+  { label: "작업실", href: "#작업실" },
   { label: "AI·기획", href: "#AI기획" },
   { label: "기술 스택", href: "#기술스택" },
   { label: "경험", href: "#이력" },
