@@ -15,6 +15,10 @@ export const credits = [
     notice: "실물 사진 부분 발췌 · 시연 영상 웹용 인코딩", changes: "장치 사진을 사진첩 비율로 자르고 영상을 경량화", ai: "", check: "렌더 및 재생 검증", privateSource: false,
   },
   {
+    id:"studio-window",category:"작업실 창밖 풍경",files:["public/room/window/"],source:"작업실용 사계절 배경과 새 동작 시트",sourceUrl:"",channel:"ImageGen",received:"2026-12-16",license:"포트폴리오 작업실 장면",licenseUrl:"",
+    notice:"사계절 풍경과 참새·까치",changes:"창틀에 맞춰 배치하고 잎·비·새의 움직임을 구현",ai:"ImageGen으로 배경과 새 이미지를 생성",check:"계절별 재생 확인",privateSource:false,
+  },
+  {
     id: "threejs", category: "웹 3D 렌더러", files: ["three"], source: "Three.js",
     sourceUrl: "https://threejs.org/", channel: "npm", received: "2026-12-16", license: "MIT", licenseUrl: "/licenses/three.txt",
     notice: "저작권 및 라이선스 고지 보존", changes: "방 모델과 동영상 텍스처 렌더링", ai: "", check: "패키지 LICENSE 확인", privateSource: false,

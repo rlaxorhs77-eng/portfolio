@@ -31,6 +31,7 @@ export const seasons = [
 export type Season = (typeof seasons)[number]["id"];
 export const exhibitNames = {
   tv: "TV",
+  sofa: "소파",
   photos: "액자",
   switch: "계절 스위치",
   window: "창문",
@@ -39,20 +40,10 @@ export const exhibitNames = {
 } as const;
 export type Exhibit = keyof typeof exhibitNames;
 export type RoomView = "room" | Exhibit;
-export const deskNotes = {
-  Panda: {
-    title: "관제 서버의 보고서 요청",
-    text: "보고서 데이터를 제공하는 서버 API 3곳에서 로그인 세션과 사용자의 담당 업무를 확인하도록 수정했습니다.",
-    href: "#해결-report-access",
-  },
-  Rabbit: {
-    title: "현장 태블릿의 입력 흐름",
-    text: "담당관이 현장에서 자료를 입력하는 흐름을 정의하고, 화면 설계와 실기기 동작을 단계별로 검수했습니다.",
-    href: "#역할",
-  },
-  Rudolph: {
-    title: "현장별 DB 접근 제어",
-    text: "PostgreSQL의 행 수준 보안 정책을 설계해 담당 현장의 기록만 읽고 쓸 수 있도록 했습니다.",
-    href: "#해결-global-threshold-rls",
-  },
+export const deskNote = {
+  title: "VitAlGuard에서 맡은 일",
+  text: "로그인 없이 열리던 주간보고서를 수정했습니다. 보고서 데이터를 보내는 API 세 곳에서 로그인 세션과 담당 업무를 확인하도록 바꿨습니다.",
+  detail:
+    "DB에는 현장별로 데이터를 읽고 쓸 수 있는 범위를 정했습니다. 담당관 태블릿에서는 사진과 메모를 전송하는 흐름을 설계하고 실제 기기에서 검수했습니다.",
+  href: "#역할",
 } as const;

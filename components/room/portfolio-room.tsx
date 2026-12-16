@@ -1,16 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Exhibit, RoomControls, RoomView } from "./room-scene";
-import { personas, seasons, exhibitNames, deskNotes, type Persona, type Season } from "./room-content";
+import type { RoomControls } from "./room-game";
+import type { Exhibit, RoomView } from "./room-content";
+import { RoomStick } from "./room-stick";
+import { personas, seasons, exhibitNames, deskNote, type Persona, type Season } from "./room-content";
 import { RoomGallery } from "./room-gallery";
 import { RoomPlayer } from "./room-player";
 import { video as film } from "@/content/media";
 
-type State = "preview" | "loading" | "ready" | "simple";
+type State = "preview" | "loading" | "ready" | "flat" | "error";
 export function PortfolioRoom() {
   const stage = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const canvas = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const controls = useRef<RoomControls | null>(null);
   const back = useRef<HTMLButtonElement>(null);
@@ -25,7 +27,7 @@ export function PortfolioRoom() {
   const [view, setView] = useState<RoomView>("room");
   const [near, setNear] = useState<Exhibit | null>(null);
   const [mediaError, setMediaError] = useState(false);
-  const weather = seasons.find((s) => s.id === season)!;
+
   useEffect(() => setInteractive(true), []);
   useEffect(() => {
     selected.current.persona = persona;
@@ -36,6 +38,7 @@ export function PortfolioRoom() {
     controls.current?.setSeason(season);
   }, [season]);
 
+  const entryKeys = useRef(new Set<string>());
   function enter() {
     if (entered) return;
     const v = video.current;
@@ -48,13 +51,44 @@ export function PortfolioRoom() {
     setState("loading");
   }
   useEffect(() => {
+    function key(e: KeyboardEvent) {
+      if (!["KeyW", "KeyA", "KeyS", "KeyD"].includes(e.code) || e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement;
+      if (target !== document.body && !target.closest(".room-game")) return;
+      if (target.closest("input,textarea,[contenteditable=true]") || view !== "room") return;
+      const box = stage.current?.getBoundingClientRect();
+      if (!box || box.top > innerHeight * 0.72 || box.bottom < innerHeight * 0.28) return;
+      if (state === "preview" || state === "loading") {
+        e.preventDefault();
+        entryKeys.current.add(e.code);
+        if (state === "preview") enter();
+      } else if ((state === "ready" || state === "flat") && target !== canvas.current) {
+        e.preventDefault();
+        canvas.current?.focus({ preventScroll: true });
+        controls.current?.hold(e.code);
+      }
+    }
+    const up = (e: KeyboardEvent) => {
+      entryKeys.current.delete(e.code);
+    };
+    const reset = () => entryKeys.current.clear();
+    window.addEventListener("keydown", key);
+    window.addEventListener("keyup", up);
+    window.addEventListener("blur", reset);
+    return () => {
+      window.removeEventListener("keydown", key);
+      window.removeEventListener("keyup", up);
+      window.removeEventListener("blur", reset);
+    };
+  }, [state, entered, view]);
+  useEffect(() => {
     if (!entered || !canvas.current || !video.current) return;
     const el = canvas.current,
       v = video.current;
     const abort = new AbortController();
     let game: RoomControls | null = null;
-    void import("./room-scene")
-      .then((m) => m.createRoom(el, v, abort.signal, setView, setNear))
+    void import("./room-game")
+      .then((m) => m.createGame(el, v, abort.signal, setView, setNear))
       .then((result) => {
         if (abort.signal.aborted) {
           result.dispose();
@@ -64,11 +98,13 @@ export function PortfolioRoom() {
         controls.current = result;
         result.setPersona(selected.current.persona);
         result.setSeason(selected.current.season);
-        setState("ready");
+        setState(result.flat ? "flat" : "ready");
         el.focus({ preventScroll: true });
+        entryKeys.current.forEach((code) => result.hold(code));
+        entryKeys.current.clear();
       })
       .catch(() => {
-        if (!abort.signal.aborted) setState("simple");
+        if (!abort.signal.aborted) setState("error");
       });
     const syncPlay = () => {
       if (document.hidden || !wasVisible.current) {
@@ -102,12 +138,11 @@ export function PortfolioRoom() {
   useEffect(() => {
     if (view !== "room") back.current?.focus({ preventScroll: true });
   }, [view]);
-  const walk = (target: Exhibit) => {
-    if (controls.current) {
-      controls.current.walkTo(target);
-      canvas.current?.focus({ preventScroll: true });
-    } else if (state === "simple") setView(target);
-  };
+  function choosePersona(p: Persona) {
+    setPersona(p);
+    if (!entered) enter();
+    else if (view === "room") canvas.current?.focus({ preventScroll: true });
+  }
   function toggleVideo() {
     const v = video.current;
     if (!v) return;
@@ -124,11 +159,7 @@ export function PortfolioRoom() {
     if (v) v.muted = !v.muted;
   }
   const activeTV = view === "tv" && video.current;
-  const showWindow = () => {
-    if (controls.current) controls.current.lookAtWindow();
-    else setView("window");
-  };
-  const note = deskNotes[persona];
+  const playing = state === "ready" || state === "flat";
   return (
     <div className="room-game" id="방체험">
       <div className="room-personas" role="group" aria-label="플레이할 캐릭터">
@@ -138,7 +169,7 @@ export function PortfolioRoom() {
             type="button"
             disabled={!interactive}
             aria-pressed={persona === p.id}
-            onClick={() => setPersona(p.id)}
+            onClick={() => choosePersona(p.id)}
           >
             <img src={p.image} alt="" width="52" height="58" loading="lazy" />
             <span>
@@ -188,11 +219,12 @@ export function PortfolioRoom() {
           loading="lazy"
         />
         {entered && (
-          <canvas
+          <div
             ref={canvas}
             className="room-canvas"
             tabIndex={0}
-            aria-label="작업실 3D 체험. 방향키 또는 WASD로 이동하고 E로 상호작용합니다. 아래 바로가기로도 체험할 수 있습니다."
+            role="application"
+            aria-label="작업실. WASD 또는 방향키로 걷고 F로 살펴봅니다. 마우스 휠로 확대하거나 축소합니다."
           />
         )}
         <video
@@ -214,18 +246,11 @@ export function PortfolioRoom() {
             ‹ 방으로
           </button>
         )}
-        {view === "photos" && state === "simple" && (
+        {view === "photos" && state === "flat" && (
           <img
             className="room-window-still"
             src="/room/shelf-front.webp"
             alt="액자, 꽃병과 나무 선반을 정면에서 본 모습"
-          />
-        )}
-        {view === "window" && state === "simple" && (
-          <img
-            className="room-window-still"
-            src={"/room/window-" + season.toLowerCase() + ".webp"}
-            alt={weather.scene}
           />
         )}
         {view === "switch" && (
@@ -237,35 +262,29 @@ export function PortfolioRoom() {
                   type="button"
                   key={s.id}
                   aria-pressed={season === s.id}
-                  onClick={() => setSeason(s.id)}
+                  onClick={() => {
+                    setSeason(s.id);
+                    returnToRoom();
+                  }}
                 >
                   {s.label}
                 </button>
               ))}
             </div>
-            <p>{weather.scene}</p>
-            <button type="button" className="room-panel-action" onClick={showWindow}>
-              창밖 보기 ›
-            </button>
           </section>
-        )}
-        {view === "window" && (
-          <div className="room-window-caption">
-            <strong>{weather.label}</strong>
-            <span>{weather.scene}</span>
-          </div>
         )}
         {(view === "desk" || view === "notebook") && (
           <section className="room-note-panel" aria-label={view === "desk" ? "개발 노트" : "시장조사 노트"}>
-            <h3>{view === "desk" ? note.title : "발주기관과 시공사의 구매 방식"}</h3>
+            <h3>{view === "desk" ? deskNote.title : "발주기관과 시공사의 구매 방식"}</h3>
             <p>
               {view === "desk"
-                ? note.text
+                ? deskNote.text
                 : "안전 솔루션 6개사의 공개 기능을 비교하고 기관 회신을 검토했습니다. 발주기관에는 검증 서비스의 연간 구독을, 시공사에는 현장별 장비 임대와 관제 월 요금을 제안했습니다."}
             </p>
+            {view === "desk" && <p>{deskNote.detail}</p>}
             <a
               className="room-panel-action"
-              href={view === "desk" ? note.href : "#AI기획"}
+              href={view === "desk" ? deskNote.href : "#AI기획"}
               onClick={(e) => {
                 const dest = document.getElementById(decodeURIComponent(e.currentTarget.hash.slice(1)));
                 if (dest instanceof HTMLDetailsElement) dest.open = true;
@@ -293,38 +312,34 @@ export function PortfolioRoom() {
             YouTube에서 시청하기 ↗
           </a>
         )}
-        {view === "room" && near && state === "ready" && (
+        {view === "room" && near && playing && (
           <button className="room-interact" type="button" onClick={() => controls.current?.interact()}>
-            <kbd>E</kbd> {exhibitNames[near]} 살펴보기
+            <kbd>F</kbd> {near === "sofa" ? "앉아서 TV 보기" : exhibitNames[near] + " 살펴보기"}
           </button>
+        )}
+        {view === "room" && playing && <RoomStick move={(x, y) => controls.current?.setStick(x, y)} />}
+        {state === "error" && (
+          <div role="alert" className="room-note-panel">
+            <p>작업실을 불러오지 못했습니다.</p>
+            <button
+              type="button"
+              className="room-panel-action"
+              onClick={() => {
+                setEntered(false);
+                setState("preview");
+              }}
+            >
+              다시 열기
+            </button>
+          </div>
         )}
       </div>
       {view === "room" && (
         <div className="room-instructions">
-          <p>
-            {state === "simple" ? (
-              "아래에서 살펴볼 물건을 선택하세요."
-            ) : (
-              <>
-                바닥을 누르거나 <kbd>WASD</kbd> · <kbd>방향키</kbd>로 이동합니다. 액자 앞에서 <kbd>E</kbd>를
-                눌러 보세요.
-              </>
-            )}
+          <p className="room-key-guide">
+            <kbd>WASD</kbd> 이동 · <kbd>F</kbd> 살펴보기 · 휠로 확대·축소
           </p>
-          {entered && state !== "loading" && view === "room" && (
-            <div className="room-shortcuts" role="group" aria-label="방 안에서 이동할 곳">
-              {(Object.keys(exhibitNames) as Exhibit[]).map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => walk(t)}
-                  aria-label={exhibitNames[t] + "로 이동"}
-                >
-                  {exhibitNames[t]}
-                </button>
-              ))}
-            </div>
-          )}
+          <p className="room-touch-guide">스틱을 밀어 걷고, 물건 앞에서 살펴보세요.</p>
         </div>
       )}
       <noscript>
