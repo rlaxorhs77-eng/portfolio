@@ -32,6 +32,7 @@ export type Season = (typeof seasons)[number]["id"];
 export const exhibitNames = {
   tv: "TV",
   sofa: "소파",
+  bed: "침대",
   photos: "액자",
   switch: "계절 스위치",
   window: "창문",
@@ -40,10 +41,3 @@ export const exhibitNames = {
 } as const;
 export type Exhibit = keyof typeof exhibitNames;
 export type RoomView = "room" | Exhibit;
-export const deskNote = {
-  title: "VitAlGuard에서 맡은 일",
-  text: "로그인 없이 열리던 주간보고서를 수정했습니다. 보고서 데이터를 보내는 API 세 곳에서 로그인 세션과 담당 업무를 확인하도록 바꿨습니다.",
-  detail:
-    "DB에는 현장별로 데이터를 읽고 쓸 수 있는 범위를 정했습니다. 담당관 태블릿에서는 사진과 메모를 전송하는 흐름을 설계하고 실제 기기에서 검수했습니다.",
-  href: "#역할",
-} as const;

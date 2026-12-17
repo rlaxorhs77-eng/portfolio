@@ -1,3 +1,4 @@
+import { drawLaptop, laptopCorners } from "./room-laptop";
 import { createWindowFilm } from "./window-film";
 import { personas, seasons, type Season } from "./room-content";
 import type { Display } from "./room-game";
@@ -9,7 +10,14 @@ async function loadImage(name: string) {
   return im;
 }
 type Point = [number, number];
-type Calibration = { basis: Point[]; windowBasis: Point[]; anchor: Point; spriteScale: number };
+type Calibration = {
+  basis: Point[];
+  windowBasis: Point[];
+  laptopBasis: Point[];
+  bedRect: [number, number, number, number];
+  anchor: Point;
+  spriteScale: number;
+};
 export async function createSpriteDisplay(
   canvas: HTMLCanvasElement,
   video: HTMLVideoElement,
@@ -17,7 +25,7 @@ export async function createSpriteDisplay(
 ): Promise<Display> {
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("그리기 화면을 열 수 없습니다.");
-  const [cal, rooms, rigs, depth, film, pane, front, fronts] = await Promise.all([
+  const [cal, rooms, rigs, depth, film, pane, front, frontPlate, deskPlate, bedding] = await Promise.all([
     fetch("/room/walk/camera.json", { signal }).then((r) => r.json() as Promise<Calibration>),
     Promise.all(seasons.map(async (s) => [s.id, await loadImage(s.id.toLowerCase() + ".webp")] as const)),
     Promise.all(personas.map(async (p) => [p.id, await loadImage(p.id.toLowerCase() + ".webp")] as const)),
@@ -25,8 +33,10 @@ export async function createSpriteDisplay(
     createWindowFilm(),
     loadImage("pane.png"),
     loadImage("front.png"),
+    loadImage("../window-frame.webp"),
+    loadImage("laptop-front.webp"),
     Promise.all(
-      seasons.map(async (s) => [s.id, await loadImage("../window-" + s.id.toLowerCase() + ".webp")] as const),
+      seasons.map(async (s) => [s.id, await loadImage("bed-" + s.id.toLowerCase() + ".webp")] as const),
     ),
   ]);
   const plates = new Map(rooms),
@@ -58,7 +68,12 @@ export async function createSpriteDisplay(
   }
   const overviewMask = maskPath(pane),
     frontMask = maskPath(front),
-    frontPlates = new Map(fronts);
+    bedSheets = new Map(bedding);
+  const laptopCanvas = drawLaptop(0);
+  let viewBasis = cal.basis,
+    drawW = 1,
+    drawH = 1,
+    zoomRoom = true;
   let active: Season = "Spring",
     w = 1,
     h = 1;
@@ -69,6 +84,17 @@ export async function createSpriteDisplay(
     ) as Point;
   }
   return {
+    setPage(index) {
+      drawLaptop(index, laptopCanvas);
+    },
+    projectPoint(x, y, z, zoom) {
+      const pt = project(x, z, y, viewBasis);
+      const u = 0.5 + ((pt[0] - 0.5) * drawW) / w,
+        v = 0.5 + ((pt[1] - 0.5) * drawH) / h;
+      return zoomRoom
+        ? [0.5 + (u - zoom.centerX) * zoom.scale, 0.5 + (v - zoom.centerY) * zoom.scale]
+        : [u, v];
+    },
     setSeason(value) {
       active = value;
     },
@@ -81,11 +107,15 @@ export async function createSpriteDisplay(
     },
     draw(p, view, dt, reduced, zoom) {
       const looking = view === "window";
-      const plate = (looking ? frontPlates : plates).get(active)!,
+      const plate = looking ? frontPlate : view === "desk" ? deskPlate : plates.get(active)!,
         sheet = sheets.get(p.persona)!;
       const factor = (looking ? Math.max : Math.min)(w / plate.width, h / plate.height),
         dw = plate.width * factor,
         dh = plate.height * factor;
+      drawW = dw;
+      drawH = dh;
+      viewBasis = looking ? cal.windowBasis : view === "desk" ? cal.laptopBasis : cal.basis;
+      zoomRoom = view === "room";
       ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
       ctx.fillStyle = "#beb9b0";
       ctx.fillRect(0, 0, w, h);
@@ -98,6 +128,31 @@ export async function createSpriteDisplay(
       ctx.translate((w - dw) / 2, (h - dh) / 2);
       ctx.scale(dw, dh);
       ctx.drawImage(plate, 0, 0, 1, 1);
+      if (view === "room" && p.bed > 0.015) {
+        const bed = bedSheets.get(active)!,
+          cw = bed.width / 8,
+          ch = bed.height / 3;
+        const frame = Math.min(7, Math.max(0, Math.round(p.bed * 8) - 1));
+        ctx.drawImage(
+          bed,
+          frame * cw,
+          personas.findIndex((a) => a.id === p.persona) * ch,
+          cw,
+          ch,
+          ...cal.bedRect,
+        );
+      }
+      if (view === "room" || view === "desk") {
+        const [a, b, c] = laptopCorners.map(([x, y, z]) => project(x, z, y, viewBasis));
+        ctx.save();
+        ctx.transform(b[0] - a[0], b[1] - a[1], c[0] - a[0], c[1] - a[1], a[0], a[1]);
+        ctx.drawImage(laptopCanvas, 0, 0, 1, 1);
+        ctx.restore();
+      }
+      if (view === "desk") {
+        ctx.restore();
+        return;
+      }
       film.tick(active, dt, reduced);
       const basis = looking ? cal.windowBasis : cal.basis;
       const [x0, y0] = project(-3.162, 1.09, 2.411, basis),
@@ -117,7 +172,7 @@ export async function createSpriteDisplay(
         ctx.drawImage(video, 0, 0, 1, 1);
         ctx.restore();
       }
-      if (view === "room") {
+      if (view === "room" && p.bed <= 0.015) {
         const [px, py] = project(p.x, p.z, p.seated ? 0.38 : 0.065);
         const spriteH = (cal.spriteScale * plate.width) / (11.1 * plate.height),
           spriteW = (spriteH * (120 / 144) * plate.height) / plate.width;

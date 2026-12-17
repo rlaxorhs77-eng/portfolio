@@ -1,5 +1,6 @@
 import * as T from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { drawLaptop } from "./room-laptop";
 import { createWindowFilm } from "./window-film";
 import { seasonalFurnishings } from "./season-motion";
 import { personas, type RoomView } from "./room-content";
@@ -91,6 +92,20 @@ export async function createDisplay(
         if (c instanceof T.Mesh) c.visible = false;
       });
   });
+  const laptopCanvas = drawLaptop(0),
+    pageTexture = new T.CanvasTexture(laptopCanvas);
+  pageTexture.colorSpace = T.SRGBColorSpace;
+  pageTexture.flipY = false;
+  const pageMaterial = new T.MeshBasicMaterial({ map: pageTexture, toneMapped: false });
+  room.traverse((node) => {
+    if (node instanceof T.Mesh && !Array.isArray(node.material) && node.material.name === "LaptopPage")
+      node.material = pageMaterial;
+  });
+  const quilts: T.Mesh[] = [];
+  room.traverse((node) => {
+    if (node instanceof T.Mesh && node.morphTargetDictionary?.Tucked !== undefined) quilts.push(node);
+  });
+  const pin = new T.Vector3();
   const legacy = room.getObjectByName("WindowOutside");
   if (legacy) legacy.visible = false;
   room.traverse((node) => {
@@ -146,15 +161,17 @@ export async function createDisplay(
         wantedPosition.set(1.9, 1.68, -0.28);
       } else {
         destHeight = Math.max(1.86, 2.3 / aspect);
-        wantedAim.set(2.12, 1.18, -2.2);
-        wantedPosition.set(2.3, 1.24, 2.9);
+        wantedAim.set(2.91, 1.52, -2.32);
+        wantedPosition.set(2.91, 1.55, -0.9);
       }
-    } else if (mode === "desk" || mode === "notebook") {
+    } else if (mode === "desk") {
+      destHeight = Math.max(0.326, 0.62 / aspect);
+      wantedAim.set(2.7, 0.98, -2.094);
+      wantedPosition.set(2.7, 1.045, -1.17);
+    } else if (mode === "notebook") {
       destHeight = Math.max(2.9, 3.9 / aspect);
-      const x = mode === "desk" ? -2.82 : 0.28,
-        z = mode === "desk" ? 1.79 : 0.16;
-      wantedAim.set(x, 0.58, z);
-      wantedPosition.set(x + 1.6, 3.25, z + 3.1);
+      wantedAim.set(0.28, 0.58, 0.16);
+      wantedPosition.set(1.88, 3.25, 3.26);
     } else {
       destHeight = Math.max(1.75, 2.95 / aspect);
       const shelfAim = 1.45 - (width < 480 ? 0.3 : 0.23) * destHeight;
@@ -187,6 +204,8 @@ export async function createDisplay(
     screen.material.dispose();
     landscape.dispose();
     surfaceMaterial.dispose();
+    pageTexture.dispose();
+    pageMaterial.dispose();
     texture.dispose();
     shadow.geometry.dispose();
     shadow.material.dispose();
@@ -196,6 +215,14 @@ export async function createDisplay(
   }
   return {
     dispose,
+    projectPoint(x, y, z) {
+      pin.set(x, y, z).project(camera);
+      return [(pin.x + 1) / 2, (1 - pin.y) / 2];
+    },
+    setPage(index) {
+      drawLaptop(index, laptopCanvas);
+      pageTexture.needsUpdate = true;
+    },
     setSeason(value) {
       season = value;
       setFurnishings(value);
@@ -211,8 +238,23 @@ export async function createDisplay(
       avatar = characters.get(player.persona)!;
       for (const [id, node] of characters) if (node) node.visible = id === player.persona && mode === "room";
       const stride = player.moving && !reducedMotion ? Math.sin(player.gait) * 0.43 : 0;
-      avatar.rotation.y = player.heading;
-      avatar.position.set(player.x, player.seated ? 0.38 : 0.065 + Math.abs(stride) * 0.09, player.z);
+      const t = player.bed,
+        k = t * t * (3 - 2 * t);
+      avatar.rotation.order = "YXZ";
+      avatar.rotation.set(-Math.PI * (79 / 180) * k, player.heading, 0, "YXZ");
+      for (const q of quilts) {
+        const weights = q.morphTargetInfluences,
+          keys = q.morphTargetDictionary;
+        if (weights && keys) {
+          weights[keys.Tucked] = k;
+          weights[keys.Lift] = Math.sin(Math.PI * t);
+        }
+      }
+      avatar.position.set(
+        player.x,
+        player.bed > 0 ? player.bedY : player.seated ? 0.38 : 0.065 + Math.abs(stride) * 0.09,
+        player.z,
+      );
       limbs.get(player.persona)?.forEach((limb, i) => {
         if (limb)
           limb.rotation.x = player.seated ? (i < 2 ? -1.15 : -0.35) : i === 0 || i === 3 ? stride : -stride;

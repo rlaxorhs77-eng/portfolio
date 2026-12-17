@@ -67,7 +67,7 @@ export async function createWindowFilm() {
     }
     if (season === "Spring") {
       const hop = Math.pow(Math.max(0, Math.sin(phase * 3)), 12);
-      bird(0, hop > 0.72 ? 2 : Math.sin(phase * 2 - 0.5) > 0.35 ? 1 : 0, 457 + 2 * hop, 249 - 7 * hop, 81);
+      bird(0, hop > 0.72 ? 2 : Math.sin(phase * 2 - 0.5) > 0.35 ? 1 : 0, 457 + 2 * hop, 249 - 7 * hop, 138);
     } else if (season === "Winter") {
       let x = 421,
         y = 278,

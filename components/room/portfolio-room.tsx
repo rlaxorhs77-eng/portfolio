@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { RoomControls } from "./room-game";
 import type { Exhibit, RoomView } from "./room-content";
+import { pages, pageButtons } from "./room-laptop";
 import { RoomStick } from "./room-stick";
-import { personas, seasons, exhibitNames, deskNote, type Persona, type Season } from "./room-content";
+import { personas, seasons, exhibitNames, type Persona, type Season } from "./room-content";
 import { RoomGallery } from "./room-gallery";
 import { RoomPlayer } from "./room-player";
 import { video as film } from "@/content/media";
@@ -25,6 +26,12 @@ export function PortfolioRoom() {
   const [entered, setEntered] = useState(false);
   const [state, setState] = useState<State>("preview");
   const [view, setView] = useState<RoomView>("room");
+  const laptopNav = useRef<HTMLDivElement>(null);
+  const [page, setPage] = useState(0),
+    [inBed, setInBed] = useState(false);
+  useEffect(() => {
+    controls.current?.setPage(page);
+  }, [page]);
   const [near, setNear] = useState<Exhibit | null>(null);
   const [mediaError, setMediaError] = useState(false);
 
@@ -88,7 +95,25 @@ export function PortfolioRoom() {
     const abort = new AbortController();
     let game: RoomControls | null = null;
     void import("./room-game")
-      .then((m) => m.createGame(el, v, abort.signal, setView, setNear))
+      .then((m) =>
+        m.createGame(el, v, abort.signal, setView, setNear, setInBed, ([a, b, c]) => {
+          const nav = laptopNav.current;
+          if (!nav) return;
+          const w = el.clientWidth,
+            h = el.clientHeight;
+          nav.style.transform =
+            "matrix(" +
+            [
+              ((b[0] - a[0]) * w) / 568,
+              ((b[1] - a[1]) * h) / 568,
+              ((c[0] - a[0]) * w) / 296,
+              ((c[1] - a[1]) * h) / 296,
+              a[0] * w,
+              a[1] * h,
+            ].join(",") +
+            ")";
+        }),
+      )
       .then((result) => {
         if (abort.signal.aborted) {
           result.dispose();
@@ -192,6 +217,19 @@ export function PortfolioRoom() {
             returnToRoom();
             return;
           }
+          if (view === "desk" && !e.altKey && !e.ctrlKey && !e.metaKey) {
+            if (["ArrowLeft", "ArrowRight", "Home"].includes(e.key)) {
+              e.preventDefault();
+              setPage((n) =>
+                e.key === "Home"
+                  ? 0
+                  : e.key === "ArrowLeft"
+                    ? Math.max(0, n - 1)
+                    : Math.min(pages.length - 1, n + 1),
+              );
+            }
+            return;
+          }
           if (view !== "tv" || e.altKey || e.metaKey || e.ctrlKey || !video.current) return;
           const v = video.current;
           if (e.code === "KeyK") {
@@ -224,7 +262,7 @@ export function PortfolioRoom() {
             className="room-canvas"
             tabIndex={0}
             role="application"
-            aria-label="작업실. WASD 또는 방향키로 걷고 F로 살펴봅니다. 마우스 휠로 확대하거나 축소합니다."
+            aria-label="작업실. W는 오른쪽 위, A는 왼쪽 위, S는 왼쪽 아래, D는 오른쪽 아래로 걷습니다. F로 살펴봅니다. 마우스 휠로 확대하거나 축소합니다."
           />
         )}
         <video
@@ -273,24 +311,38 @@ export function PortfolioRoom() {
             </div>
           </section>
         )}
-        {(view === "desk" || view === "notebook") && (
-          <section className="room-note-panel" aria-label={view === "desk" ? "개발 노트" : "시장조사 노트"}>
-            <h3>{view === "desk" ? deskNote.title : "발주기관과 시공사의 구매 방식"}</h3>
+        {view === "desk" && (
+          <div ref={laptopNav} className="room-laptop-nav" role="group" aria-label="노트북 화면">
+            <div className="room-reader-text" aria-live="polite">
+              <h3>{pages[page].title}</h3>
+              <p>{pages[page].lines.join(" ")}</p>
+            </div>
+            {pageButtons.map((b, i) => (
+              <button
+                key={b.label}
+                type="button"
+                aria-label={b.label}
+                disabled={i === 1 ? page === pages.length - 1 : page === 0}
+                style={{ left: b.x, width: b.width }}
+                onClick={() =>
+                  setPage((n) =>
+                    i === 0 ? Math.max(0, n - 1) : i === 1 ? Math.min(pages.length - 1, n + 1) : 0,
+                  )
+                }
+              >
+                {b.label}
+              </button>
+            ))}
+          </div>
+        )}
+        {view === "notebook" && (
+          <section className="room-note-panel" aria-label="시장조사 노트">
+            <h3>발주기관과 시공사의 구매 방식</h3>
             <p>
-              {view === "desk"
-                ? deskNote.text
-                : "안전 솔루션 6개사의 공개 기능을 비교하고 기관 회신을 검토했습니다. 발주기관에는 검증 서비스의 연간 구독을, 시공사에는 현장별 장비 임대와 관제 월 요금을 제안했습니다."}
+              안전 솔루션 6개사의 공개 기능을 비교하고 기관 회신을 검토했습니다. 발주기관에는 검증 서비스의
+              연간 구독을, 시공사에는 현장별 장비 임대와 관제 월 요금을 제안했습니다.
             </p>
-            {view === "desk" && <p>{deskNote.detail}</p>}
-            <a
-              className="room-panel-action"
-              href={view === "desk" ? deskNote.href : "#AI기획"}
-              onClick={(e) => {
-                const dest = document.getElementById(decodeURIComponent(e.currentTarget.hash.slice(1)));
-                if (dest instanceof HTMLDetailsElement) dest.open = true;
-                returnToRoom();
-              }}
-            >
+            <a className="room-panel-action" href="#AI기획" onClick={returnToRoom}>
               포트폴리오에서 읽기 ↗
             </a>
           </section>
@@ -313,11 +365,31 @@ export function PortfolioRoom() {
           </a>
         )}
         {view === "room" && near && playing && (
-          <button className="room-interact" type="button" onClick={() => controls.current?.interact()}>
-            <kbd>F</kbd> {near === "sofa" ? "앉아서 TV 보기" : exhibitNames[near] + " 살펴보기"}
+          <button
+            className="room-interact"
+            type="button"
+            data-exhibit={near}
+            aria-label={
+              near === "bed"
+                ? inBed
+                  ? "일어나기"
+                  : "침대에 눕기"
+                : near === "sofa"
+                  ? "앉아서 TV 보기"
+                  : exhibitNames[near] + " 살펴보기"
+            }
+            onClick={() => {
+              controls.current?.interact();
+              canvas.current?.focus({ preventScroll: true });
+            }}
+          >
+            <kbd>F</kbd>{" "}
+            {near === "bed" ? (inBed ? "일어나기" : "눕기") : near === "sofa" ? "앉기" : exhibitNames[near]}
           </button>
         )}
-        {view === "room" && playing && <RoomStick move={(x, y) => controls.current?.setStick(x, y)} />}
+        {view === "room" && playing && !inBed && (
+          <RoomStick move={(x, y) => controls.current?.setStick(x, y)} />
+        )}
         {state === "error" && (
           <div role="alert" className="room-note-panel">
             <p>작업실을 불러오지 못했습니다.</p>
@@ -337,7 +409,8 @@ export function PortfolioRoom() {
       {view === "room" && (
         <div className="room-instructions">
           <p className="room-key-guide">
-            <kbd>WASD</kbd> 이동 · <kbd>F</kbd> 살펴보기 · 휠로 확대·축소
+            <kbd>W</kbd> ↗ <kbd>A</kbd> ↖ <kbd>S</kbd> ↙ <kbd>D</kbd> ↘ · <kbd>F</kbd> 살펴보기 · 휠로
+            확대·축소
           </p>
           <p className="room-touch-guide">스틱을 밀어 걷고, 물건 앞에서 살펴보세요.</p>
         </div>
