@@ -1,0 +1,6 @@
+{
+  "Spring": { "sage": "#9cb599", "seat": "#afc7a7", "piping": "#cbdbb8" },
+  "Summer": { "sage": "#73b6bb", "seat": "#9bd2d0", "piping": "#c8e4dc" },
+  "Autumn": { "sage": "#b77548", "seat": "#d39765", "piping": "#eed0a2" },
+  "Winter": { "sage": "#71879f", "seat": "#94aac0", "piping": "#c4d3df" }
+}
