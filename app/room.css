@@ -615,6 +615,16 @@
   border-right: 1px solid var(--room-line);
   border-bottom: 1px solid var(--room-line);
 }
+/* Keep the pillow and moving duvet visible even on a narrow screen. */
+.room-stage .room-interact[data-exhibit="bed"] {
+  top: clamp(6px, calc(var(--pin-y, 50%) + 6px), calc(100% - 30px));
+  transform: translateX(-50%);
+}
+.room-interact[data-exhibit="bed"]::after {
+  top: -4px;
+  bottom: auto;
+  transform: rotate(225deg);
+}
 .room-interact::before {
   content: "";
   position: absolute;
