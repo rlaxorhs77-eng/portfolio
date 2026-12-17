@@ -1,7 +1,6 @@
 import type { Exhibit, Persona, RoomView, Season } from "./room-content";
 
 import layout from "./room-layout.json";
-import { laptopCorners } from "./room-laptop";
 
 import type { HandAngles } from "./room-clock";
 
@@ -288,7 +287,7 @@ export async function createGame(
       style.setProperty("--tour-visibility", u < 0 || u > 1 || v < 0 || v > 1 ? "hidden" : "visible");
     }
     if (mode === "desk")
-      positionLaptop(laptopCorners.map(([x, y, z]) => display.projectPoint(x, y, z, zoom)));
+      positionLaptop(layout.laptop.corners.map(([x, y, z]) => display.projectPoint(x, y, z, zoom)));
     request = requestAnimationFrame(frame);
   }
   function resume() {

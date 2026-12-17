@@ -92,6 +92,8 @@ export async function createDisplay(
         if (c instanceof T.Mesh) c.visible = false;
       });
   });
+  let laptopPage = 0,
+    compactPage = false;
   const laptopCanvas = drawLaptop(0),
     pageTexture = new T.CanvasTexture(laptopCanvas);
   pageTexture.colorSpace = T.SRGBColorSpace;
@@ -167,7 +169,7 @@ export async function createDisplay(
         wantedPosition.set(2.91, 1.55, -0.9);
       }
     } else if (mode === "desk") {
-      destHeight = Math.max(0.326, 0.62 / aspect);
+      destHeight = Math.max(0.326, (width < 600 ? 0.56 : 0.62) / aspect);
       wantedAim.set(2.904, 0.98, -0.02);
       wantedPosition.set(1.98, 1.045, -0.02);
     } else if (mode === "notebook") {
@@ -226,7 +228,8 @@ export async function createDisplay(
       if (minuteHand) minuteHand.rotation.z = -angles.minute;
     },
     setPage(index) {
-      drawLaptop(index, laptopCanvas);
+      laptopPage = index;
+      drawLaptop(index, laptopCanvas, compactPage);
       pageTexture.needsUpdate = true;
     },
     setSeason(value) {
@@ -236,6 +239,11 @@ export async function createDisplay(
     resize(w, h) {
       width = w;
       height = h;
+      if (compactPage !== w < 600) {
+        compactPage = w < 600;
+        drawLaptop(laptopPage, laptopCanvas, compactPage);
+        pageTexture.needsUpdate = true;
+      }
       renderer.setSize(w, h, false);
       updateCamera(0, true);
     },

@@ -387,16 +387,37 @@ export function PortfolioRoom() {
             </div>
           )}
           {view === "notebook" && (
-            <section className="room-note-panel" aria-label="시장조사 노트">
-              <h3>발주기관과 시공사의 구매 방식</h3>
-              <p>
-                안전 솔루션 6개사의 공개 기능을 비교하고 기관 회신을 검토했습니다. 발주기관에는 검증 서비스의
-                연간 구독을, 시공사에는 현장별 장비 임대와 관제 월 요금을 제안했습니다.
-              </p>
-              <a className="room-panel-action" href="#AI기획" onClick={returnToRoom}>
-                포트폴리오에서 읽기 ↗
-              </a>
-            </section>
+            <>
+              <div className="room-veil notebook-veil" aria-hidden="true" />
+              <section className="room-note-panel planning-paper" aria-label="시장조사 노트">
+                <h3>발주기관과 시공사의 구매 방식</h3>
+                <p>
+                  안전 솔루션 6개사의 공개 기능과 기관 회신을 검토해
+                  <br className="planning-break" /> 구매자별 과금 방식을 제안했습니다.
+                </p>
+                <dl className="planning-offers">
+                  <div>
+                    <dt>발주기관</dt>
+                    <dd>
+                      검증 서비스
+                      <br />
+                      <strong>연간 구독</strong>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>시공사</dt>
+                    <dd>
+                      현장별 장비 임대
+                      <br />
+                      <strong>관제 월 요금</strong>
+                    </dd>
+                  </div>
+                </dl>
+                <a className="room-panel-action" href="#AI기획" onClick={returnToRoom}>
+                  사업 기획 사례 보기 ↗
+                </a>
+              </section>
+            </>
           )}
           {view === "photos" && (
             <>

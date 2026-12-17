@@ -3,6 +3,7 @@ import { useState } from "react";
 const photos = [
   {
     name: "GasPod",
+    caption: "삼각대에 설치한 센서 시제품",
     image: "/room/gaspod-photo.webp",
     alt: "삼각대에 설치한 아크릴 케이스 안의 GasPod 센서와 배선",
     role: "ESP32 펌웨어와 케이스 설계",
@@ -11,6 +12,7 @@ const photos = [
   },
   {
     name: "AED-alert",
+    caption: "케이스에 장착한 경광등",
     image: "/room/aed-alert-photo.webp",
     alt: "흰 케이스 위에 붉은 경광등을 설치한 AED-alert 실물",
     role: "라즈베리파이 경광등·부저 제작",
@@ -24,32 +26,34 @@ export function RoomGallery() {
   const photo = photos[index];
   return (
     <section className="room-album" aria-label="선반의 장치 사진첩">
-      <div className="room-instant">
-        <img src={photo.image} width="470" height="470" alt={photo.alt} />
-        <span>{photo.name}</span>
+      <header className="album-heading" aria-live="polite">
+        <h3>{photo.name}</h3>
+        <p>{photo.role}</p>
+      </header>
+      <div className="album-spread">
+        <figure className="room-instant">
+          <img src={photo.image} width="470" height="470" alt={photo.alt} />
+          <figcaption>{photo.caption}</figcaption>
+        </figure>
+        <div className="album-copy">
+          <p>{photo.text}</p>
+          <p>{photo.note}</p>
+        </div>
       </div>
-      <div className="room-album-text" aria-live="polite">
-        <div className="room-album-head">
-          <h3>{photo.name}</h3>
-          <span>
-            {index + 1} / {photos.length}
-          </span>
-        </div>
-        <strong>{photo.role}</strong>
-        <p>{photo.text}</p>
-        <p>{photo.note}</p>
-        <div className="room-album-nav">
-          <button
-            type="button"
-            aria-label="이전 사진"
-            onClick={() => setIndex((index + photos.length - 1) % photos.length)}
-          >
-            ‹
-          </button>
-          <button type="button" aria-label="다음 사진" onClick={() => setIndex((index + 1) % photos.length)}>
-            ›
-          </button>
-        </div>
+      <div className="room-album-nav">
+        <button
+          type="button"
+          aria-label="이전 사진"
+          onClick={() => setIndex((index + photos.length - 1) % photos.length)}
+        >
+          ‹
+        </button>
+        <span aria-label={photos.length + "장 중 " + (index + 1) + "번째"}>
+          {index + 1} / {photos.length}
+        </span>
+        <button type="button" aria-label="다음 사진" onClick={() => setIndex((index + 1) % photos.length)}>
+          ›
+        </button>
       </div>
     </section>
   );

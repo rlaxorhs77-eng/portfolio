@@ -1,13 +1,10 @@
-import layout from "./room-layout.json";
-
-export const laptopCorners = layout.laptop.corners;
 export const pages = [
   {
     title: "주간보고서 접근 권한",
     lines: [
-      "로그인 없이 열리던 주간보고서 화면을 수정했습니다.",
-      "보고서 데이터를 보내는 API 세 곳에서도",
-      "로그인 세션과 담당 업무를 확인하도록 바꿨습니다.",
+      "로그인 없이 열리던 보고서 화면을 수정했습니다.",
+      "보고서 API 세 곳에서 로그인 세션과",
+      "담당 업무를 함께 확인하도록 바꿨습니다.",
     ],
   },
   {
@@ -28,11 +25,11 @@ export const pages = [
   },
 ];
 export const pageButtons = [
-  { label: "이전", x: 30, width: 130 },
-  { label: "넘기기", x: 170, width: 148 },
-  { label: "처음으로", x: 383, width: 155 },
+  { label: "이전", x: 66, width: 138 },
+  { label: "넘기기", x: 215, width: 138 },
+  { label: "처음으로", x: 364, width: 138 },
 ] as const;
-export function drawLaptop(page: number, canvas = document.createElement("canvas")) {
+export function drawLaptop(page: number, canvas = document.createElement("canvas"), compact = false) {
   canvas.width = 1136;
   canvas.height = 592;
   const c = canvas.getContext("2d")!;
@@ -40,22 +37,29 @@ export function drawLaptop(page: number, canvas = document.createElement("canvas
   const font = (size: number, weight: number) => {
     c.font = weight + " " + size + "px -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif";
   };
-  c.fillStyle = "#f7f3e8";
+  c.fillStyle = "#fbf8ed";
   c.fillRect(0, 0, 568, 296);
-  c.fillStyle = "#254c43";
-  c.fillRect(0, 0, 568, 42);
-  c.fillStyle = "#f7f3e8";
-  font(17, 650);
-  c.fillText("김태곤의 작업 기록  /  VitAlGuard", 28, 28);
+  c.fillStyle = "#284c42";
+  c.fillRect(0, 0, 568, 39);
+  c.textAlign = "center";
+  c.fillStyle = "#fff8e7";
+  font(16, 650);
+  c.fillText("김태곤의 작업 기록  /  VitAlGuard", 284, 25);
   c.textAlign = "right";
-  c.fillText(page + 1 + " / " + pages.length, 540, 28);
-  c.textAlign = "left";
+  c.fillStyle = "#dde6d9";
+  font(15, 550);
+  c.fillText(page + 1 + " / " + pages.length, 545, 25);
+  c.textAlign = "center";
+  c.fillStyle = "#203d35";
   font(33, 750);
-  c.fillStyle = "#223d34";
-  c.fillText(pages[page].title, 28, 92);
-  c.fillStyle = "#37443d";
-  font(20, 500);
-  pages[page].lines.forEach((line, i) => c.fillText(line, 29, 134 + i * 31, 515));
+  c.fillText(pages[page].title, 284, 91);
+  c.fillStyle = "#859c86";
+  c.fillRect(267, 105, 34, 2);
+  c.fillStyle = "#344239";
+  font(compact ? 24 : 21, 500);
+  pages[page].lines.forEach((line, i) => c.fillText(line, 284, 139 + i * 30, 514));
+  c.fillStyle = "#d8d5c3";
+  c.fillRect(27, 221, 514, 0.8);
   pageButtons.forEach((b, i) => {
     const disabled = i === 1 ? page === pages.length - 1 : page === 0;
     c.fillStyle = disabled ? "#e2ded2" : "#d8e7d2";
@@ -67,7 +71,7 @@ export function drawLaptop(page: number, canvas = document.createElement("canvas
     c.stroke();
     c.fillStyle = disabled ? "#777a70" : "#234b34";
     c.textAlign = "center";
-    font(19, 650);
+    font(compact ? 21 : 19, 650);
     c.fillText(b.label, b.x + b.width / 2, 265);
   });
   return canvas;
