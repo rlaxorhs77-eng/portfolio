@@ -4,6 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { RoomControls } from "./room-game";
 import type { Exhibit, RoomView } from "./room-content";
 import { pages, pageButtons } from "./room-laptop";
+import { RoomGuide, recordVisit, tourStops, type GuideState } from "./room-guide";
+import { clockInterval, handAngles, type HandAngles } from "./room-clock";
+import { PreviewClock } from "./room-preview-clock";
 import { RoomStick } from "./room-stick";
 import { personas, seasons, exhibitNames, type Persona, type Season } from "./room-content";
 import { RoomGallery } from "./room-gallery";
@@ -24,6 +27,46 @@ export function PortfolioRoom() {
   const wasVisible = useRef(true);
   const [interactive, setInteractive] = useState(false);
   const [entered, setEntered] = useState(false);
+  const [guide, setGuide] = useState<GuideState>("invite");
+  const [clock, setClock] = useState<HandAngles | null>(null);
+  const tourTarget = typeof guide === "number" ? tourStops[guide].exhibit : null;
+  useEffect(() => {
+    controls.current?.guideTo(tourTarget);
+  }, [tourTarget]);
+  useEffect(() => {
+    let lastSample = -Infinity,
+      timer = 0;
+    function refresh() {
+      window.clearTimeout(timer);
+      const now = Date.now(),
+        elapsed = now - lastSample;
+      if (elapsed < 0 || elapsed >= clockInterval) {
+        const angles = handAngles(new Date(now));
+        lastSample = now;
+        setClock(angles);
+        controls.current?.setClock(angles);
+      }
+      timer = window.setTimeout(refresh, Math.max(1, clockInterval - (now - lastSample)));
+    }
+    refresh();
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [entered]);
+  const enterView = useCallback((next: RoomView) => {
+    setView(next);
+    setGuide((current) => recordVisit(current, next));
+  }, []);
+  function startGuide() {
+    setGuide(0);
+    canvas.current?.focus({ preventScroll: true });
+  }
+  function closeGuide() {
+    setGuide("free");
+    canvas.current?.focus({ preventScroll: true });
+  }
   const [state, setState] = useState<State>("preview");
   const [view, setView] = useState<RoomView>("room");
   const laptopNav = useRef<HTMLDivElement>(null);
@@ -96,7 +139,7 @@ export function PortfolioRoom() {
     let game: RoomControls | null = null;
     void import("./room-game")
       .then((m) =>
-        m.createGame(el, v, abort.signal, setView, setNear, setInBed, ([a, b, c]) => {
+        m.createGame(el, v, abort.signal, enterView, setNear, setInBed, ([a, b, c]) => {
           const nav = laptopNav.current;
           if (!nav) return;
           const w = el.clientWidth,
@@ -121,6 +164,7 @@ export function PortfolioRoom() {
         }
         game = result;
         controls.current = result;
+        result.setClock(handAngles(new Date()));
         result.setPersona(selected.current.persona);
         result.setSeason(selected.current.season);
         setState(result.flat ? "flat" : "ready");
@@ -204,206 +248,222 @@ export function PortfolioRoom() {
           </button>
         ))}
       </div>
-      <div
-        ref={stage}
-        className="room-stage"
-        data-state={state}
-        data-view={view}
-        data-season={season}
-        data-persona={persona}
-        onKeyDown={(e) => {
-          if (view !== "room" && e.key === "Escape") {
-            e.preventDefault();
-            returnToRoom();
-            return;
-          }
-          if (view === "desk" && !e.altKey && !e.ctrlKey && !e.metaKey) {
-            if (["ArrowLeft", "ArrowRight", "Home"].includes(e.key)) {
+      <div className="room-play">
+        <div
+          ref={stage}
+          className="room-stage"
+          data-state={state}
+          data-view={view}
+          data-season={season}
+          data-persona={persona}
+          onKeyDown={(e) => {
+            if (view !== "room" && e.key === "Escape") {
               e.preventDefault();
-              setPage((n) =>
-                e.key === "Home"
-                  ? 0
-                  : e.key === "ArrowLeft"
-                    ? Math.max(0, n - 1)
-                    : Math.min(pages.length - 1, n + 1),
+              returnToRoom();
+              return;
+            }
+            if (view === "desk" && !e.altKey && !e.ctrlKey && !e.metaKey) {
+              if (["ArrowLeft", "ArrowRight", "Home"].includes(e.key)) {
+                e.preventDefault();
+                setPage((n) =>
+                  e.key === "Home"
+                    ? 0
+                    : e.key === "ArrowLeft"
+                      ? Math.max(0, n - 1)
+                      : Math.min(pages.length - 1, n + 1),
+                );
+              }
+              return;
+            }
+            if (view !== "tv" || e.altKey || e.metaKey || e.ctrlKey || !video.current) return;
+            const v = video.current;
+            if (e.code === "KeyK") {
+              e.preventDefault();
+              toggleVideo();
+            }
+            if (e.code === "KeyM") {
+              e.preventDefault();
+              muteVideo();
+            }
+            if ((e.code === "KeyJ" || e.code === "KeyL") && Number.isFinite(v.duration)) {
+              e.preventDefault();
+              v.currentTime = Math.min(
+                v.duration,
+                Math.max(0, v.currentTime + (e.code === "KeyJ" ? -10 : 10)),
               );
             }
-            return;
-          }
-          if (view !== "tv" || e.altKey || e.metaKey || e.ctrlKey || !video.current) return;
-          const v = video.current;
-          if (e.code === "KeyK") {
-            e.preventDefault();
-            toggleVideo();
-          }
-          if (e.code === "KeyM") {
-            e.preventDefault();
-            muteVideo();
-          }
-          if ((e.code === "KeyJ" || e.code === "KeyL") && Number.isFinite(v.duration)) {
-            e.preventDefault();
-            v.currentTime = Math.min(v.duration, Math.max(0, v.currentTime + (e.code === "KeyJ" ? -10 : 10)));
-          }
-        }}
-      >
-        <img
-          className="room-poster"
-          src={
-            persona === "Panda" ? "/room/room-preview.webp" : "/room/room-" + persona.toLowerCase() + ".webp"
-          }
-          alt="창호 창, 세이지색 소파, 꽃병과 액자가 있는 선반, TV를 놓은 한국식 방의 3D 모형"
-          width="1120"
-          height="800"
-          loading="lazy"
-        />
-        {entered && (
-          <div
-            ref={canvas}
-            className="room-canvas"
-            tabIndex={0}
-            role="application"
-            aria-label="작업실. W는 오른쪽 위, A는 왼쪽 위, S는 왼쪽 아래, D는 오른쪽 아래로 걷습니다. F로 살펴봅니다. 마우스 휠로 확대하거나 축소합니다."
-          />
-        )}
-        <video
-          className="room-video"
-          ref={video}
-          playsInline
-          loop
-          preload="none"
-          aria-label="VitAlGuard 팀 시연 영상"
-          onError={() => setMediaError(true)}
-        />
-        {(state === "preview" || state === "loading") && (
-          <button type="button" className="room-enter" disabled={!interactive || entered} onClick={enter}>
-            {state === "loading" ? "방을 여는 중…" : "방에 들어가기"} <span aria-hidden="true">›</span>
-          </button>
-        )}
-        {view !== "room" && (
-          <button ref={back} type="button" className="room-back" onClick={returnToRoom}>
-            ‹ 방으로
-          </button>
-        )}
-        {view === "photos" && state === "flat" && (
+          }}
+        >
           <img
-            className="room-window-still"
-            src="/room/shelf-front.webp"
-            alt="액자, 꽃병과 나무 선반을 정면에서 본 모습"
+            className="room-poster"
+            src={
+              persona === "Panda"
+                ? "/room/room-preview.webp"
+                : "/room/room-" + persona.toLowerCase() + ".webp"
+            }
+            alt="창호 창, 세이지색 소파, 꽃병과 액자가 있는 선반, TV를 놓은 한국식 방의 3D 모형"
+            width="1120"
+            height="800"
+            loading="lazy"
           />
-        )}
-        {view === "switch" && (
-          <section className="room-season-panel" aria-label="계절 전등 스위치">
-            <h3>계절 스위치</h3>
-            <div className="room-season-options">
-              {seasons.map((s) => (
+          {(state === "preview" || state === "loading") && <PreviewClock angles={clock} />}
+          {entered && (
+            <div
+              ref={canvas}
+              className="room-canvas"
+              tabIndex={0}
+              role="application"
+              aria-label="작업실. W는 오른쪽 위, A는 왼쪽 위, S는 왼쪽 아래, D는 오른쪽 아래로 걷습니다. F로 살펴봅니다. 마우스 휠로 확대하거나 축소합니다."
+            />
+          )}
+          <video
+            className="room-video"
+            ref={video}
+            playsInline
+            loop
+            preload="none"
+            aria-label="VitAlGuard 팀 시연 영상"
+            onError={() => setMediaError(true)}
+          />
+          {(state === "preview" || state === "loading") && (
+            <button type="button" className="room-enter" disabled={!interactive || entered} onClick={enter}>
+              {state === "loading" ? "방을 여는 중…" : "방에 들어가기"} <span aria-hidden="true">›</span>
+            </button>
+          )}
+          {view !== "room" && (
+            <button ref={back} type="button" className="room-back" onClick={returnToRoom}>
+              ‹ 방으로
+            </button>
+          )}
+          {view === "photos" && state === "flat" && (
+            <img
+              className="room-window-still"
+              src="/room/shelf-front.webp"
+              alt="액자, 꽃병과 나무 선반을 정면에서 본 모습"
+            />
+          )}
+          {view === "switch" && (
+            <section className="room-season-panel" aria-label="계절 전등 스위치">
+              <h3>계절 스위치</h3>
+              <div className="room-season-options">
+                {seasons.map((s) => (
+                  <button
+                    type="button"
+                    key={s.id}
+                    aria-pressed={season === s.id}
+                    onClick={() => {
+                      setSeason(s.id);
+                      returnToRoom();
+                    }}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+            </section>
+          )}
+          {view === "desk" && (
+            <div ref={laptopNav} className="room-laptop-nav" role="group" aria-label="노트북 화면">
+              <div className="room-reader-text" aria-live="polite">
+                <h3>{pages[page].title}</h3>
+                <p>{pages[page].lines.join(" ")}</p>
+              </div>
+              {pageButtons.map((b, i) => (
                 <button
+                  key={b.label}
                   type="button"
-                  key={s.id}
-                  aria-pressed={season === s.id}
-                  onClick={() => {
-                    setSeason(s.id);
-                    returnToRoom();
-                  }}
+                  aria-label={b.label}
+                  disabled={i === 1 ? page === pages.length - 1 : page === 0}
+                  style={{ left: b.x, width: b.width }}
+                  onClick={() =>
+                    setPage((n) =>
+                      i === 0 ? Math.max(0, n - 1) : i === 1 ? Math.min(pages.length - 1, n + 1) : 0,
+                    )
+                  }
                 >
-                  {s.label}
+                  {b.label}
                 </button>
               ))}
             </div>
-          </section>
-        )}
-        {view === "desk" && (
-          <div ref={laptopNav} className="room-laptop-nav" role="group" aria-label="노트북 화면">
-            <div className="room-reader-text" aria-live="polite">
-              <h3>{pages[page].title}</h3>
-              <p>{pages[page].lines.join(" ")}</p>
-            </div>
-            {pageButtons.map((b, i) => (
-              <button
-                key={b.label}
-                type="button"
-                aria-label={b.label}
-                disabled={i === 1 ? page === pages.length - 1 : page === 0}
-                style={{ left: b.x, width: b.width }}
-                onClick={() =>
-                  setPage((n) =>
-                    i === 0 ? Math.max(0, n - 1) : i === 1 ? Math.min(pages.length - 1, n + 1) : 0,
-                  )
-                }
-              >
-                {b.label}
-              </button>
-            ))}
-          </div>
-        )}
-        {view === "notebook" && (
-          <section className="room-note-panel" aria-label="시장조사 노트">
-            <h3>발주기관과 시공사의 구매 방식</h3>
-            <p>
-              안전 솔루션 6개사의 공개 기능을 비교하고 기관 회신을 검토했습니다. 발주기관에는 검증 서비스의
-              연간 구독을, 시공사에는 현장별 장비 임대와 관제 월 요금을 제안했습니다.
-            </p>
-            <a className="room-panel-action" href="#AI기획" onClick={returnToRoom}>
-              포트폴리오에서 읽기 ↗
+          )}
+          {view === "notebook" && (
+            <section className="room-note-panel" aria-label="시장조사 노트">
+              <h3>발주기관과 시공사의 구매 방식</h3>
+              <p>
+                안전 솔루션 6개사의 공개 기능을 비교하고 기관 회신을 검토했습니다. 발주기관에는 검증 서비스의
+                연간 구독을, 시공사에는 현장별 장비 임대와 관제 월 요금을 제안했습니다.
+              </p>
+              <a className="room-panel-action" href="#AI기획" onClick={returnToRoom}>
+                포트폴리오에서 읽기 ↗
+              </a>
+            </section>
+          )}
+          {view === "photos" && (
+            <>
+              <div className="room-veil" aria-hidden="true" />
+              <RoomGallery />
+            </>
+          )}
+          {activeTV && (
+            <>
+              <span className="room-tv-title">VitAlGuard 시연 영상</span>
+              <RoomPlayer media={activeTV} stage={stage} onToggle={toggleVideo} onMute={muteVideo} />
+            </>
+          )}
+          {view === "tv" && mediaError && (
+            <a className="room-media-fallback" href={film.youtube} target="_blank" rel="noopener noreferrer">
+              YouTube에서 시청하기 ↗
             </a>
-          </section>
-        )}
-        {view === "photos" && (
-          <>
-            <div className="room-veil" aria-hidden="true" />
-            <RoomGallery />
-          </>
-        )}
-        {activeTV && (
-          <>
-            <span className="room-tv-title">VitAlGuard 시연 영상</span>
-            <RoomPlayer media={activeTV} stage={stage} onToggle={toggleVideo} onMute={muteVideo} />
-          </>
-        )}
-        {view === "tv" && mediaError && (
-          <a className="room-media-fallback" href={film.youtube} target="_blank" rel="noopener noreferrer">
-            YouTube에서 시청하기 ↗
-          </a>
-        )}
-        {view === "room" && near && playing && (
-          <button
-            className="room-interact"
-            type="button"
-            data-exhibit={near}
-            aria-label={
-              near === "bed"
-                ? inBed
-                  ? "일어나기"
-                  : "침대에 눕기"
-                : near === "sofa"
-                  ? "앉아서 TV 보기"
-                  : exhibitNames[near] + " 살펴보기"
-            }
-            onClick={() => {
-              controls.current?.interact();
-              canvas.current?.focus({ preventScroll: true });
-            }}
-          >
-            <kbd>F</kbd>{" "}
-            {near === "bed" ? (inBed ? "일어나기" : "눕기") : near === "sofa" ? "앉기" : exhibitNames[near]}
-          </button>
-        )}
-        {view === "room" && playing && !inBed && (
-          <RoomStick move={(x, y) => controls.current?.setStick(x, y)} />
-        )}
-        {state === "error" && (
-          <div role="alert" className="room-note-panel">
-            <p>작업실을 불러오지 못했습니다.</p>
+          )}
+          {playing && view === "room" && !inBed && tourTarget && near !== tourTarget && (
+            <span className="room-tour-marker" aria-hidden="true">
+              {Number(guide) + 1}
+            </span>
+          )}
+          {view === "room" && near && playing && (
             <button
+              className="room-interact"
               type="button"
-              className="room-panel-action"
+              data-exhibit={near}
+              aria-label={
+                near === "bed"
+                  ? inBed
+                    ? "일어나기"
+                    : "침대에 눕기"
+                  : near === "sofa"
+                    ? "앉아서 TV 보기"
+                    : exhibitNames[near] + " 살펴보기"
+              }
               onClick={() => {
-                setEntered(false);
-                setState("preview");
+                controls.current?.interact();
+                canvas.current?.focus({ preventScroll: true });
               }}
             >
-              다시 열기
+              <kbd>F</kbd>{" "}
+              {near === "bed" ? (inBed ? "일어나기" : "눕기") : near === "sofa" ? "앉기" : exhibitNames[near]}
             </button>
-          </div>
+          )}
+          {view === "room" && playing && !inBed && (
+            <RoomStick move={(x, y) => controls.current?.setStick(x, y)} />
+          )}
+          {state === "error" && (
+            <div role="alert" className="room-note-panel">
+              <p>작업실을 불러오지 못했습니다.</p>
+              <button
+                type="button"
+                className="room-panel-action"
+                onClick={() => {
+                  setEntered(false);
+                  setState("preview");
+                }}
+              >
+                다시 열기
+              </button>
+            </div>
+          )}
+        </div>
+        {playing && view === "room" && !inBed && (
+          <RoomGuide state={guide} start={startGuide} close={closeGuide} />
         )}
       </div>
       {view === "room" && (

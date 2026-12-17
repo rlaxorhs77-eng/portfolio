@@ -1,9 +1,6 @@
-// Glass corners in room coordinates, clockwise from the upper left.
-export const laptopCorners = [
-  [2.4425, 1.115, -2.10345],
-  [2.9575, 1.115, -2.10345],
-  [2.4425, 0.845, -2.08455],
-];
+import layout from "./room-layout.json";
+
+export const laptopCorners = layout.laptop.corners;
 export const pages = [
   {
     title: "주간보고서 접근 권한",

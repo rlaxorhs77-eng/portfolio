@@ -1,6 +1,7 @@
 import { drawLaptop, laptopCorners } from "./room-laptop";
 import { createWindowFilm } from "./window-film";
 import { personas, seasons, type Season } from "./room-content";
+import { paintHands, handAngles } from "./room-clock";
 import type { Display } from "./room-game";
 
 async function loadImage(name: string) {
@@ -74,6 +75,7 @@ export async function createSpriteDisplay(
     drawW = 1,
     drawH = 1,
     zoomRoom = true;
+  let clock = handAngles(new Date());
   let active: Season = "Spring",
     w = 1,
     h = 1;
@@ -84,6 +86,9 @@ export async function createSpriteDisplay(
     ) as Point;
   }
   return {
+    setClock(angles) {
+      clock = angles;
+    },
     setPage(index) {
       drawLaptop(index, laptopCanvas);
     },
@@ -128,6 +133,7 @@ export async function createSpriteDisplay(
       ctx.translate((w - dw) / 2, (h - dh) / 2);
       ctx.scale(dw, dh);
       ctx.drawImage(plate, 0, 0, 1, 1);
+      if (view === "room") paintHands(ctx, clock, project);
       if (view === "room" && p.bed > 0.015) {
         const bed = bedSheets.get(active)!,
           cw = bed.width / 8,
@@ -144,10 +150,12 @@ export async function createSpriteDisplay(
       }
       if (view === "room" || view === "desk") {
         const [a, b, c] = laptopCorners.map(([x, y, z]) => project(x, z, y, viewBasis));
-        ctx.save();
-        ctx.transform(b[0] - a[0], b[1] - a[1], c[0] - a[0], c[1] - a[1], a[0], a[1]);
-        ctx.drawImage(laptopCanvas, 0, 0, 1, 1);
-        ctx.restore();
+        if ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0) {
+          ctx.save();
+          ctx.transform(b[0] - a[0], b[1] - a[1], c[0] - a[0], c[1] - a[1], a[0], a[1]);
+          ctx.drawImage(laptopCanvas, 0, 0, 1, 1);
+          ctx.restore();
+        }
       }
       if (view === "desk") {
         ctx.restore();

@@ -74,7 +74,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Chapter id="작업실" title="태곤의 작업실" icon="tablet">
+      <Chapter id="작업실" title="김태곤의 작업실(포트폴리오 개요)" description="언리얼엔진으로 테스팅 완료 · 차후 Cloud GPU Server 운영 시 전환 가능" icon="tablet">
         <PortfolioRoom />
       </Chapter>
 

@@ -105,6 +105,8 @@ export async function createDisplay(
   room.traverse((node) => {
     if (node instanceof T.Mesh && node.morphTargetDictionary?.Tucked !== undefined) quilts.push(node);
   });
+  const hourHand = room.getObjectByName("ClockHour"),
+    minuteHand = room.getObjectByName("ClockMinute");
   const pin = new T.Vector3();
   const legacy = room.getObjectByName("WindowOutside");
   if (legacy) legacy.visible = false;
@@ -166,12 +168,12 @@ export async function createDisplay(
       }
     } else if (mode === "desk") {
       destHeight = Math.max(0.326, 0.62 / aspect);
-      wantedAim.set(2.7, 0.98, -2.094);
-      wantedPosition.set(2.7, 1.045, -1.17);
+      wantedAim.set(2.904, 0.98, -0.02);
+      wantedPosition.set(1.98, 1.045, -0.02);
     } else if (mode === "notebook") {
       destHeight = Math.max(2.9, 3.9 / aspect);
-      wantedAim.set(0.28, 0.58, 0.16);
-      wantedPosition.set(1.88, 3.25, 3.26);
+      wantedAim.set(0.28, 0.58, -0.27);
+      wantedPosition.set(1.88, 3.25, 2.83);
     } else {
       destHeight = Math.max(1.75, 2.95 / aspect);
       const shelfAim = 1.45 - (width < 480 ? 0.3 : 0.23) * destHeight;
@@ -218,6 +220,10 @@ export async function createDisplay(
     projectPoint(x, y, z) {
       pin.set(x, y, z).project(camera);
       return [(pin.x + 1) / 2, (1 - pin.y) / 2];
+    },
+    setClock(angles) {
+      if (hourHand) hourHand.rotation.z = -angles.hour;
+      if (minuteHand) minuteHand.rotation.z = -angles.minute;
     },
     setPage(index) {
       drawLaptop(index, laptopCanvas);

@@ -3,6 +3,8 @@ import type { Exhibit, Persona, RoomView, Season } from "./room-content";
 import layout from "./room-layout.json";
 import { laptopCorners } from "./room-laptop";
 
+import type { HandAngles } from "./room-clock";
+
 export interface Player {
   x: number;
   z: number;
@@ -24,6 +26,7 @@ export interface Display {
   draw(player: Player, view: RoomView, dt: number, reduced: boolean, zoom: Zoom): void;
   setSeason(season: Season): void;
   setPage(page: number): void;
+  setClock(angles: HandAngles): void;
   projectPoint(x: number, y: number, z: number, zoom: Zoom): [number, number];
   dispose(): void;
 }
@@ -126,6 +129,7 @@ export async function createGame(
     mode = next;
     onView(next);
   }
+  let tourTarget: Exhibit | null = null;
   let bedActive = false,
     gettingIn = false,
     bedFromX = 0,
@@ -152,7 +156,7 @@ export async function createGame(
       standingX = player.x;
       standingZ = player.z;
       player.seated = true;
-      player.x = 0.45;
+      player.x = standingX < 0.32 ? -0.18 : 0.82;
       player.z = 1.72;
       player.heading = Math.PI;
       seatTime = 0;
@@ -222,8 +226,11 @@ export async function createGame(
     let closest: Exhibit | null = null,
       distance = 0.6;
     for (const key of exhibits) {
-      const [x, z] = layout.exhibits[key].stop,
-        d = Math.hypot(x - player.x, z - player.z);
+      const [x, z] = layout.exhibits[key].stop;
+      let d = Math.hypot(x - player.x, z - player.z);
+      if (key === "sofa")
+        for (const [ax, az] of layout.exhibits.sofa.access)
+          d = Math.min(d, Math.hypot(ax - player.x, az - player.z));
       if (d < distance) {
         closest = key;
         distance = d;
@@ -266,11 +273,19 @@ export async function createGame(
     display.draw(player, mode, dt, reduced.matches, zoom);
     if (near && mode === "room" && !player.seated) {
       const [x, y, z] = layout.exhibits[near].pin;
-      const [u, v] = display.projectPoint(x, y, z, zoom);
+      const [u, v] = display.projectPoint(near === "sofa" ? (player.x < 0.32 ? -0.18 : 0.82) : x, y, z, zoom);
       const style = surface.parentElement!.style;
       style.setProperty("--pin-x", (100 * u).toFixed(2) + "%");
       style.setProperty("--pin-y", (100 * v).toFixed(2) + "%");
       style.setProperty("--pin-visibility", u < 0 || u > 1 || v < 0 || v > 1 ? "hidden" : "visible");
+    }
+    if (tourTarget && mode === "room") {
+      const [x, y, z] = layout.exhibits[tourTarget].pin;
+      const [u, v] = display.projectPoint(x, y, z, zoom);
+      const style = surface.parentElement!.style;
+      style.setProperty("--tour-x", (u * 100).toFixed(2) + "%");
+      style.setProperty("--tour-y", (v * 100).toFixed(2) + "%");
+      style.setProperty("--tour-visibility", u < 0 || u > 1 || v < 0 || v > 1 ? "hidden" : "visible");
     }
     if (mode === "desk")
       positionLaptop(laptopCorners.map(([x, y, z]) => display.projectPoint(x, y, z, zoom)));
@@ -320,6 +335,10 @@ export async function createGame(
     setPersona: (value: Persona) => {
       player.persona = value;
     },
+    guideTo: (target: Exhibit | null) => {
+      tourTarget = target;
+    },
+    setClock: display.setClock,
     setPage: (index: number) => display.setPage(index),
     setSeason: (value: Season) => display.setSeason(value),
     dispose() {
