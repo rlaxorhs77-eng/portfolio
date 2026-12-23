@@ -4,7 +4,7 @@ import { cutaways } from "./cutaways";
 const areas = {
   db: /데이터베이스|데이타베이스|db|postgres|sql|erd|보안|권한|조회범위|접근제어|rls|스키마|테이블/,
   gas: /가스|gaspod|센서|배터리|잔량|63%|37v|esp32|산소|온습도|아크릴|3d프린팅|프로토타입|납땜|전압|충전|펌웨어|mq7|mq136|sen0322|bme280|일산화탄소|황화수소|음소거|arduino|아두이노|plc|피엘씨|생산설비|자동화설비/,
-  aed: /aed|제세동|심장충격기|경광등|라즈베리|raspberry|전극패드|패드교체|수동경보|슬라이드스위치/,
+  aed: /aed|제세동|심장충격기|경광등|라즈베리|raspberry|위치알림|위치안내|수동경보|슬라이드스위치/,
   tablet:
     /태블릿|테블릿|태블렛|타블렛|tablet|점검사진|사진전송|사진을보|결과불명|중복|재전송|전송이력|등록여부|스타일러스|펜입력|필기|오프라인|compose/,
   watch: /워치|와치|watch|낙상|오탐|오경보|넘어|87%|머신러닝|기계학습|인공지능모델|ml|onnx|웨어러블|28g|충격/,
@@ -19,6 +19,7 @@ export type GuideReply = {
   prompts?: string[];
 };
 
+const aedPurpose = "워치가 낙상을 감지하면 AED-alert가 빛과 소리로 주변 작업자에게 제세동기 위치를 알립니다.";
 const pages: Record<Topic, { id: string; label: string; text: string; work: string; questions: string[] }> = {
   db: {
     id: "db",
@@ -37,9 +38,9 @@ const pages: Record<Topic, { id: string; label: string; text: string; work: stri
   aed: {
     id: "hardware",
     label: "AED-alert",
-    text: "AED-alert는 제세동기 배터리와 전극 패드 상태를 빛과 소리로 알리는 장치입니다. 김태곤 님은 경광등과 부저를 제어하고 재부팅 후에도 경보 프로그램이 자동으로 시작되는지 확인했습니다.",
-    work: "장비의 경보 제어와 전원 복구 시험을 맡을 수 있습니다. 통신 끊김과 경보 해제를 구분하고 재부팅 뒤에도 경보 기능이 복구되는지 검수하는 일입니다.",
-    questions: ["AED 통신이 끊기면 어떻게 되나요?", "AED-alert 단면도 보여주세요"],
+    text: aedPurpose + " 김태곤 님은 제세동기가 있는 곳에서 빨간 경광등이 깜빡이고 부저 4개가 차례로 울리도록 시제품을 만들었습니다.",
+    work: "현장 알림 장치 개발과 경광등·부저 제어를 맡을 수 있습니다. 설비마다 알림 장치를 연결하면 작업자가 빛과 소리로 어느 설비에 이상이 생겼는지 바로 찾을 수 있습니다.",
+    questions: ["왜 빛과 소리를 함께 썼나요?", "AED-alert 단면도 보여주세요"],
   },
   tablet: {
     id: "tablet",
@@ -122,13 +123,17 @@ function specific(topic: Topic, q: string): GuideReply {
           ? part.name + " — " + part.use
           : topic === "gas"
             ? "위쪽에는 일산화탄소·산소·온습도 센서, 가운데에는 ESP32-S3 제어 보드, 아래에는 황화수소 센서와 배터리가 있습니다."
-            : "라즈베리 파이가 서버의 상태를 확인하고, 표시등과 부저 4개를 제어합니다. 수동 경보 버튼과 전원 스위치도 있습니다.";
+            : "라즈베리 파이가 경광등과 부저 4개를 제어해 제세동기 위치를 알립니다. 수동 경보 버튼과 전원 스위치도 있습니다.";
       result.link = pageLink(device.title + " 보기", topic + "-cutaway");
     } else if (topic === "aed" && /버튼|수동경보/.test(q))
       result.message = "수동 경보 버튼을 누르면 서버와 연결되지 않아도 1분간 경보가 울립니다.";
-    else if (topic === "aed" && /통신|해제|끊|제어|서버|동작|작동|시험|테스트|멈추|멈출|꺼지|꺼져/.test(q))
+    else if (topic === "aed" && /통신|해제|끊|멈추|멈출|꺼지|꺼져/.test(q))
       result.message =
-        "전극 패드 교체 경보가 울리던 중 통신이 끊겨도 경광등은 계속 깜빡이고 부저는 울립니다. 담당자가 패드 교체가 끝났다고 오해하지 않도록 서버에서 ‘해제’ 신호를 받았을 때만 경보를 끄도록 했습니다.";
+        "제세동기 위치를 알리던 중 통신이 끊겨도 경광등과 부저는 계속 작동합니다. 서버에서 해제 신호가 오면 알림을 멈춥니다.";
+    else if (topic === "aed" && /빛과소리|소음|가려/.test(q))
+      result.message = aedPurpose + " 기계 소음에 부저 소리가 묻히거나 설비에 가려 경광등이 보이지 않을 수 있어 두 가지를 함께 썼습니다.";
+    else if (topic === "aed" && /재부팅|시험|테스트|검증/.test(q))
+      result.message = "시제품이 알림 신호를 받으면 빨간 경광등이 깜빡이고 부저 4개가 차례로 울립니다. 전원을 껐다 켜도 제세동기 위치 알림 프로그램이 자동으로 실행되는 것을 확인했습니다.";
     else if (topic === "gas" && /센서|측정|가스종류|몇초|주기/.test(q) && !/배터리|전압/.test(q))
       result.message =
         "MQ-7은 일산화탄소, SEN0322는 산소, MQ-136은 황화수소에 반응하고 BME280은 온도·습도·기압을 측정합니다. 시제품의 측정값은 5초마다 서버에 전달합니다.";
@@ -220,7 +225,8 @@ export function answerPortfolio(question: string, last?: Topic): GuideReply {
     );
   if (
     /몇명|팀구성|인원|팀규모|팀프로젝트|기간|언제|몇월|팀원은|역할분담|협업/.test(q) &&
-    !/워치|모듈|배터리/.test(q)
+    !/워치|모듈|배터리/.test(q) &&
+    !areas.aed.test(q)
   )
     return make(
       "2026년 6월부터 10월까지 2명이 함께 진행했습니다. 팀원은 기본 관제 화면과 서버, 워치 앱과 모듈 연동을 담당했습니다. " +
@@ -248,19 +254,24 @@ export function answerPortfolio(question: string, last?: Topic): GuideReply {
     !found.length
   )
     return make(
-      "가스와 온습도를 측정하는 GasPod와 제세동기의 점검 상태를 알리는 AED-alert를 만들었습니다. 내부 부품도 각각 살펴볼 수 있습니다.",
+      "GasPod는 가스와 온습도를 측정합니다. " + aedPurpose,
       "현장 하드웨어 보기",
       "hardware",
       ["GasPod 단면도", "AED-alert 단면도"],
     );
   if (found.includes("aed") && found.includes("gas") && /gaspod|가스포드/.test(q))
     return make(
-      "GasPod는 가스와 주변 환경을 측정하고, AED-alert는 제세동기 배터리와 전극 패드의 점검 상태를 빛과 소리로 알립니다.",
+      "GasPod는 가스와 주변 환경을 측정합니다. " + aedPurpose,
       "두 장치 비교하기",
       "hardware",
       ["GasPod 단면도", "AED-alert 단면도"],
     );
-  if (last === "aed" && /배터리/.test(q) && !/가스|gaspod|63%|37v|꺼졌|잔량|보정/.test(q))
+  if (
+    found.includes("watch") &&
+    !found.includes("aed") &&
+    /낙상.{0,6}(감지|판정|인식).{0,3}(하면|되면|후|다음)|낙상.{0,3}(발생하면|발생시)/.test(q) &&
+    !/오탐|한계|정확|모델|기준/.test(q)
+  )
     return specific("aed", q);
   const chosen = found.includes("aed")
     ? "aed"
