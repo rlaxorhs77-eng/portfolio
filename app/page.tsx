@@ -87,7 +87,7 @@ function Work() {
               <CaseStory
                 id="hardware"
                 role="현장 하드웨어"
-                title="가스 감지기가 꺼졌는데 잔량은 63%"
+                title="전원이 꺼졌는데 잔량은 63%"
                 scope="GasPod 제어 프로그램과 케이스 제작, 배터리 잔량 보정"
                 situation="가스 감지기 GasPod가 꺼졌는데도 관제 화면에는 배터리가 63% 남았다고 표시됐습니다."
                 task="작업자가 충전 시점을 놓치지 않도록 잔량 표시를 실제 작동 상태에 맞춰야 했습니다."
