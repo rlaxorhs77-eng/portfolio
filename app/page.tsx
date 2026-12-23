@@ -224,7 +224,7 @@ function Work() {
                 </>
               }
               job="서비스 웹 AI 챗봇 개발 · 구매자 정보 보안 설계"
-              contribution="회사 서비스 웹의 AI 챗봇 및 AI 검색 기능 설계 및 검증을 통해 고객 정보와 같은 민감 정보를 철저히 지키겠습니다."
+              contribution="회사 서비스 웹의 AI 챗봇· AI 검색 기능 설계 및 검증을 통해 고객 정보와 같은 민감 정보를 철저히 지키겠습니다."
             />
             <div>
               <Gallery label="현장 챗봇 시연 화면과 서버 규칙" variant="chatbot" items={chatbot} />

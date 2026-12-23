@@ -1,27 +1,136 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="770" viewBox="0 0 760 770" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" fill="#16352e">
-  <title>작업 배치 질문을 처리하는 서버 규칙과 AI의 역할</title>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="800" height="748" viewBox="0 0 800 748" fill="#16352e"
+     font-family="system-ui, -apple-system, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+  <title>LLM(챗봇의 엔진)의 위치 시각화</title>
+  <desc>사내 서버는 권한을 확인한 뒤 데이터베이스를 조회합니다. 하네스가 입력에서 실명과 심박수를 빼고 LLM이 작성한 답변을 검증합니다. LLM의 데이터베이스 직접 조회는 차단됩니다.</desc>
   <defs>
-    <marker id="head" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
-      <path fill="#44806a" d="M0 0 6 3.5 0 7Z"/>
-    </marker>
+    <linearGradient id="board" x2=".9" y2="1">
+      <stop stop-color="#f9fbfa"/><stop offset="1" stop-color="#edf5f1"/>
+    </linearGradient>
+    <linearGradient id="steel" x2=".8" y2=".9">
+      <stop stop-color="#f4f9fc"/><stop offset="1" stop-color="#b8cddb"/>
+    </linearGradient>
+    <linearGradient id="server" x2=".1" y2="1">
+      <stop stop-color="#4d7086"/><stop offset="1" stop-color="#1f394c"/>
+    </linearGradient>
+    <linearGradient id="disk">
+      <stop stop-color="#385f86"/><stop offset=".17" stop-color="#7fadd5"/>
+      <stop offset=".36" stop-color="#598bb6"/><stop offset=".8" stop-color="#2f567d"/>
+      <stop offset="1" stop-color="#193b5d"/>
+    </linearGradient>
+    <linearGradient id="chip" x2=".85" y2="1">
+      <stop stop-color="#27876b"/><stop offset="1" stop-color="#074432"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".65" y2="1">
+      <stop stop-color="#95eac6"/><stop offset=".53" stop-color="#37a682"/>
+      <stop offset="1" stop-color="#0b5949"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.25" fill="#174d42" opacity=".09"/>
+    </pattern>
+    <filter id="lift" x="-40%" y="-40%" width="180%" height="200%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#123f39" flood-opacity=".15"/>
+    </filter>
+    <g id="rack">
+      <path d="M0 0 15-12H107L93 0Z" fill="url(#steel)" stroke="#9eb5c4" stroke-linejoin="round"/>
+      <path d="M93 0 107-12V9L93 21Z" fill="#203d51"/>
+      <rect width="94" height="22" rx="4" fill="url(#server)" stroke="#1b3a4f"/>
+      <path d="M9 8H48M9 14H48" stroke="#102c40" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="72" cy="11" r="3.3" fill="#8ce3cc"/><circle cx="83" cy="11" r="3.3" fill="#e2f691"/>
+    </g>
+    <g id="platter">
+      <path d="M-46 0v18a46 14 0 0 0 92 0V0" fill="url(#disk)" stroke="#2c5677"/>
+      <ellipse rx="46" ry="14" fill="url(#steel)" stroke="#a5bfcc" stroke-width="1.5"/>
+      <circle cx="25" cy="19" r="2.5" fill="#b9ffd9"/><circle cx="34" cy="16.5" r="2.5" fill="#b9ffd9"/>
+    </g>
+    <path id="pins" d="M-47-70V-82M-28-70V-82M-9-70V-82M10-70V-82M29-70V-82M48-70V-82"
+          stroke="#2c816c" stroke-width="7" stroke-linecap="round"/>
+    <path id="in" d="M359 191V200Q359 211 348 211H308Q293 211 293 226V326"/>
+    <path id="out" d="M682 326V166Q682 144 660 144H604"/>
+    <path id="read" d="M293 143H131Q106 143 106 168V303"/>
+    <path id="query" d="M106 465V633Q106 658 131 658H292"/>
+    <style>
+      text {letter-spacing:-.035em}
+      .path {fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:4}
+      .caption {font-size:27px;font-weight:700}
+      .data {stroke:#487ba6}
+      .ai {stroke:#218366}
+      .trace {stroke:white;stroke-width:4;stroke-dasharray:1 20;opacity:0}
+      @media (prefers-reduced-motion:no-preference) {
+        .trace {animation:move 4s linear 1}
+        @keyframes move {0%,100%{opacity:0}15%,85%{opacity:.95}to{stroke-dashoffset:-126}}
+      }
+    </style>
   </defs>
-  <rect width="760" height="770" rx="24" fill="#f3f7f4"/>
-  <g text-anchor="middle">
-    <text x="380" y="53" font-size="31" font-weight="750">작업 배치 문의 처리 과정</text>
-    <rect x="68" y="88" width="624" height="194" rx="20" fill="white" stroke="#b2d2c5" stroke-width="2"/>
-    <text x="380" y="133" font-size="28" font-weight="700" fill="#126448">사내 서버 · 조회와 판정</text>
-    <text x="380" y="175" font-size="24">조회 권한을 확인하고 배치 기준을 적용합니다.</text>
-    <rect x="86" y="200" width="588" height="64" rx="14" fill="#eef4f0"/>
-    <text x="380" y="242" font-size="24" font-weight="630">실명과 심박수 등 원본 수치는 서버에 보관</text>
-    <path d="M380 282V348M380 472V513M380 634V675" stroke="#44806a" stroke-width="3" marker-end="url(#head)"/>
-    <text x="402" y="324" text-anchor="start" font-size="22" font-weight="620" fill="#126448">가명 · 등급 · 판정 근거</text>
-    <rect x="68" y="355" width="624" height="117" rx="20" fill="#155745"/>
-    <text x="380" y="401" font-size="28" font-weight="700" fill="#fff">HyperCLOVA X · 설명 작성</text>
-    <text x="380" y="442" font-size="24" fill="#fff">서버가 전달한 근거로 권고 이유를 설명합니다.</text>
-    <rect x="68" y="520" width="624" height="114" rx="20" fill="white" stroke="#b2d2c5" stroke-width="2"/>
-    <text x="380" y="563" font-size="28" font-weight="700" fill="#126448">사내 서버 · 답변 검사</text>
-    <text x="380" y="604" font-size="24">교정 후에도 규칙을 어기면 서버 권고문을 표시합니다.</text>
-    <rect x="150" y="682" width="460" height="65" rx="32.5" fill="#daeee4"/>
-    <text x="380" y="723" font-size="26" font-weight="700">감독관이 최종 배치를 결정합니다</text>
+  <rect width="800" height="748" rx="26" fill="url(#board)"/>
+  <rect width="800" height="748" rx="26" fill="url(#grid)"/>
+  <text x="400" y="59" text-anchor="middle" font-size="37" font-weight="780">LLM(챗봇의 엔진)의 위치 시각화</text>
+
+  <!-- Only the server has a route to the database. -->
+  <g class="path data">
+    <use xlink:href="#read"/><use xlink:href="#query"/>
+    <path d="m280 133 13 10-13 10m-1 495 13 10-13 10"/>
   </g>
+  <g transform="translate(106 350)" text-anchor="middle">
+    <circle r="44" fill="#e0edf9" stroke="#99b9d7" stroke-width="2"/>
+    <path d="M-14-3v-10a14 14 0 0 1 28 0v10" fill="none" stroke="#25557f" stroke-width="6"/>
+    <rect x="-23" y="-5" width="46" height="34" rx="8" fill="#305f8d"/>
+    <path d="M0 10V18" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <circle cy="9" r="5" fill="#fff"/>
+    <text class="caption" y="69" fill="#224e77">데이터 접근</text>
+    <text class="caption" y="102" fill="#224e77">권한 제한</text>
+  </g>
+  <g transform="translate(313 111)" filter="url(#lift)">
+    <use xlink:href="#rack" y="50"/><use xlink:href="#rack" y="25"/><use xlink:href="#rack"/>
+  </g>
+  <text x="446" y="154" font-size="34" font-weight="750">사내 서버</text>
+
+  <!-- Input and response checks run in the server-side harness. -->
+  <rect x="211" y="246" width="555" height="262" rx="36" fill="#e1f2ea" stroke="#49977a" stroke-width="3" stroke-dasharray="9 8"/>
+  <rect x="337" y="220" width="302" height="53" rx="26.5" fill="#126448"/>
+  <text x="488" y="256" text-anchor="middle" fill="white" font-size="29" font-weight="720">하네스 엔지니어링</text>
+  <g class="path ai">
+    <use xlink:href="#in"/><use xlink:href="#out"/>
+    <path d="M334 366H397M580 366H643"/>
+    <path d="m283 313 10 13 10-13m81 43 13 10-13 10m246-20 13 10-13 10M617 134l-13 10 13 10"/>
+    <g class="trace">
+      <use xlink:href="#in"/><use xlink:href="#out"/>
+      <path d="M334 366H389M580 366H636"/>
+    </g>
+  </g>
+  <g transform="translate(293 366)" fill="#115943" text-anchor="middle">
+    <circle r="37" fill="white" stroke="#9dcfb8" stroke-width="2"/>
+    <path d="M-20-15H20L6 2V15L-6 21V2Z" fill="none" stroke="#14694e" stroke-width="4.5" stroke-linejoin="round"/>
+    <text class="caption" y="73">실명·심박수</text><text class="caption" y="105">제외</text>
+  </g>
+  <g transform="translate(682 366)" fill="#115943" text-anchor="middle">
+    <circle r="37" fill="white" stroke="#9dcfb8" stroke-width="2"/>
+    <path d="M0-22 19-14V-1Q19 14 0 23Q-19 14-19-1V-14Z" fill="#d7f4e5" stroke="#14694e" stroke-width="4"/>
+    <path d="m-9-1 6 7 13-14" class="path" stroke="#14694e"/>
+    <text class="caption" y="73">답변 검증</text>
+  </g>
+  <g transform="translate(488 366)" text-anchor="middle">
+    <g filter="url(#lift)">
+      <use xlink:href="#pins"/><use xlink:href="#pins" transform="rotate(90)"/>
+      <use xlink:href="#pins" transform="rotate(180)"/><use xlink:href="#pins" transform="rotate(270)"/>
+      <rect x="-71" y="-71" width="142" height="142" rx="24" fill="url(#rim)"/>
+      <rect x="-63" y="-63" width="126" height="126" rx="19" fill="url(#chip)" stroke="#c8ffe5" stroke-width="1.5"/>
+    </g>
+    <path d="M0-51Q2-31 21-30Q2-28 0-10Q-2-28-21-30Q-2-31 0-51" fill="#bcf7d4"/>
+    <text y="37" fill="white" font-size="45" font-weight="820">LLM</text>
+    <text y="116" font-size="28" font-weight="730" fill="#134d3d">(챗봇의 엔진)</text>
+  </g>
+
+  <!-- The model never queries the DB directly. -->
+  <g transform="translate(488 557)">
+    <path d="M0-46V50" stroke="#b35a4a" stroke-width="3" stroke-dasharray="7 6"/>
+    <circle r="19" stroke="#b44637" stroke-width="5" fill="#fff6f2"/>
+    <path d="M-13-13 13 13" stroke="#b44637" stroke-width="5"/>
+    <text x="34" y="9" fill="#a4382d" class="caption">직접 조회 차단</text>
+  </g>
+  <g transform="translate(366 630)" filter="url(#lift)">
+    <use xlink:href="#platter" y="53"/><use xlink:href="#platter" y="26"/><use xlink:href="#platter"/>
+  </g>
+  <text x="442" y="654" font-size="34" font-weight="750">데이터베이스</text>
+  <text x="442" y="691" font-size="25" font-weight="600" fill="#486784">DB · 사내 원본 기록</text>
 </svg>
