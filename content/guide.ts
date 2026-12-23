@@ -19,6 +19,8 @@ export type GuideReply = {
   prompts?: string[];
 };
 
+const chargingResult = "충전기를 연결해 전압이 3.70V에서 4.03V로 오르자 관제 화면에 ‘충전’이 표시됐습니다. 충전 중에는 잔량과 남은 사용 시간을 숨겼습니다.";
+const signalLossResult = "최근 5분간 GasPod에서 전압을 받지 못하면 상세 화면에 ‘수신 부족’이 뜨고, 잔량 칸에는 ‘—’가 표시됩니다. 마지막 수치를 현재 잔량으로 오해하지 않도록 했습니다.";
 const aedPurpose = "워치가 낙상을 감지하면 AED-alert가 빛과 소리로 주변 작업자에게 제세동기 위치를 알립니다.";
 const pages: Record<Topic, { id: string; label: string; text: string; work: string; questions: string[] }> = {
   db: {
@@ -33,7 +35,7 @@ const pages: Record<Topic, { id: string; label: string; text: string; work: stri
     label: "GasPod",
     text: "GasPod는 산소, 일산화탄소, 황화수소와 온습도를 측정하는 시제품입니다. 김태곤 님은 제어 프로그램과 케이스를 만들고 배터리 잔량을 보정했습니다. 측정값은 5초마다 서버로 보냅니다.",
     work: "김태곤 님은 센서 장치 펌웨어 개발을 맡을 수 있습니다. 현장의 소리를 먼저 듣고 아크릴 커팅기와 3D 프린팅 기술로 현장에 맞는 프로토타입을 만들고, Arduino IDE로 센서 입력과 장치 출력을 제어한 경험을 바탕으로 PLC 기반 자동화 설비 제어 개발까지 지원할 계획입니다.",
-    questions: ["배터리가 63%인데 왜 꺼졌나요?", "GasPod 안에는 어떤 부품이 있나요?"],
+    questions: ["배터리가 63%인데 왜 꺼졌나요?", "충전기 연결과 통신 두절 때 잔량은요?", "GasPod 안에는 어떤 부품이 있나요?"],
   },
   aed: {
     id: "hardware",
@@ -134,12 +136,17 @@ function specific(topic: Topic, q: string): GuideReply {
       result.message = aedPurpose + " 기계 소음에 부저 소리가 묻히거나 설비에 가려 경광등이 보이지 않을 수 있어 두 가지를 함께 썼습니다.";
     else if (topic === "aed" && /재부팅|시험|테스트|검증/.test(q))
       result.message = "시제품이 알림 신호를 받으면 빨간 경광등이 깜빡이고 부저 4개가 차례로 울립니다. 전원을 껐다 켜도 제세동기 위치 알림 프로그램이 자동으로 실행되는 것을 확인했습니다.";
+    else if (topic === "gas" && /통신|두절|수신|끊|충전/.test(q))
+      result.message = [
+        /충전/.test(q) && chargingResult,
+        /통신|두절|수신|끊/.test(q) && signalLossResult,
+      ].filter(Boolean).join(" ");
     else if (topic === "gas" && /센서|측정|가스종류|몇초|주기/.test(q) && !/배터리|전압/.test(q))
       result.message =
         "MQ-7은 일산화탄소, SEN0322는 산소, MQ-136은 황화수소에 반응하고 BME280은 온도·습도·기압을 측정합니다. 시제품의 측정값은 5초마다 서버에 전달합니다.";
-    else if (topic === "gas" && /배터리|63|보정|전압|충전|꺼|시험|오류|문제|해결/.test(q))
+    else if (topic === "gas" && /배터리|잔량|63|보정|전압|꺼|시험|오류|문제|해결|검증|결과/.test(q))
       result.message =
-        "기기가 멈췄는데도 화면에는 배터리가 63% 남았다고 표시됐습니다. 시제품을 직접 방전해 보니 예상한 3.0V보다 높은 3.7V에서 전송이 멈췄습니다. 이때 잔량이 0%로 표시되도록 계산식을 고치고 10가지 상황에서 확인했습니다.";
+        "기기가 멈췄는데도 화면에는 배터리가 63% 남았다고 표시됐습니다. 시제품을 직접 방전해 보니 예상한 3.0V보다 높은 3.7V에서 전송이 멈췄습니다. 3.7V를 잔량 0%의 기준으로 바꿨고, 전원 판정 자동 테스트 17건을 모두 통과했습니다.";
   } else if (topic === "watch") {
     if (/한계|미탐|놓치|놓친|놓칠/.test(q))
       result.message =
@@ -243,7 +250,7 @@ export function answerPortfolio(question: string, last?: Topic): GuideReply {
   const found = topics.filter((t) => areas[t].test(q));
   if (!found.length && /강점|장점|집요함|책임감|문제해결능력|어려웠|힘들었/.test(q))
     return make(
-      "장치에서 나온 값이 담당자의 화면에 정확히 표시되는지 끝까지 확인한 경험이 있습니다. GasPod가 꺼졌는데도 잔량이 63%로 보이자 직접 방전 시험을 해 실제로 멈추는 전압을 찾고, 계산식을 고친 뒤 10가지 상황에서 다시 확인했습니다.",
+      "장치에서 나온 값이 담당자의 화면에 정확히 표시되는지 끝까지 확인한 경험이 있습니다. GasPod가 꺼졌는데도 잔량이 63%로 보이자 직접 방전 시험을 해 실제로 멈추는 전압을 찾고, 잔량 계산식을 고쳤습니다. 전원 판정 자동 테스트 17건이 모두 통과했습니다.",
       "배터리 잔량 보정 사례 보기",
       "hardware",
       pages.gas.questions,
@@ -283,7 +290,7 @@ export function answerPortfolio(question: string, last?: Topic): GuideReply {
   if (chosen) return specific(chosen, q);
   if (
     last &&
-    /그럼|그건|그거|어떻게|왜|원인|얼마|몇건|그때|문제|해결|어떤기술|기여|결과|수치|자세히|성과|시험|테스트|검증|단면도|부품|구체적|한계|미탐|오류|근거|기준|활용|무슨기술|통신|버튼|보드|부저|저항|해제|끊기|필기|재부팅/.test(
+    /그럼|그건|그거|어떻게|왜|원인|얼마|몇건|그때|문제|해결|어떤기술|기여|결과|수치|자세히|성과|시험|테스트|검증|단면도|부품|구체적|한계|미탐|오류|근거|기준|활용|무슨기술|통신|두절|수신|버튼|보드|부저|저항|해제|끊기|필기|재부팅/.test(
       q,
     )
   )
