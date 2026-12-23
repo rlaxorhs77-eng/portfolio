@@ -207,6 +207,8 @@ dialog[open] { animation: fade .2s ease-out; }
 .profile dd span { display: inline-block; color: var(--text); font-size: .92em; font-weight: 480; }
 .profile dd span::before { content: "·"; margin-inline: 3px 7px; }
 .profile-role { grid-column: -2 / -1; margin-top: 15px; color: var(--green); font-size: 18px; font-weight: 660; }
+.profile-goal { grid-column: -2 / -1; display: flex; align-items: baseline; gap: 14px; margin-top: 8px; font-size: 17px; line-height: 1.6; text-wrap: balance; }
+.profile-goal strong { flex: none; color: var(--muted); font-size: 15px; font-weight: 550; }
 @keyframes fade { from {opacity: 0;} to {opacity: 1;} }
 @media(max-width:1110px) {
   :root { --gutter: 4.4vw; --head: 68px; }
@@ -233,7 +235,7 @@ dialog[open] { animation: fade .2s ease-out; }
   .technical { grid-template-columns: 1fr; gap: 24px; }
   .foot-links { gap: 18px; }
   .profile { grid-template-columns: 1fr; gap: 15px; }
-  .profile-role { margin-top: 0; }
+  .profile-role, .profile-goal { margin-top: 0; }
   .profile dl { grid-template-columns: auto auto 1fr; gap: 10px 42px; }
   .head-row nav { gap: 20px; font-size: 14px; }
   .head-row { gap: 12px; }
@@ -292,6 +294,8 @@ dialog[open] { animation: fade .2s ease-out; }
   .profile dd { font-size: 15.5px; }
   .profile dt { font-size: 14px; }
   .profile-role { font-size: 16px; }
+  .profile-goal { gap: 0; font-size: 15.5px; }
+  .profile-goal strong { width: 2.75rem; font-size: 14px; }
   .footer-row,.film-note { flex-direction: column; align-items: flex-start; }
   footer { padding-block: 38px; }
   .foot-links { gap: 16px; }

@@ -200,6 +200,10 @@ function About() {
           </div>
         </dl>
         <p className="profile-role">IoT 풀스택·DB 및 보안 개발자</p>
+        <p className="profile-goal">
+          <strong>포부</strong>
+          <span>필요한 곳이라면 어디든 직접 발로 뛰는 개발자가 되겠습니다.</span>
+        </p>
       </div>
     </section>
   );
