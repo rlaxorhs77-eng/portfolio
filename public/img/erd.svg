@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 894" width="1024" height="894" font-family="system-ui,sans-serif" letter-spacing="-.7">
-    <title>현장 배정에 따른 경보 조회 권한 · B 현장 안전 감독관</title>
+    <title>현장 배정에 따른 경보 조회 권한 · B현장 안전 담당관</title>
     <desc>B 현장에만 배정. B 현장의 경보 1건 조회</desc>
     <defs>
       <linearGradient id="accountT" x2="1" y2="1"><stop stop-color="#bbebff"/><stop offset="1" stop-color="#548cf0"/></linearGradient><linearGradient id="accountL" x2="0" y2="1"><stop stop-color="#548cf0"/><stop offset="1" stop-color="#235ac1"/></linearGradient><linearGradient id="accountR" x2="0" y2="1"><stop stop-color="#235ac1"/><stop offset="1" stop-color="#113985"/></linearGradient><linearGradient id="accessT" x2="1" y2="1"><stop stop-color="#acffe4"/><stop offset="1" stop-color="#27bc96"/></linearGradient><linearGradient id="accessL" x2="0" y2="1"><stop stop-color="#27bc96"/><stop offset="1" stop-color="#058166"/></linearGradient><linearGradient id="accessR" x2="0" y2="1"><stop stop-color="#058166"/><stop offset="1" stop-color="#075445"/></linearGradient><linearGradient id="activeT" x2="1" y2="1"><stop stop-color="#c6f8ef"/><stop offset="1" stop-color="#5bc6b0"/></linearGradient><linearGradient id="activeL" x2="0" y2="1"><stop stop-color="#5bc6b0"/><stop offset="1" stop-color="#218575"/></linearGradient><linearGradient id="activeR" x2="0" y2="1"><stop stop-color="#218575"/><stop offset="1" stop-color="#135c55"/></linearGradient><linearGradient id="alertT" x2="1" y2="1"><stop stop-color="#fff4af"/><stop offset="1" stop-color="#ffbf40"/></linearGradient><linearGradient id="alertL" x2="0" y2="1"><stop stop-color="#ffbf40"/><stop offset="1" stop-color="#e58110"/></linearGradient><linearGradient id="alertR" x2="0" y2="1"><stop stop-color="#e58110"/><stop offset="1" stop-color="#ac4f04"/></linearGradient><linearGradient id="offT" x2="1" y2="1"><stop stop-color="#f8fafc"/><stop offset="1" stop-color="#cfd9de"/></linearGradient><linearGradient id="offL" x2="0" y2="1"><stop stop-color="#cfd9de"/><stop offset="1" stop-color="#9cabb6"/></linearGradient><linearGradient id="offR" x2="0" y2="1"><stop stop-color="#9cabb6"/><stop offset="1" stop-color="#768994"/></linearGradient><marker id="go" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L13 7 0 14Z" fill="#148963"/></marker><marker id="stop" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L13 7 0 14Z" fill="#96a8aa"/></marker>
@@ -99,8 +99,10 @@
       <g transform="translate(0 -6) scale(1.09 .9)" color="white"><path d="M-24 14Q-16 5-16-7Q-16-21-5-23Q-4-33 4-27L6-23Q17-20 17-6Q17 6 25 14L25 18H-24ZM-8 21H8Q0 36-8 21" fill="currentColor"/><path d="M-22-23Q-30-16-30-5M22-23Q30-16 30-5" stroke="currentColor" fill="none" stroke-width="4" stroke-linecap="round"/></g>
     </g>
   </g>
-    <g transform="translate(367 95)" text-anchor="end"><text font-size="36" font-weight="750" fill="#143e36">사용자 계정</text>
-    <text y="34" font-family="monospace" font-size="23" fill="#4b6661">app_user</text></g>
+    <g transform="translate(386 95)" text-anchor="end">
+      <text font-size="32" font-weight="750" fill="#143e36">사용자 계정<tspan font-size="27" font-weight="650" fill="#2359ae"> (B현장 안전 담당관)</tspan></text>
+      <text y="34" font-family="monospace" font-size="23" fill="#4b6661">app_user</text>
+    </g>
     <g transform="translate(657 328)" text-anchor="start"><text font-size="36" font-weight="750" fill="#143e36">현장 배정</text>
     <text y="34" font-family="monospace" font-size="23" fill="#4b6661">site_member</text></g>
     <g transform="translate(116 558)" text-anchor="end"><text font-size="36" font-weight="750" fill="#51626e">A 현장</text>
