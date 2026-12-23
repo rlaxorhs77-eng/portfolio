@@ -11,7 +11,7 @@ type Story = {
   result: ReactNode;
   caveat?: string;
   job: string;
-  contribution: string;
+  contribution: ReactNode;
 };
 
 export function CaseStory(props: Story) {
