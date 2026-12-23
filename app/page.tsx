@@ -1,4 +1,5 @@
 import { PortfolioGuide } from "@/components/portfolio-guide";
+import { Closing } from "@/components/closing";
 import { CaseResults, CaseStory } from "@/components/case-story";
 import { WorkShowcase } from "@/components/work-showcase";
 import { Header } from "@/components/header";
@@ -350,6 +351,7 @@ export default function Home() {
         <Work />
         <Engineering />
         <About />
+        <Closing />
       </main>
       <Contact />
       <PortfolioGuide />

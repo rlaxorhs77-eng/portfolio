@@ -6,6 +6,7 @@ const content = (path) => readFile(file(path), "utf8");
 const input = await Promise.all(
   [
     "components/work-landing.tsx",
+    "components/closing.tsx",
     "components/work-showcase.tsx",
     "components/work-shelf.tsx",
     "content/project.ts",

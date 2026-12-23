@@ -131,10 +131,14 @@ export function WorkLanding({ onOpen }: { onOpen: (index: number, trigger: HTMLE
             <div className="role-copy" aria-live="polite" aria-atomic="true">
               <div key={role.id}>
                 <h3>{role.name}</h3>
-                <p>
-                  {role.summary[0]}
-                  <br /> {role.summary[1]}
-                </p>
+                <dl className="role-summary">
+                  {role.summary.map(([subject, detail]) => (
+                    <div key={subject}>
+                      <dt>{subject}</dt>
+                      <dd>{detail}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
               <a
                 className="role-link"

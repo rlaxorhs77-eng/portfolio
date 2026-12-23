@@ -87,6 +87,28 @@ export function Award() {
   );
 }
 
+export function AwardPhoto() {
+  const photo = {
+    src: "/img/ceremony.webp",
+    caption: "2026. 8. 3. 정부대전청사 · 사진 제공 조달청",
+    alt: "백승보 조달청장과 공공조달데이터·AI 활용 창업경진대회 수상자들의 기념사진",
+  };
+  return (
+    <MediaDialog
+      label="시상식 기념사진 크게 보기"
+      className="ceremony-photo"
+      trigger={
+        <>
+          <img src={photo.src} width="5238" height="2789" alt={photo.alt} loading="lazy" />
+          <span className="expand"><Icon name="arrow-up-right" /></span>
+        </>
+      }
+    >
+      <ZoomPhoto photo={photo}><p>{photo.caption}</p></ZoomPhoto>
+    </MediaDialog>
+  );
+}
+
 export function Demo() {
   return (
     <MediaDialog
