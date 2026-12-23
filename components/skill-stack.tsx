@@ -123,13 +123,17 @@ export function SkillStack() {
         </article>)}
       </div>
       <div className="skill-controls">
-        <button type="button" aria-label="이전 기술 분야" onClick={() => move(-1)}>이전</button>
+        <button type="button" aria-label="이전 기술 분야" onClick={() => move(-1)}>
+          <UiIcon name="arrow" />
+        </button>
         <div className="skill-count" aria-hidden="true">
           <strong>{number(index + 1)}</strong>
           <span><i style={{ width: ((index + 1) / count) * 100 + "%" }} /></span>
           {number(count)}
         </div>
-        <button type="button" aria-label="다음 기술 분야" onClick={() => move(1)}>다음</button>
+        <button type="button" aria-label="다음 기술 분야" onClick={() => move(1)}>
+          <UiIcon name="arrow" />
+        </button>
       </div>
     </div>}
 
