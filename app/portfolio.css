@@ -97,6 +97,15 @@
 .experience-role { font-size: 15px; margin-top: 4px; font-weight: 500; }
 .inline-action { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; font-size: 14px; font-weight: 600; color: var(--accent); margin-top: 12px; }
 .inline-action:hover { text-decoration: underline; text-underline-offset: 4px; }
+.unavo-role span { white-space: nowrap; }
+.unavo-role span::before { content: " · "; }
+@media (max-width: 540px) {
+  .unavo-role span { display: block; color: var(--accent); }
+  .unavo-role span::before { content: none; }
+}
+.unavo-case summary { cursor: pointer; list-style: none; }
+.unavo-case summary .ui-icon { width: 17px; height: 17px; }
+.unavo-case[open] { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
 .recognition { padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
 .recognition > h3 { display: flex; align-items: center; gap: 10px; font-size: 19px; margin-bottom: 26px; }
 .recognition .icon-trophy { color: #ae7b26; }

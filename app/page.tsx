@@ -89,7 +89,21 @@ export default function Home() {
       <Chapter id="이력" title="경험과 교육" icon="briefcase">
         <div className="experience-layout">
           <ol className="experience-timeline" id="타임라인">
-            <li><span className="timeline-symbol"><UiIcon name="activity" /></span><div><p className="experience-date">2026.11</p><h3>우나보 (UnaVo)</h3><p className="experience-role">현대차 앱 공모전</p><p>두 생성형 AI가 같은 코드를 검토하고 의견이 갈린 네 건을 대조했습니다. 방을 나가는 동안 요청이 처리되는 경우를 확인해, 한 모델이 삭제를 제안한 사용자 확인 절차를 유지했습니다.</p></div></li>
+            <li>
+              <span className="timeline-symbol"><UiIcon name="activity" /></span>
+              <div>
+                <p className="experience-date">2026.11</p>
+                <h3>우나보 (UnaVo)</h3>
+                <p className="experience-role unavo-role">현대자동차그룹 차량용 앱 개발 공모전<span>기획·개발 총괄</span></p>
+                <p>여러 차에 나눠 탄 일행을 위한 동행 앱을 Flutter로 개발했습니다. 차량용 플랫폼 Pleos&nbsp;Connect와 스마트폰에서 그룹 음성 통화(WebRTC)를 하며 앞차가 지나간 길을 지도에서 따라갈 수 있습니다.</p>
+                <details className="unavo-case">
+                  <summary className="inline-action">정차 중 합류 지점 검색이 막힌 이유<UiIcon name="chevron" /></summary>
+                  <p>차를 세운 뒤에도 합류 지점을 검색하면 정차가 필요하다는 오류가 났습니다. 앱은 정차 중 5초마다 위치를 보냈지만 서버는 최근 10초 안에 측정한 위치 3건으로 정차를 판단했습니다. 세 번째 위치가 조금만 늦게 도착해도 첫 기록이 빠졌습니다.</p>
+                  <p>앱과 Node.js 서버에서 최신 위치의 유효 시간은 10초로 유지하고, 세 기록이 쌓이는 시간은 2~15초까지 허용하도록 바꿨습니다. 전송이 지연돼도 주소를 검색하고 합류 지점을 저장할 수 있는지 자동 테스트로 확인했습니다.</p>
+                  <a className="inline-action" href="https://github.com/VitAlGuard-jodal/HD-app/blob/v0.2.2/server/src/location_quality.ts#L46-L58" target="_blank" rel="noopener noreferrer">정차 판정 코드 보기<UiIcon name="external" /></a>
+                </details>
+              </div>
+            </li>
             <li><span className="timeline-symbol"><UiIcon name="python" /></span><div><p className="experience-date">2026.10</p><h3>농넷 가격예측 해커톤</h3><p>농산물 다섯 품목의 도매가격 예측 오차를 품목과 기간별로 분석했습니다.</p><a className="inline-action" href="#농넷">분석 결과 보기<UiIcon name="arrow" /></a></div></li>
             <li><span className="timeline-symbol"><UiIcon name="briefcase" /></span><div><p className="experience-date">2026.06 - 2026.10</p><h3>VitAlGuard</h3><p className="experience-role">산업현장 안전관리 프로젝트</p><p>DB 설계, 현장 하드웨어 제작, 태블릿 요구정의·검수, 워치 ML을 담당했습니다.</p><a className="inline-action" href="#프로젝트">프로젝트 보기<UiIcon name="arrow" /></a></div></li>
             <li><span className="timeline-symbol"><UiIcon name="school" /></span><div><p className="experience-date">2026.03.24 - 2026.10.06</p><h3>스마트인재개발원</h3><p className="experience-role">엣지 AI 기반 헬스케어 서비스 개발자 과정</p><p>1,040시간 교육 수료. 데이터, 장치, 앱을 연결하는 프로젝트를 진행했습니다.</p></div></li>
