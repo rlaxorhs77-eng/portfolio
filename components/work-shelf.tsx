@@ -2,17 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { roles } from "@/content/project";
-import { Mascot } from "./mascot";
 import { Icon } from "./icon";
 
 type ShelfProps = { onOpen: (index: number, trigger: HTMLElement) => void };
-const covers = {
-  db: "/img/covers/database.webp",
-  hardware: "/img/hardware/GasPod1.webp",
-  tablet: "/img/covers/tablet.webp",
-  watch: "/img/covers/watch.webp",
-  chatbot: null,
-} as const;
 const total = roles.length;
 const wrap = (position: number) => ((((position + total / 2) % total) + total) % total) - total / 2;
 const clamp = (value: number, limit: number) => Math.max(-limit, Math.min(limit, value));
@@ -232,18 +224,15 @@ export function WorkShelf({ onOpen }: ShelfProps) {
                 </span>
                 <span className="book-edge right" aria-hidden="true" />
                 <span className="book-cover">
-                  <span className="cover-imprint" aria-hidden="true">
-                    VitAlGuard <span>0{i + 1}</span>
-                  </span>
                   <strong>{role.name}</strong>
                   <span className="book-description">{role.cover}</span>
-                  <span className="cover-print" aria-hidden="true">
-                    {role.id === "chatbot" ? (
-                      <Mascot />
-                    ) : (
-                      <img src={covers[role.id]} alt="" loading="lazy" draggable={false} />
-                    )}
-                  </span>
+                  <img
+                    src={role.id === "chatbot" ? "/img/roles/llm.webp" : `/img/roles/${role.art}.webp`}
+                    width={840}
+                    height={740}
+                    alt=""
+                    draggable={false}
+                  />
                   <span className="book-action">
                     <Icon name="arrow-up-right" />
                   </span>
