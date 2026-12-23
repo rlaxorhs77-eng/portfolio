@@ -23,16 +23,6 @@ export function Closing() {
 
   return (
     <>
-      <div className="closing" ref={scene}>
-        <div className="closing-plan" aria-hidden="true">
-          <img src="/img/gaspod-drawing.svg" width="680" height="680" loading="lazy" alt="" />
-          <img src="/img/aed-alert-drawing.svg" width="680" height="680" loading="lazy" alt="" />
-        </div>
-        <p className="closing-line">
-          <span>어제 현장에서 배운 것이</span>{" "}
-          <span><strong>내일 우리 제품의 강점</strong>이 되도록 하겠습니다.</span>
-        </p>
-      </div>
       <div className="ceremony">
         <div className="wrap award-scene" ref={award}>
           <div className="award-title">
@@ -51,6 +41,16 @@ export function Closing() {
             </figcaption>
           </figure>
         </div>
+      </div>
+      <div className="closing" ref={scene}>
+        <div className="closing-plan" aria-hidden="true">
+          <img src="/img/gaspod-drawing.svg" width="680" height="680" loading="lazy" alt="" />
+          <img src="/img/aed-alert-drawing.svg" width="680" height="680" loading="lazy" alt="" />
+        </div>
+        <p className="closing-line">
+          <span>어제 현장에서 배운 것이</span>{" "}
+          <span><strong>내일 우리 제품의 강점</strong>이 되도록 하겠습니다.</span>
+        </p>
       </div>
     </>
   );
