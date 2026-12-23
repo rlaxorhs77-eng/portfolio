@@ -262,7 +262,6 @@ export function WorkShelf({ onOpen }: ShelfProps) {
         <button type="button" aria-label="이전 카드" onClick={() => turn.current(-1)}>
           <Icon name="arrow-right" mod="previous" />
         </button>
-        <span>좌우로 넘기기</span>
         <button type="button" aria-label="다음 카드" onClick={() => turn.current(1)}>
           <Icon name="arrow-right" />
         </button>

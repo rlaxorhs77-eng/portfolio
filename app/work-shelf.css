@@ -159,7 +159,6 @@
 .book:focus-visible { outline-offset: 4px; }
 .book:active { transform: translateY(-1%) translateZ(5px); }
 .shelf-controls { display: flex; align-items: center; justify-content: center; gap: 20px; }
-.shelf-controls > span { font-size: 15px; color: #41594e; font-weight: 540; }
 .shelf-controls button {
   display: grid; place-items: center; width: 48px; height: 48px;
   border-radius: 50%; color: var(--ink);
@@ -223,7 +222,6 @@
   .book-description { font-size:clamp(26px,7.5vw,32px); line-height:1.52; }
   .book-action { width: 17%; }
   .shelf-controls { gap:16px; }
-  .shelf-controls > span { font-size:14px; }
 }
 
 @media(max-width:680px) and (max-height:680px) {
