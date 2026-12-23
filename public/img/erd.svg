@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 586" width="1060" height="586" text-anchor="middle" font-family="system-ui,sans-serif">
+  <title>VitAlGuard 신규 스키마 ERD · 전체 골격</title>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8" fill="#629683" stroke="none"/></marker></defs>
+  <rect width="1060" height="586" fill="#f0f6f3"/>
+  <style>g.links path{fill:none;stroke:#629683;stroke-width:2.2}g.links text{stroke:#f0f6f3;stroke-width:10;paint-order:stroke;fill:#305b4d;font-size:21px;font-weight:600}</style>
+  <g class="links"><path d="M256 90 H390" marker-end="url(#arrow)"/><text x="323" y="74">부서</text>
+<path d="M146 138 V245" marker-end="url(#arrow)"/><text x="178" y="199">소속</text>
+<path d="M256 114 H324 V269 H390" marker-end="url(#arrow)"/><text x="324" y="202">발주·시공</text>
+<path d="M146 341 V448" marker-end="url(#arrow)"/><text x="179" y="402">관여</text>
+<path d="M500 341 V496 H256" marker-end="url(#arrow)"/><text x="372" y="478">구성원</text>
+<path d="M610 293 H664 V80 H752" marker-end="url(#arrow)"/><text x="705" y="65">설치</text>
+<path d="M610 293 H664 V222 H752" marker-end="url(#arrow)"/><text x="705" y="207">발생</text>
+<path d="M610 293 H664 V364 H752" marker-end="url(#arrow)"/><text x="705" y="349">계약</text>
+<path d="M610 293 H664 V506 H752" marker-end="url(#arrow)"/><text x="705" y="491">증빙</text></g>
+  <g transform="translate(146 90)">
+    <rect x="-108" y="-47" width="216" height="94" rx="13" fill="white" stroke="#c1d4cb" stroke-width="2"/>
+    <text y="-3" font-size="29" font-weight="700" fill="#133932">조직</text>
+    <text y="26" font-family="monospace" font-size="18" fill="#4e6a63">company</text>
+  </g>
+<g transform="translate(500 90)">
+    <rect x="-108" y="-47" width="216" height="94" rx="13" fill="white" stroke="#c1d4cb" stroke-width="2"/>
+    <text y="-3" font-size="29" font-weight="700" fill="#133932">부서</text>
+    <text y="26" font-family="monospace" font-size="18" fill="#4e6a63">department</text>
+  </g>
+<g transform="translate(146 293)">
+    <rect x="-108" y="-47" width="216" height="94" rx="13" fill="white" stroke="#c1d4cb" stroke-width="2"/>
+    <text y="-3" font-size="29" font-weight="700" fill="#133932">사용자</text>
+    <text y="26" font-family="monospace" font-size="18" fill="#4e6a63">app_user</text>
+  </g>
+<g transform="translate(500 293)">
+    <rect x="-108" y="-47" width="216" height="94" rx="13" fill="#146650" stroke="#146650" stroke-width="2"/>
+    <text y="-3" font-size="29" font-weight="700" fill="white">현장</text>
+    <text y="26" font-family="monospace" font-size="18" fill="#d4eee6">site</text>
+  </g>
+<g transform="translate(146 496)">
+    <rect x="-108" y="-47" width="216" height="94" rx="13" fill="white" stroke="#c1d4cb" stroke-width="2"/>
+    <text y="-3" font-size="29" font-weight="700" fill="#133932">현장 배정</text>
+    <text y="26" font-family="monospace" font-size="18" fill="#4e6a63">site_member</text>
+  </g>
+<g transform="translate(890 80)">
+    <rect x="-136" y="-47" width="272" height="94" rx="13" fill="white" stroke="#c1d4cb" stroke-width="2"/>
+    <text y="-3" font-size="29" font-weight="700" fill="#133932">장치</text>
+    <text y="26" font-family="monospace" font-size="18" fill="#4e6a63">device</text>
+  </g>
+<g transform="translate(890 222)">
+    <rect x="-136" y="-47" width="272" height="94" rx="13" fill="white" stroke="#c1d4cb" stroke-width="2"/>
+    <text y="-3" font-size="29" font-weight="700" fill="#133932">경보</text>
+    <text y="26" font-family="monospace" font-size="18" fill="#4e6a63">alert</text>
+  </g>
+<g transform="translate(890 364)">
+    <rect x="-136" y="-47" width="272" height="94" rx="13" fill="white" stroke="#c1d4cb" stroke-width="2"/>
+    <text y="-3" font-size="29" font-weight="700" fill="#133932">조달 계약</text>
+    <text y="26" font-family="monospace" font-size="18" fill="#4e6a63">procurement_contract</text>
+  </g>
+<g transform="translate(890 506)">
+    <rect x="-136" y="-47" width="272" height="94" rx="13" fill="white" stroke="#c1d4cb" stroke-width="2"/>
+    <text y="-3" font-size="29" font-weight="700" fill="#133932">증빙 자료</text>
+    <text y="26" font-family="monospace" font-size="18" fill="#4e6a63">media</text>
+  </g>
+</svg>

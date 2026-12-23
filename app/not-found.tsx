@@ -1,9 +1,10 @@
-import { ui } from "@/content/site";
-
-export default function NotFound() {
-  return <main className="container section">
-    <h1>{ui.notFoundTitle}</h1>
-    <p className="lead" style={{ marginTop: 20 }}>{ui.notFoundDescription}</p>
-    <div className="cta-row"><a href="/" className="button button-primary">{ui.backHome}</a></div>
-  </main>;
+export default function Missing() {
+  return (
+    <main className="wrap missing">
+      <h1>페이지를 찾을 수 없습니다.</h1>
+      <a className="link" href="/">
+        김태곤 포트폴리오로 돌아가기
+      </a>
+    </main>
+  );
 }

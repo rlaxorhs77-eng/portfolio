@@ -1,0 +1,10 @@
+erDiagram
+    company ||--o{ department : 부서
+    company ||--o{ app_user : 소속
+    company ||--o{ site : "발주·시공"
+    app_user ||--o{ site_member : 관여
+    site ||--o{ site_member : 구성원
+    site ||--o{ device : 설치
+    site ||--o{ alert : 발생
+    site ||--o{ procurement_contract : 계약
+    site ||--o{ media : 증빙

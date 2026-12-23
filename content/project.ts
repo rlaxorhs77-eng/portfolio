@@ -1,79 +1,101 @@
-import type { Metric } from "./types";
-import { assets } from "./assets";
-import { commitCopy, dashboardContribution } from "./commits";
+export const youtube = "https://youtu.be/suM9BOJuzj0";
+export const github = "https://github.com/rlaxorhs77-eng";
+export const email = "rlaxorhs77@gmail.com";
+export const competition = "2026년 공공조달데이터·AI 활용 창업경진대회";
 
-// 담당 정본: TASK_P5c_commits.md §0–2와 commit-evidence.json을 우선.
-// 기존 사실: content-inventory.md:351-371; TASK_P3_attribution.md §1.
-export const hero = {
-  title: "김태곤",
-  positioning: "IoT · 임베디드 풀스택 / 센서에서 서버까지",
-  lines: ["DB 설계, 현장 하드웨어, 태블릿 요구정의·검수와 워치 ML을 맡았습니다.", "직접 설계·제작한 결과와 검수한 범위를 설명합니다."],
-  metricsLabel: "내가 맡은 영역의 수치",
-  // DB: 2026-09-28 카탈로그 실측, 파티션 자식·내부 생성 트리거 제외.
-  // 신 DB 라이브 연결 보류. content-inventory.md:250-251,261; 신규_스키마_ERD.md:6-7,21-29.
-  // 커밋은 commit-evidence.json all.total. JVM 검수 수치는 태블릿 역할 본문에 유지.
-  metrics: [
-    { value: "74", label: "DB 테이블 설계" },
-    { value: "149", label: "RLS 정책 설계" },
-    commitCopy.hero,
-    { value: "0.971", label: "워치 ML 기각 정밀도 · LOSO" },
-  ] satisfies readonly Metric[],
-  // work_veto LOSO 기각 정밀도: content-inventory.md:150; ML 3종 모듈/README.md:56.
-  videoCta: "팀 시연 영상 보기",
-  // P5 §2: 배지의 날짜·성과를 수상 증빙 캡션으로 유지하고 이미지 확대 제공.
-  awards: [assets.grandPrize, assets.finalistOrder],
-} as const;
-
-export const project = {
-  name: "VitAlGuard",
-  // 전체 프로젝트 기간: TASK_P2_restyle.md §3; content-inventory.md:308-314,345.
-  period: "2026.06–2026.10",
-  // 팀 규모: TASK_P4_assets.md §1, 2026-10-08 사용자 정정. 이전 인벤토리보다 우선.
-  team: "2인 팀",
-  tags: ["IoT", "PostgreSQL", "ESP32", "Kotlin/Compose", "온디바이스 ML"],
-  definition: "산업현장 생체·환경 통합 관제 기반, 건설현장 안전관리비 실집행 검증 플랫폼.",
-  description: "나라장터 조달데이터와 현장 IoT·AI를 연결해 계상된 안전관리비가 작업자에게 실제 도달했는지 검증합니다.",
-  quote: "문제의 정식화 — 예산이 부족한 것이 아니라, 계상된 예산이 현장에 도달했는지 확인할 수 없는 것이 문제다. 현행 구조는 시공사 서류를 시공사 서류로 검증한다.",
-  quoteSource: "VitAlGuard · 문제의 정식화",
-  // 정의·인용: content-inventory.md:17-18,55-60; README.md:17-22.
-  achievements: [
-    // content-inventory.md:31-35,42-47.
-    { category: "대회 수상", result: "대상(조달청장상)", scope: "2026.08.03 · 공공조달데이터·AI 활용 창업경진대회", attribution: "team", includesSelf: false, evidence: assets.grandPrize },
-    { category: "대회 발표", result: "범정부 통합본선 아이디어 부문 발표", scope: "2026.09.30 · 왕중왕전 미진출", attribution: "team", includesSelf: false, evidence: assets.finalistOrder },
-    // DB 기준일·전환 상태는 히어로 주석과 동일. 신규 설계의 검증 수치이며 운영 DB 수치가 아니다.
-    { category: "DB 설계·검증", result: "표 74 · 외래키 119 · 인덱스 246 · RLS 정책 149 · 트리거 146 · 마이그레이션 101 · 뷰 13", scope: "신규 스키마 설계·법 요건 반영·외부 감사 대응", attribution: "self", includesSelf: true },
-    // content-inventory.md:232,243,357. 앱 구현 실적이 아닌 검수 기준으로 확인한 앱 전체 결과.
-    { category: "태블릿 검수", result: "검수에서 확인한 JVM 테스트 327/327 · 프리뷰 35/35", scope: "요구정의·UI/UX 계획·단계별 검수·실기기 검증", attribution: "self", includesSelf: true },
-    // content-inventory.md:219,359; README.md:54,80,113.
-    { category: "공공데이터", result: "12종 실연동", scope: "관제 웹·서버의 클라이언트 구현·실응답 확인", attribution: "teammate", includesSelf: false },
-  ],
-  // 시스템 전체: content-inventory.md:64-96; README.md:58-82. 전체 구조·기준액 룰엔진은 팀 산출물.
-  architecture: {
-    title: "조달이 기준을 세우고, 현장 실측이 확인합니다.",
-    // Archify 3: coordinates/path geometry preserved in components/architecture-svg.tsx.
-    scrollHint: "구조도를 좌우로 스크롤해 전체 흐름을 볼 수 있습니다.",
-    scrollLabel: "VitAlGuard 시스템 구조도 가로 스크롤",
-    viewerUrl: "/diagrams/vitalguard-architecture.html",
-    viewerLabel: "인터랙티브로 보기 ↗",
-    viewerNote: "(확대·축소 지원)",
-    scope: `${dashboardContribution.statement}. PostgreSQL은 신규 설계·검증, 워치는 ML 모델링이 내 담당입니다. 폰·워치 앱 구현은 팀원 담당입니다. 태블릿은 요구정의·UI/UX 계획·검수·실기기 검증을 맡았습니다. AED-alert는 응급 위치 유도와 배터리·패드 교환주기 상태 경보를 제공합니다.`,
-    principle: "입력이 부족하면 ‘검토 필요’로 분류합니다. 금액은 재현 가능한 규칙으로 계산하고, 최종 판단은 사람이 합니다.",
-    legend: "초록 테두리: 내 담당 포함 / 회색 점선: 팀원 담당 / 공통 입력선의 점: 연결 지점",
+export const roles = [
+  { id: "db", name: "DB 설계", art: "data", summary: "담당 현장에 따라 기록 열람 범위를 나눴습니다." },
+  {
+    id: "hardware",
+    name: "현장 하드웨어",
+    art: "hardware",
+    summary: "가스 위험과 제세동기 위치를 빛과 소리로 알렸습니다.",
   },
-} as const;
+  {
+    id: "tablet",
+    name: "담당관 태블릿 앱",
+    art: "app",
+    summary: "점검 사진을 찍고 전송하는 과정을 설계하고 검수했습니다.",
+  },
+  { id: "watch", name: "워치 ML", art: "ml", summary: "작업 동작을 낙상으로 잘못 판단하는 경우를 줄였습니다." },
+] as const;
 
-// 연표 원문·날짜·버전: content-inventory.md:302-314; README.md:36-44. P1 §9에 따라 검사기 개수만 제외.
-// 혼합 행의 문구는 유지하고 담당 범위를 따로 명시한다. 태블릿 재작성의 내 범위는 요구정의·검수다.
-export const timeline = {
-  title: "만들고, 검증하고, 발표한 과정",
-  year: "2026",
-  entries: [
-    { date: "6월", text: "아이디어 플랜 V2.x 제출 · 신규 DB 설계 착수", attribution: "team", scope: "내 담당: 신규 DB 설계" },
-    { date: "7/13 → 7/16", text: "2차 심사 자료 제출 → 5분 대면 발표(v2.8)", attribution: "team", scope: "" },
-    { date: "8/3", text: "대상(조달청장상) 수상 → 조달청 추천으로 범정부 통합본선 진출", attribution: "team", scope: "" },
-    { date: "8월", text: "DB 외부 감사·보안 보강(RLS·트리거), GasPod v5 OTA 실증", attribution: "self", scope: "" },
-    { date: "9월", text: "담당관 태블릿 앱 Flutter → Compose 재작성(1.0 → 1.3.18), 통합본선 발표자료 V3.0", attribution: "team", scope: "내 담당: 태블릿 요구정의·UI/UX 계획·단계별 검수·실기기 검증" },
-    { date: "9/30", text: "범정부 통합본선 아이디어 부문 발표(A09)", attribution: "team", scope: "" },
-    { date: "10/2", text: "시연 영상 공개 · 포트폴리오 정리", attribution: "team", scope: "" },
-  ],
-} as const;
+export type Photo = { src: string; caption: string; alt: string };
+
+export const award: Photo = {
+  src: "/img/award.webp",
+  caption: "아이디어 기획 부문 대상 · 조달청장상",
+  alt: "2026년 8월 3일 조달청이 팀 VitAlGuard에 수여한 대상 상장. 팀원 성명은 가려져 있습니다.",
+};
+export const erd: Photo = {
+  src: "/img/erd.svg",
+  caption: "신규 DB 구조도 · 옵시디언 ERD 발췌",
+  alt: "조직은 사용자와 현장에 연결되고, 사용자는 현장 배정을 통해 담당 현장을 정합니다. 현장은 장치, 경보, 조달 계약, 증빙과 연결됩니다.",
+};
+export const gas: Photo[] = [
+  {
+    src: "/img/hardware/GasPod1.webp",
+    caption: "GasPod · 케이스",
+    alt: "삼각대에 고정한 투명 케이스의 GasPod 시제품",
+  },
+  {
+    src: "/img/hardware/GasPod2.webp",
+    caption: "GasPod · 센서부",
+    alt: "상단의 흰 센서 덮개 세 개와 중앙의 회로 기판",
+  },
+  { src: "/img/hardware/GasPod3.webp", caption: "GasPod · 배선", alt: "반대편에서 본 내부 배선과 하단 전원부" },
+];
+export const aed: Photo[] = [
+  {
+    src: "/img/hardware/AEDalert1.webp",
+    caption: "AED-alert · 정면",
+    alt: "흰 케이스 위에 빨간 경광등을 얹은 AED-alert 정면",
+  },
+  {
+    src: "/img/hardware/AEDalert2.webp",
+    caption: "AED-alert · 상단",
+    alt: "위에서 본 경광등과 흰색 케이스 조립부",
+  },
+  { src: "/img/hardware/AEDalert3.webp", caption: "AED-alert · 후면", alt: "전원선이 연결된 AED-alert의 뒷면" },
+];
+export const tablet: Photo[] = [
+  {
+    src: "/img/tablet/03.webp",
+    caption: "점검 기록",
+    alt: "워크 캘린더에서 점검 기록과 촬영 시각을 찾는 화면",
+  },
+  { src: "/img/tablet/04.webp", caption: "사진 촬영", alt: "점검할 장소를 카메라로 촬영하는 태블릿 화면" },
+  {
+    src: "/img/tablet/05.webp",
+    caption: "전송 이력",
+    alt: "완료, 실패, 결과 불명, 전송 중으로 전송 이력을 구분한 화면",
+  },
+];
+export const watch: Photo[] = [
+  { src: "/img/watch/07.webp", caption: "정상", alt: "갤럭시 워치의 심박수와 산소포화도, 피부 온도 요약" },
+  { src: "/img/watch/11.webp", caption: "무동작", alt: "움직임이 없을 때의 워치 요약 화면" },
+  { src: "/img/watch/14.webp", caption: "심박 추이", alt: "시간에 따른 심박수 변화를 확인하는 그래프" },
+];
+
+export const engineering = [
+  {
+    title: "DB 설계",
+    stack: "PostgreSQL · SQL · RLS",
+    text: "74개 테이블을 현장 중심으로 연결했습니다. 조회할 때마다 DB가 배정 여부를 검사하도록 하고, 원본 측정값의 수정을 제한했습니다. 기존 테스트 203건을 새 구조에 맞춰 복원해 결함 3건을 찾았습니다. 신규 DB는 별도 환경에서 검증했으며 운영 전환은 보류했습니다.",
+  },
+  {
+    title: "현장 하드웨어",
+    stack: "ESP32-S3 · Wi-Fi OTA · Raspberry Pi",
+    text: "GasPod는 5초마다 측정값을 전송합니다. 배터리로만 구동하면서 무선 업데이트를 시험했고, 충전 중에는 잔여 시간 계산을 분리했습니다. AED-alert는 8초마다 서버 상태를 확인하고 조회에 실패하면 직전 경보를 유지합니다. 두 장치는 시제품입니다.",
+  },
+  {
+    title: "담당관 태블릿 앱",
+    stack: "Kotlin · Jetpack Compose",
+    text: "사진을 확대할 때 선이 그어지지 않게 펜과 손가락의 역할을 나눴습니다. 펜으로는 필기하고 손가락으로는 사진을 옮기거나 확대합니다. 검수 과정에서 앱 전체 자동 테스트 327건, 화면 미리보기 35건, 최종 기능 시험 10건의 통과를 확인했습니다.",
+  },
+  {
+    title: "워치 ML",
+    stack: "Wear OS · Kotlin · ONNX",
+    text: "작업 동작, 충격, 움직임 회복을 판단하는 모델 3개를 학습하고 검증했습니다. 갤럭시 워치 기록으로 1.8G와 2.8G 두 기준을 비교했습니다. 충격 점수는 보조 자료로만 썼습니다. 위험 판정과 2.8G 이상 충격이 겹치면 30초 동안 취소 입력이나 움직임이 있는지 확인합니다. 충격이 약한 낙상은 놓칠 수 있어 기준 미달 기록도 남겼습니다.",
+  },
+] as const;

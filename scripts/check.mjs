@@ -1,0 +1,35 @@
+import assert from "node:assert/strict";
+import { readFile, readdir, stat } from "node:fs/promises";
+
+const file = (path) => new URL("../" + path, import.meta.url);
+const content = (path) => readFile(file(path), "utf8");
+const input = await Promise.all(
+  ["content/project.ts", "app/page.tsx", "components/gallery.tsx", "components/header.tsx"].map(content),
+);
+const site = input.join("\n");
+const roles = [...site.matchAll(/\bid: "(db|hardware|tablet|watch)"/g)].map((m) => m[1]);
+assert.deepEqual(roles, ["db", "hardware", "tablet", "watch"]);
+for (const id of roles) assert(site.includes(`<article id="${id}"`));
+const images = [...site.matchAll(/"\/(img\/[^"]+\.(?:svg|webp))"/g)].map((m) => m[1]);
+for (const icon of site.matchAll(/<Icon name="([^"]+)"/g)) images.push("icons/" + icon[1] + ".svg");
+for (const role of site.matchAll(/art: "(\w+)"/g)) images.push("img/roles/" + role[1] + ".webp");
+const files = new Set([
+  ...images,
+  "demo.mp4",
+  "og.jpg",
+  "field-sans.woff2",
+  "examples/erd.mmd.txt",
+  "examples/field-access.sql.txt",
+]);
+for (const path of files) assert((await stat(file("public/" + path))).size > 0, path);
+for (const group of ["hardware/AEDalert", "hardware/GasPod", "tablet/", "watch/"]) {
+  assert.equal([...files].filter((f) => f.startsWith("img/" + group)).length, 3, group);
+}
+for (const img of await readdir(file("public/img"), { recursive: true })) {
+  if (/\.(?:svg|webp|jpg|png)$/.test(img)) assert(files.has("img/" + img), "Unlisted image: " + img);
+}
+const erd = await content("public/img/erd.svg");
+await import("./render-erd.mjs");
+assert.equal(erd, await content("public/img/erd.svg"), "Regenerate the ERD with pnpm diagram");
+assert.equal(Math.round((1 - 1.43 / 11.32) * 100), 87);
+console.log("Verified the four roles, device photo counts, service screens, diagram and linked files.");

@@ -14,8 +14,8 @@ frontend:
         - node scripts/verify-build-dependencies.mjs
     build:
       commands:
+        - pnpm check
         - pnpm build
-        - node scripts/build-diagram-viewer.mjs
         - node scripts/secure-export.mjs
   artifacts:
     baseDirectory: out

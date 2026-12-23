@@ -1,42 +1,30 @@
 # 김태곤 포트폴리오
 
-2인 팀 VitAlGuard에서 맡은 DB 설계, 현장 하드웨어, 담당관 태블릿 요구정의·검수, 워치 ML 작업을 소개하는 한국어 포트폴리오입니다.
+공공조달데이터·AI 활용 창업경진대회 아이디어 기획 부문 대상 수상작 VitAlGuard를 소개합니다. 현장별 기록 조회, 장치 제작, 태블릿 앱 검수, 워치 낙상 판정의 네 사례와 제조 현장에서 맡을 수 있는 업무를 담았습니다.
 
-사이트: https://kimtaegon.kr · [크레딧 · 출처](https://kimtaegon.kr/credits/)
+## 실행
 
-Next.js 16 App Router · React 19 · TypeScript strict · Tailwind CSS v4.
-
-## 로컬 실행
-
-Node 22와 pnpm 11.1.2를 사용합니다.
+Node.js 22 및 pnpm 11.1.2를 사용합니다.
 
 ```sh
-corepack enable
-corepack prepare pnpm@11.1.2 --activate
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
+## 확인과 배포
+
 ```sh
 pnpm typecheck
+pnpm check
 pnpm build
+node scripts/secure-export.mjs
 pnpm start
 ```
 
-`pnpm start`는 빌드된 `out/`을 로컬에서 확인하는 정적 서버입니다. 첫 설치로 생성된 `pnpm-lock.yaml`을 커밋한 뒤 Amplify에 연결합니다. `amplify.yml`이 잠금 파일 기준 설치 → 빌드 → `out/` 배포를 수행합니다.
+Amplify가 `amplify.yml`을 따라 정적 결과물 `out/`을 배포합니다. 이전 버전의 Git 커밋은 `04bedf3`입니다.
 
-문구·이미지·캡션은 `content/*.ts`에서 수정합니다. `content/site.ts`의 `SITE_URL`은 `https://kimtaegon.kr`입니다. 조직 저장소 공개 후 `ORG_REPO_PUBLIC`을 켜면 산출물·Release 링크가 함께 표시됩니다. 내부 기록은 Git에서 제외됩니다.
-
-## 김태곤의 작업실(포트폴리오 개요)
-
-소개 다음에 있는 작업실에서 캐릭터를 고르고 방에 들어갈 수 있습니다. W(↗)·A(↖)·S(↙)·D(↘)로 바닥 모서리를 따라 걷고, 물건 가까이에 작은 안내가 뜨면 F를 누릅니다. 휴대폰에서는 스틱으로 걷습니다. 마우스 휠로 방을 확대·축소할 수 있습니다. 소파에서 TV를 보면 재생 중이던 장면부터 이어지고, 선반의 액자에서는 GasPod와 AED-alert 실물 사진을 넘길 수 있습니다. 왼쪽 앞 침대에서는 F로 이불 안에 눕고 다시 일어날 수 있습니다. 오른쪽 벽 노트북의 액정에서 이전·넘기기·처음으로를 눌러 작업 기록을 읽습니다. 노트북은 오른쪽 벽 중앙에 있고 계절 스위치는 TV 벽 끝에 있습니다. 탁자와 소파 사이를 지나 양쪽 팔걸이에서 앉을 수 있습니다. 벽시계는 기기의 현지 시각을 3분마다 반영합니다.
-
-래서판다의 작업실 안내는 기획 노트, 기술 스택 액자2, 대상 트로피, 장치 사진 액자, 개발 기록 노트북, 시연 영상 TV 순서로 진행됩니다.
-
-모델은 Fusion에서 설계하고 Blender에서 재질과 동작을 작업했습니다. Unreal에서 검증한 모델을 웹에서는 Three.js로 표시합니다. 3D 모델과 영상은 방문자가 방에 들어갈 때 불러옵니다.
-
-## 콘텐츠 권리
-
-이미지·영상·로고는 팀 VitAlGuard의 자산이며, 팀원 포트폴리오 사용 범위로 게시합니다. 원본의 공개·재배포 범위는 조직 저장소 포트폴리오 폴더의 공개 전환 결정과 연동합니다. 글은 김태곤의 저작물입니다.
-
-코드 라이선스는 김태곤의 결정 대기 중입니다. 자체 코드와 글은 **별도 고지 전까지 All rights reserved**입니다. 외부 의존성에는 각 원 라이선스가 적용됩니다. [에셋 출처 대장](THIRD_PARTY_ASSETS.md)에 파일별 출처·변환·권리 조건을 기록합니다.
+- 문장과 자료는 `app/page.tsx` 및 `content/project.ts`에서 수정합니다.
+- `public/examples/erd.mmd.txt`에는 옵시디언의 전체 골격만 담았습니다. 관계가 바뀌면 `scripts/render-erd.mjs`의 한글 이름과 배치를 맞춘 뒤 `pnpm diagram`을 실행합니다.
+- `public/examples/field-access.sql.txt`는 가상 데이터로 배정과 경보 조회를 설명하는 독립 예제입니다. 로컬에서 `sqlite3 :memory: < public/examples/field-access.sql.txt`로 실행할 수 있습니다.
+- 새 글자 추가 시 fonttools와 brotli를 설치한 환경에서 `python3 scripts/subset-font.py <PretendardVariable.woff2 경로>`로 폰트를 갱신합니다. 미포함 글자는 기기 기본 글꼴로 표시됩니다.
+- 공개 자료와 라이선스는 [자료 출처](./THIRD_PARTY_ASSETS.md)에 정리했습니다. 팀 저장소와 개별 현장의 운영 자료는 포함하지 않습니다.

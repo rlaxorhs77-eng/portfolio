@@ -1,170 +1,317 @@
-import type { ReactNode } from "react";
-import { assets } from "@/content/assets";
-import { commitCopy, dashboardContribution } from "@/content/commits";
-import { hero, project, timeline } from "@/content/project";
-import { roles } from "@/content/roles";
-import { gallery, video } from "@/content/media";
-import { about, resume } from "@/content/profile";
-import { press } from "@/content/press";
-import { navigation, site, ui } from "@/content/site";
-import { Architecture } from "@/components/architecture";
-import { ImageGallery } from "@/components/image-gallery";
-import { Metrics } from "@/components/metrics";
-import { PressCoverage } from "@/components/press-coverage";
-import { RepositoryLink } from "@/components/repository-link";
-import { Reveal } from "@/components/reveal";
-import { RoleDetail } from "@/components/role-detail";
-import { VideoPlayer } from "@/components/video-player";
-import { Troubleshooting } from "@/components/troubleshooting";
-import { SkillStack } from "@/components/skill-stack";
-import { PortfolioRoom } from "@/components/room/portfolio-room";
-import { ProjectStudies } from "@/components/project-studies";
-import { UiIcon, type IconName } from "@/components/ui-icon";
+import { Header } from "@/components/header";
+import { Award, Demo, Diagram, Gallery, Hardware } from "@/components/gallery";
+import { Icon } from "@/components/icon";
+import { email, engineering, github, roles, tablet, watch, youtube } from "@/content/project";
 
-function Chapter({ id, title, description, icon, children }: { id: string; title: string; description?: string; icon: IconName; children: ReactNode }) {
-  return <section id={id} className="portfolio-chapter document-section" aria-labelledby={`${id}-title`}>
-    <div className="container">
-      <header className="chapter-heading" data-reveal><span className="chapter-icon"><UiIcon name={icon} /></span><h2 id={`${id}-title`}>{title}</h2>{description && <p>{description}</p>}</header>
-      {children}
-    </div>
-  </section>;
+function Project() {
+  return (
+    <section id="project" aria-labelledby="title" className="hero">
+      <img
+        className="scene"
+        src="/img/field.webp"
+        alt="팀 시연 영상에서 안전모와 조끼를 착용한 작업자가 해 질 무렵 현장을 나서는 장면"
+        fetchPriority="high"
+      />
+      <div className="wrap intro">
+        <Award />
+        <h1 id="title">
+          안전관리비, 현장에서
+          <br />
+          제대로 쓰였을까요?
+        </h1>
+        <p>
+          저희 팀은 서류에 적힌 안전장비가 실제로 쓰였는지
+          <br className="wide" /> 장치 기록과 점검 사진으로 확인하는 <strong>VitAlGuard</strong>를 만들었습니다.
+        </p>
+        <Demo />
+      </div>
+    </section>
+  );
 }
 
-const roleIcons: readonly IconName[] = ["database", "cpu", "tablet", "activity"];
-const roleDescriptions = [
-  "현장과 조직을 잇는 신규 DB. 스키마, 접근 제어, 판정 SQL과 검증을 설계했습니다.",
-  "GasPod의 펌웨어·OTA·케이스와 AED-alert의 경광등·부저 알람을 제작했습니다.",
-  "현장에서 쓰는 입력 흐름을 정의하고, 태블릿 UI·UX와 실기기 동작을 검수했습니다.",
-  "낙상 후보를 판별하는 모델을 학습·검증하고, 앱에 전달할 판정 모듈을 관리했습니다.",
-];
-
-export default function Home() {
-  return <div className="portfolio-page">
-    <a className="skip-link" href="#본문">{ui.skip}</a>
-    <header className="site-header portfolio-header" id="맨위">
-      <div className="container header-inner">
-        <a href="#요약" className="brand" aria-label={`${site.name} · ${ui.home}`}><span className="brand-mark">tg.</span><span className="brand-name">김태곤</span></a>
-        <nav aria-label={ui.navigation} data-section-nav><ul>{navigation.map(item => <li key={item.href}><a href={item.href}>{item.label}</a></li>)}</ul><span className="nav-indicator" aria-hidden="true" /></nav>
+function Contents() {
+  return (
+    <div className="index">
+      <div className="wrap">
+        <div className="index-heading">
+          <h2 id="work-heading">제가 맡은 일</h2>
+          <p>
+            VitAlGuard <span>2인 팀</span> 2026. 06 – 10
+          </p>
+        </div>
+        <nav className="roles" aria-label="역할별 사례">
+          {roles.map((role) => (
+            <a key={role.id} className="role-link" href={"#" + role.id}>
+              <strong>{role.name}</strong>
+              <span className="brief">{role.summary}</span>
+              <span className="jump">
+                <Icon name="arrow-right" mod="down" />
+              </span>
+              <img src={`/img/roles/${role.art}.webp`} width="320" height="282" alt="" />
+            </a>
+          ))}
+        </nav>
       </div>
-      <span className="scroll-progress" aria-hidden="true" />
-    </header>
-    <nav className="section-dots" aria-label="목차 바로가기" data-section-dots><ul>{navigation.map((item,index) => <li key={item.href}><a href={item.href} aria-label={`${item.label} 구간으로 이동`} aria-current={index === 0 ? "location" : undefined}><span aria-hidden="true" /></a></li>)}</ul></nav>
+    </div>
+  );
+}
 
-    <main id="본문" className="portfolio-main" tabIndex={-1}>
-      <section id="요약" className="portfolio-hero document-section" aria-labelledby="hero-title">
-        <div className="container hero-layout">
-          <div className="hero-intro" data-reveal>
-            <p className="hero-kicker">IoT · 임베디드 풀스택 · AI 서비스 기획</p>
-            <h1 id="hero-title">현장 데이터를 다루는 개발자<br /><strong>김태곤</strong>입니다.</h1>
-            <p className="hero-description">VitAlGuard의 가스 측정 장치와 데이터베이스를 설계했습니다. 현장 관리자를 위한 챗봇을 만들고, 이 서비스를 누가 어떤 예산으로 구매할지도 조사했습니다.</p>
-            <div className="hero-actions">
-              <a className="primary-action" href="#AI기획">AI·사업 기획 사례 보기<UiIcon name="arrow" /></a>
-              <a className="social-button" href={site.github} target="_blank" rel="noopener noreferrer"><UiIcon name="github" />GitHub</a>
-              <a className="social-button" href="#프로젝트"><UiIcon name="cpu" />개발 프로젝트</a>
-            </div>
-          </div>
-          <figure className="hero-work" data-reveal>
-            <div className="hero-work-image"><img src={assets.gaspod.src} width={assets.gaspod.width} height={assets.gaspod.height} alt={assets.gaspod.alt} fetchPriority="high" /></div>
-            <figcaption><span><UiIcon name="cpu" /><strong>GasPod</strong></span><span>직접 제작한 현장 장치 · 교육용 시제품</span></figcaption>
-          </figure>
-        </div>
-        <div className="container hero-bottom" id="소개">
-          <p>조달청 공공조달데이터·AI 활용 창업경진대회에서 <strong>VitAlGuard 팀이 아이디어 기획 부문 대상</strong>을 받았습니다. 저는 시장조사와 사업계획서, 발표자료를 맡았습니다.</p>
-          <details className="about-more"><summary>제가 일하는 방식<UiIcon name="chevron" /></summary><div className="essays">{about.essays.map(essay => <article key={essay.title}><h3>{essay.title}</h3>{essay.paragraphs.map(p => <p key={p}>{p}</p>)}</article>)}</div></details>
-        </div>
-      </section>
-
-      <Chapter id="작업실" title="김태곤의 작업실(포트폴리오 개요)" description="언리얼엔진으로 테스팅 완료 · 차후 Cloud GPU Server 운영 시 전환 가능" icon="tablet">
-        <PortfolioRoom />
-      </Chapter>
-
-      <Chapter id="AI기획" title="AI 서비스와 사업 기획" icon="briefcase">
-        <ProjectStudies />
-      </Chapter>
-
-      <Chapter id="기술스택" title="기술 스택" icon="cpu">
-        <SkillStack />
-      </Chapter>
-
-      <Chapter id="이력" title="경험과 교육" icon="briefcase">
-        <div className="experience-layout">
-          <ol className="experience-timeline" id="타임라인">
-            <li>
-              <span className="timeline-symbol"><UiIcon name="activity" /></span>
-              <div>
-                <p className="experience-date">2026.11</p>
-                <h3>우나보 (UnaVo)</h3>
-                <p className="experience-role unavo-role">현대자동차그룹 차량용 앱 개발 공모전<span>기획·개발 총괄</span></p>
-                <p>여러 차에 나눠 탄 일행을 위한 동행 앱을 Flutter로 개발했습니다. 차량용 플랫폼 Pleos&nbsp;Connect와 스마트폰에서 그룹 음성 통화(WebRTC)를 하며 앞차가 지나간 길을 지도에서 따라갈 수 있습니다.</p>
-                <details className="unavo-case">
-                  <summary className="inline-action">정차 중 합류 지점 검색이 막힌 이유<UiIcon name="chevron" /></summary>
-                  <p>차를 세운 뒤에도 합류 지점을 검색하면 정차가 필요하다는 오류가 났습니다. 앱은 정차 중 5초마다 위치를 보냈지만 서버는 최근 10초 안에 측정한 위치 3건으로 정차를 판단했습니다. 세 번째 위치가 조금만 늦게 도착해도 첫 기록이 빠졌습니다.</p>
-                  <p>앱과 Node.js 서버에서 최신 위치의 유효 시간은 10초로 유지하고, 세 기록이 쌓이는 시간은 2~15초까지 허용하도록 바꿨습니다. 전송이 지연돼도 주소를 검색하고 합류 지점을 저장할 수 있는지 자동 테스트로 확인했습니다.</p>
-                </details>
+function Work() {
+  return (
+    <section id="work" aria-labelledby="work-heading">
+      <Contents />
+      <div className="cases">
+        <article id="db" aria-labelledby="db-title">
+          <div className="wrap case">
+            <div className="story">
+              <h3 id="db-title">DB 설계</h3>
+              <h4>담당 현장의 기록만 보이게 했습니다</h4>
+              <p>
+                장비가 쓰인 현장을 찾기 위해 계약과 장치, 점검 사진을 현장별로 묶었습니다. 화면마다 권한을 따로
+                정하면 한 곳에서라도 빠뜨릴 수 있어, 데이터를 꺼낼 때 담당 현장을 먼저 확인하게 했습니다.
+              </p>
+              <p>
+                검증용 현장 두 곳에 경보를 하나씩 넣고 계정을 바꿔 봤습니다.{" "}
+                <strong>두 곳을 맡은 담당관은 2건, 각 관리자는 자기 현장의 1건</strong>만 볼 수 있었습니다.
+                로그인 전에는 한 건도 보이지 않았습니다.
+              </p>
+              <p className="scope">
+                <b>제 역할</b> 데이터 구조 설계, 접근 권한 설정과 검증
+              </p>
+              <div className="future">
+                <strong>장비 이력 관리</strong>
+                <p>
+                  장비 번호별로 출하 검사, 설치 사진, 수리 내역을 연결하고 고객사와 정비 담당자의 조회 범위를
+                  나눌 수 있습니다.
+                </p>
               </div>
-            </li>
-            <li><span className="timeline-symbol"><UiIcon name="python" /></span><div><p className="experience-date">2026.10</p><h3>농넷 가격예측 해커톤</h3><p>농산물 다섯 품목의 도매가격 예측 오차를 품목과 기간별로 분석했습니다.</p><a className="inline-action" href="#농넷">분석 결과 보기<UiIcon name="arrow" /></a></div></li>
-            <li><span className="timeline-symbol"><UiIcon name="briefcase" /></span><div><p className="experience-date">2026.06 - 2026.10</p><h3>VitAlGuard</h3><p className="experience-role">산업현장 안전관리 프로젝트</p><p>DB 설계, 현장 하드웨어 제작, 태블릿 요구정의·검수, 워치 ML을 담당했습니다.</p><a className="inline-action" href="#프로젝트">프로젝트 보기<UiIcon name="arrow" /></a></div></li>
-            <li><span className="timeline-symbol"><UiIcon name="school" /></span><div><p className="experience-date">2026.03.24 - 2026.10.06</p><h3>스마트인재개발원</h3><p className="experience-role">엣지 AI 기반 헬스케어 서비스 개발자 과정</p><p>1,040시간 교육 수료. 데이터, 장치, 앱을 연결하는 프로젝트를 진행했습니다.</p></div></li>
-            <li><span className="timeline-symbol"><UiIcon name="school" /></span><div><p className="experience-date">2019.03 - 2026.02</p><h3>전남대학교 경제학부</h3><p className="experience-role">{about.education[0].detail}</p><p>경제학을 전공하며 컴퓨터공학, 조소학, 심리학, 경영학 수업을 함께 들었습니다.</p></div></li>
-          </ol>
-          <aside className="recognition">
-            <h3><UiIcon name="trophy" />수상과 발표</h3>
-            <article><p className="experience-date">2026.08.03</p><h4>대상 <span>조달청장상</span></h4><p>공공조달데이터·AI 활용 창업경진대회</p><span className="scope-note">아이디어 기획 부문 · VitAlGuard 팀 수상</span></article>
-            <article><p className="experience-date">2026.09.30</p><h4>범정부 통합본선 발표</h4><p>공공데이터 활용 창업경진대회 아이디어 부문</p><span className="scope-note">조달청 추천 · 왕중왕전 미진출</span></article>
-            <details className="evidence-disclosure"><summary>수상·발표 증빙<UiIcon name="chevron" /></summary><ImageGallery images={hero.awards} className="award-gallery" /></details>
-            <div className="credential-list">
-              <h3>자격과 어학</h3>
-              <ul>{about.credentials.map(item => <li key={item.name}><strong>{item.name}</strong><span>{item.detail} · {item.date}</span></li>)}</ul>
             </div>
-          </aside>
-        </div>
-      </Chapter>
-
-      <Chapter id="프로젝트" title="대표 프로젝트" icon="database">
-        <article className="featured-project">
-          <div className="project-cover"><ImageGallery images={[assets.webOverview]} /></div>
-          <div className="project-brief">
-            <p className="project-period">2026.06 - 2026.10 <span>2인 팀</span></p>
-            <div className="featured-title"><img src={assets.logo.src} width="48" height="48" alt={assets.logo.alt} loading="lazy" /><h3>VitAlGuard</h3></div>
-            <p className="project-one-liner">작업자의 안전과<br />안전관리비의 흐름을 함께 확인합니다.</p>
-            <p>나라장터 조달데이터와 현장 IoT·AI를 연결하는 산업현장 안전관리 플랫폼입니다.</p>
-            <div className="project-stack"><span>PostgreSQL</span><span>ESP32</span><span>온디바이스 ML</span></div>
-            <a href="#영상" className="inline-action"><UiIcon name="youtube" />시연 영상 보기<UiIcon name="arrow" /></a>
+            <Diagram />
           </div>
         </article>
-        <div className="project-numbers"><Metrics items={hero.metrics} prominent /><p className="scope-note">DB 수치는 2026년 9월 신규 스키마 검증 기준입니다. {commitCopy.resume}</p></div>
-        <div id="역할" className="contribution-section">
-          <h3>제가 맡은 일</h3>
-          <div className="contribution-grid">{roles.map((role,index) => <details className="contribution" key={role.id}>
-            <summary><span className="contribution-icon"><UiIcon name={roleIcons[index]} /></span><span><strong>{role.title}</strong><span>{roleDescriptions[index]}</span></span><UiIcon name="chevron" /></summary>
-            <div className="contribution-detail"><RoleDetail role={role} /></div>
-          </details>)}</div>
-          <p className="collaboration-note"><UiIcon name="check" /><span>{dashboardContribution.statement}. 폰·워치 앱 구현은 팀원 담당입니다.</span></p>
+        <article id="hardware" aria-labelledby="hardware-title">
+          <div className="wrap case">
+            <div className="story">
+              <h3 id="hardware-title">현장 하드웨어</h3>
+              <h4>배터리가 63%인데 왜 꺼졌을까요?</h4>
+              <p>
+                가스 감지기 GasPod가 꺼졌는데도 화면에는 잔량이 63%로 표시됐습니다. 현장에서 충전 시점을 놓칠 수
+                있어 시제품을 직접 방전시켜 봤습니다.
+              </p>
+              <p>
+                잔량 계산식은 3.0V를 방전 시점으로 삼았지만 시제품은 약 3.7V에서 멈췄습니다.{" "}
+                <strong>3.7V에서 잔량이 0%로 표시되도록</strong> 고친 뒤 충전, 방전, 통신 두절 등 10가지 상황을
+                재현해 확인했습니다.
+              </p>
+              <p>
+                제세동기 위치를 알리는 AED-alert는 통신이 끊겨도 경보가 멈추지 않도록, 해제 신호를 받을 때까지
+                경광등과 부저가 계속 작동하게 했습니다.
+              </p>
+              <p className="scope">
+                <b>제 역할</b> GasPod 제어 프로그램과 케이스 제작, AED-alert 알람 구현
+              </p>
+              <div className="future">
+                <strong>장비 제어와 출하 검사</strong>
+                <p>
+                  출하 전에 전원과 통신 상태를 바꿔 가며 센서 표시와 경보를 시험하고, 이상이 생기는 조건을 찾아
+                  제어 프로그램을 수정할 수 있습니다.
+                </p>
+              </div>
+            </div>
+            <Hardware />
+          </div>
+        </article>
+        <article id="tablet" aria-labelledby="tablet-title">
+          <div className="wrap case">
+            <div className="story">
+              <h3 id="tablet-title">담당관 태블릿 앱</h3>
+              <h4>보낸 사진을 또 보내지 않도록</h4>
+              <p>
+                점검 사진을 보낸 직후 통신이 끊기면 서버에 사진이 도착했어도 담당관은 알 수 없습니다. 전송
+                실패로 처리해 바로 다시 보내면 사진이 중복될 수 있습니다.
+              </p>
+              <p>
+                저는 사진과 메모를 기기에 보관하고, 연결이 돌아오면 서버에 같은 기록이 있는지 먼저 확인하도록
+                입력 절차를 설계했습니다.
+              </p>
+              <p>
+                담당관은 전송 이력에서 <strong>완료·전송 중·실패·결과 불명</strong>을 구분하고, 등록되지 않은
+                사진만 다시 보낼 수 있게 됐습니다.
+              </p>
+              <p className="scope">
+                <b>제 역할</b> 요구사항 정의, 화면과 입력 흐름 설계, 실기기 검수
+              </p>
+              <div className="future">
+                <strong>현장 점검 앱 기획·검수</strong>
+                <p>
+                  설치 기사가 장비 번호와 점검 사진을 한 번에 등록하도록 화면을 설계하고, 통신이 복구될 때
+                  기록이 빠지거나 중복되는지 검수할 수 있습니다.
+                </p>
+              </div>
+            </div>
+            <Gallery label="담당관 태블릿 앱 화면" variant="tablet" items={tablet} />
+          </div>
+        </article>
+        <article id="watch" aria-labelledby="watch-title">
+          <div className="wrap case">
+            <div className="story">
+              <h3 id="watch-title">워치 ML</h3>
+              <h4>작업 동작과 낙상을 구분하는 기준</h4>
+              <p>
+                작은 충격까지 학습용으로 기록하다 보니 평소 작업 동작도 낙상 경보 후보에 올랐습니다. 학습에
+                필요한 기록은 남기되, 큰 충격이 감지됐을 때만 30초 동안 착용자가 움직이거나 경보를 취소하는지
+                확인하도록 했습니다.
+              </p>
+              <p>
+                팀이 7일간 수집한 워치 기록 1,431건에 변경 전후 기준을 적용했습니다. 갤럭시 워치가 작업 동작
+                등을 낙상으로 잘못 판단한 횟수가{" "}
+                <strong>시간당 11.32건에서 1.43건으로 약 87% 줄었습니다.</strong>
+              </p>
+              <p className="caveat">
+                실제 낙상이 없었던 기간이라 이 비교로는 낙상을 놓치는 비율을 알 수 없습니다.
+              </p>
+              <p className="scope">
+                <b>제 역할</b> 낙상 모델 학습·검증, 판정 모듈 제작
+              </p>
+              <div className="future">
+                <strong>자동 선별 결과 검증</strong>
+                <p>
+                  수산물 선별 장비와 작업자의 판정을 비교해 정상품을 걸러낸 경우와 불량을 놓친 경우를 따로 셀 수
+                  있습니다. 조명이나 크기에 따라 어떤 오류가 늘어나는지도 확인할 수 있습니다.
+                </p>
+              </div>
+            </div>
+            <div className="watch-media">
+              <Gallery label="갤럭시 워치 서비스 화면" variant="watch" items={watch} />
+              <p className="caption">갤럭시 워치 서비스 화면 · 앱 화면과 모듈 연동은 팀원이 맡았습니다.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+function Engineering() {
+  return (
+    <section id="engineering" aria-labelledby="tech-title">
+      <div className="wrap technical">
+        <div>
+          <h2 id="tech-title">개발 기록</h2>
+          <p>
+            안전관리비가 제대로 쓰였는지 확인하기 위해 저희 팀은 장부와 현장 기록을 대조했습니다. 증빙이
+            부족하면 ‘검토 필요’로 표시해 담당관이 직접 확인하도록 했습니다.
+          </p>
+          <p>
+            팀원은 관제 화면과 기본 서버를 만들었습니다. 저는 현장별 접근 권한과 판정 기준을 설계하고 새
+            데이터베이스와의 연동을 시험했습니다.
+          </p>
+          <div className="references">
+            <a href="/examples/erd.mmd.txt" className="link" target="_blank" rel="noreferrer">
+              ERD 원문
+              <Icon name="arrow-up-right" />
+            </a>
+            <a href="/examples/field-access.sql.txt" className="link" target="_blank" rel="noreferrer">
+              권한 조회 SQL 예제
+              <Icon name="arrow-up-right" />
+            </a>
+          </div>
+          <p className="small">팀 소스 코드는 비공개입니다. 예제는 가상 데이터로 설계 원리를 재현합니다.</p>
         </div>
-        <details className="project-document"><summary><span><UiIcon name="database" />전체 시스템과 검증 기록</span><UiIcon name="chevron" /></summary><div className="project-document-body"><Architecture /><div className="project-facts">{project.achievements.map(item => <article key={item.category}><h4>{item.category}</h4><p>{item.result}</p><small>{item.scope}</small></article>)}</div><ol className="project-history-list">{timeline.entries.map(item => <li key={item.date}><strong>{item.date}</strong><span>{item.text}{item.scope && <small>{item.scope}</small>}</span></li>)}</ol><RepositoryLink /></div></details>
-        <details className="project-document" id="화면"><summary><span><UiIcon name="tablet" />서비스 화면과 제작 장치</span><UiIcon name="chevron" /></summary><div className="project-document-body">{gallery.groups.map(group => <div className="gallery-group" key={group.id}><h4>{group.title}</h4><p className="small muted">{group.scope} · {group.description}</p><ImageGallery images={group.images} compact={"compact" in group && group.compact} /></div>)}</div></details>
-      </Chapter>
+        <div className="tech-list">
+          {engineering.map((item) => (
+            <details key={item.title}>
+              <summary>
+                {item.title}
+                <Icon name="chevron-down" />
+              </summary>
+              <div>
+                <strong>{item.stack}</strong>
+                <p>{item.text}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
-      <Chapter id="문제해결" title="문제 해결 기록" icon="activity"><Troubleshooting /></Chapter>
+function About() {
+  return (
+    <section id="about" aria-labelledby="about-title">
+      <div className="wrap about">
+        <div>
+          <h2 id="about-title">자기소개</h2>
+          <h3>
+            맡은 일에 대한 애착이
+            <br />제 책임감의 출발점입니다.
+          </h3>
+        </div>
+        <div>
+          <p>
+            현장 장치와 소프트웨어를 만드는 김태곤입니다. 제가 만든 장비를 믿고 일할 사람을 생각하면 센서가 보낸
+            값이 담당자의 화면에 어떻게 표시되는지까지 확인하게 됩니다.
+          </p>
+          <p>
+            GasPod 시연을 준비할 때 장치와 관제 화면이 같은 가스 농도를 서로 다른 위험 단계로 표시했습니다.
+            팀원과 양쪽의 기준값을 하나씩 대조해 예전 기준이 남은 곳을 찾아내고, 같은 상황에서 같은 경고가
+            뜨도록 맞췄습니다.
+          </p>
+          <p>
+            제조 현장에서도 장비 한 대가 출하된 뒤 어디서 어떻게 쓰이는지 살피겠습니다. 문제가 생기면 원인을
+            찾아 고치고 다음 담당자가 같은 조건에서 다시 시험할 수 있도록 기록을 남기겠습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
 
-      <Chapter id="영상" title="영상으로 보는 VitAlGuard" icon="youtube" description="현장의 장치부터 태블릿과 관제 화면까지, 서비스의 흐름을 담았습니다.">
-        <VideoPlayer />
-        <div className="video-secondary"><a className="social-link" href={video.sloganUrl} target="_blank" rel="noopener noreferrer"><UiIcon name="youtube" />{video.sloganLabel}<UiIcon name="external" /></a></div>
-        <details className="project-document"><summary><span>영상 구성과 제작 방식</span><UiIcon name="chevron" /></summary><div className="project-document-body"><p>{video.description}</p><ol className="scene-summary">{video.scenes.map(scene => <li key={scene.title}><strong>{scene.title}</strong><p>{scene.description}</p>{scene.contribution && <small>내 담당 포함: {scene.contribution}</small>}</li>)}</ol></div></details>
-      </Chapter>
+function Contact() {
+  return (
+    <footer id="contact">
+      <div className="wrap footer-row">
+        <div>
+          <h2>김태곤</h2>
+          <a className="address" href={"mailto:" + email}>
+            {email}
+            <Icon name="arrow-up-right" />
+          </a>
+        </div>
+        <div className="foot-links">
+          <a href={github} target="_blank" rel="noreferrer">
+            <Icon name="brand-github" />
+            GitHub
+          </a>
+          <a href={youtube} target="_blank" rel="noreferrer">
+            팀 시연 영상
+            <Icon name="arrow-up-right" />
+          </a>
+          <a href="#project">
+            맨 위로
+            <Icon name="arrow-right" mod="up" />
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}
 
-      <Chapter id="보도" title="언론에 소개된 프로젝트" icon="microphone" description="VitAlGuard 팀의 대상 수상 소식을 다룬 기사입니다.">
-        <div className="press-highlights">{[press[0],press[8],press[9]].map(item => <a href={item.url} key={item.url} target="_blank" rel="noopener noreferrer"><span className="press-outlet">{item.outlet}</span><strong>{item.title}</strong><span className="press-date">{item.date}<UiIcon name="external" /></span></a>)}</div>
-        <details className="project-document"><summary><span>전체 기사·보도자료 보기 <small>{press.length}건</small></span><UiIcon name="chevron" /></summary><div className="project-document-body"><PressCoverage /></div></details>
-      </Chapter>
-
-      <Chapter id="연락" title="연락처" icon="mail">
-        <a className="contact-email" href={`mailto:${site.email}`}><UiIcon name="mail" />{site.email}<UiIcon name="external" /></a>
-        <div className="contact-socials"><a className="social-button" href={site.github} target="_blank" rel="noopener noreferrer"><UiIcon name="github" />GitHub<UiIcon name="external" /></a><a className="social-button" href={video.youtube} target="_blank" rel="noopener noreferrer"><UiIcon name="youtube" />YouTube<UiIcon name="external" /></a><a className="social-button" href={resume.portfolioSource.href} target="_blank" rel="noopener noreferrer"><UiIcon name="link" />포트폴리오 소스<UiIcon name="external" /></a></div>
-      </Chapter>
-    </main>
-    <footer className="site-footer portfolio-footer"><div className="container"><p>{site.copyright}</p><a href="/credits/">크레딧</a></div></footer>
-    <Reveal />
-  </div>;
+export default function Home() {
+  return (
+    <>
+      <a href="#work" className="skip">
+        담당 업무 바로 가기
+      </a>
+      <Header />
+      <main>
+        <Project />
+        <Work />
+        <Engineering />
+        <About />
+      </main>
+      <Contact />
+    </>
+  );
 }
