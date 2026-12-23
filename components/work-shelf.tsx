@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { roles } from "@/content/project";
 import { Icon } from "./icon";
+import { Mascot } from "./mascot";
 
 type ShelfProps = { onOpen: (index: number, trigger: HTMLElement) => void };
 const total = roles.length;
@@ -226,13 +227,11 @@ export function WorkShelf({ onOpen }: ShelfProps) {
                 <span className="book-cover">
                   <strong>{role.name}</strong>
                   <span className="book-description">{role.cover}</span>
-                  <img
-                    src={role.id === "chatbot" ? "/img/roles/llm.webp" : `/img/roles/${role.art}.webp`}
-                    width={840}
-                    height={740}
-                    alt=""
-                    draggable={false}
-                  />
+                  {role.art === "mascot" ? (
+                    <Mascot />
+                  ) : (
+                    <img src={`/img/roles/${role.art}.webp`} width={840} height={740} alt="" draggable={false} />
+                  )}
                   <span className="book-action">
                     <Icon name="arrow-up-right" />
                   </span>

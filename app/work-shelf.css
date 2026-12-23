@@ -123,7 +123,7 @@
   text-wrap: pretty;
 }
 .book-edge.left > span { writing-mode:vertical-rl; white-space:nowrap; letter-spacing:.08em; transform:scaleX(-1); }
-.book-cover img {
+.book-cover > img, .book-cover > .vg-mascot {
   position: absolute;
   right: 0;
   bottom: 4%;
@@ -133,6 +133,7 @@
   transition: transform .54s var(--book-ease);
 }
 [data-case="tablet"] .book-cover img { width: 79%; bottom: 2%; right: -1%; }
+.book-cover > .vg-mascot { width: 61%; right: 4%; bottom: 5%; }
 .book-action {
   position: absolute;
   left: 11%; bottom: 8%;
@@ -151,7 +152,7 @@
   .book-stage:not([data-dragging]) .book:hover {
     transform: translateY(-4.5%) translateZ(calc(var(--cover-width) * .13)) rotateY(calc(var(--slot) * 4deg));
   }
-  .book:hover .book-cover img { transform: translateY(-4%) rotate(-3deg); }
+  .book:hover .book-cover > :is(img, .vg-mascot) { transform: translateY(-4%) rotate(-3deg); }
   .book:hover .book-block { box-shadow: 0 27px 40px -17px #15372947; }
 }
 .book:is(:focus-visible,:hover) .book-action { background: var(--ink); color: white; }
