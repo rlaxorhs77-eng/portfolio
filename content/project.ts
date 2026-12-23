@@ -24,9 +24,9 @@ export const roles = [
     id: "tablet",
     name: "담당관 태블릿 앱",
     art: "app",
-    cover: "점검 사진 촬영부터 전송까지 설계하고 검수하기",
+    cover: "순찰 중에 경보를 확인하고 점검 사진으로 보고하기",
     word: "App",
-    summary: ["통신이 끊긴 뒤 점검 사진을 다시 보내기 전에", "서버에 이미 등록됐는지 확인하게 했습니다."],
+    summary: ["안전 담당관이 순찰 중에도 경보를 확인하고", "점검 사진에 직접 표시해 보고할 수 있습니다."],
   },
   {
     id: "watch",
@@ -90,7 +90,11 @@ export const tablet: Photo[] = [
     caption: "점검 기록",
     alt: "워크 캘린더에서 점검 기록과 촬영 시각을 찾는 화면",
   },
-  { src: "/img/tablet/04.webp", caption: "사진 촬영", alt: "점검할 장소를 카메라로 촬영하는 태블릿 화면" },
+  {
+    src: "/img/tablet/workers.webp",
+    caption: "사진 촬영",
+    alt: "태블릿으로 안전모와 주황색 안전조끼를 착용한 작업자 세 명을 촬영하는 시연 장면",
+  },
   {
     src: "/img/tablet/05.webp",
     caption: "전송 이력",
