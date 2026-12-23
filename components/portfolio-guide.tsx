@@ -16,8 +16,16 @@ export function PortfolioGuide() {
   const input = useRef<HTMLInputElement>(null);
   const last = messages.at(-1)?.reply;
 
-  function close() {
+  function resetConversation() {
+    setMessages([]);
+    setDraft("");
+  }
+  function dismiss() {
+    resetConversation();
     setOpen(false);
+  }
+  function close() {
+    dismiss();
     requestAnimationFrame(() => launcher.current?.focus({ preventScroll: true }));
   }
   useEffect(() => {
@@ -26,7 +34,7 @@ export function PortfolioGuide() {
     else panel.current?.focus({ preventScroll: true });
     const away = (event: PointerEvent) => {
       if (!panel.current?.contains(event.target as Node) && !launcher.current?.contains(event.target as Node))
-        setOpen(false);
+        dismiss();
     };
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
@@ -67,7 +75,7 @@ export function PortfolioGuide() {
         aria-controls="guide"
         type="button"
         ref={launcher}
-        onClick={() => setOpen(!open)}
+        onClick={() => setOpen(true)}
         hidden={open}
       >
         <Mascot />
@@ -82,14 +90,7 @@ export function PortfolioGuide() {
               <p>김태곤 · VitAlGuard</p>
             </div>
             {messages.length > 0 && (
-              <button
-                className="restart"
-                type="button"
-                onClick={() => {
-                  setMessages([]);
-                  setDraft("");
-                }}
-              >
+              <button className="restart" type="button" onClick={resetConversation}>
                 처음으로
               </button>
             )}
@@ -122,7 +123,7 @@ export function PortfolioGuide() {
                       <a
                         href={link.url}
                         onClick={() => {
-                          if (link.url.startsWith("#")) setOpen(false);
+                          if (link.url.startsWith("#")) dismiss();
                         }}
                         target={
                           link.url.startsWith("#") || link.url.startsWith("mailto:") ? undefined : "_blank"
