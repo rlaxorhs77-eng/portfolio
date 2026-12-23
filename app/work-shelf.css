@@ -1,9 +1,9 @@
-/* Four book covers on a concave arc, after the full-screen role introductions. */
+/* Five book covers on a concave arc, after the full-screen role introductions. */
 .work-shelf {
-  --cover-width: min(17.55vw, 258px, max(205px, 29.5svh));
-  --cover-height: clamp(270px, min(23.4vw, 39.5svh), 345px);
-  --radius: calc(var(--cover-width) * 2.9);
-  --step-angle: 21deg;
+  --cover-width: min(14.05vw, 229px, max(185px, 27svh));
+  --cover-height: clamp(244px, min(21.75vw, 39.5svh), 338px);
+  --radius: calc(var(--cover-width) * 3.78);
+  --step-angle: 16.5deg;
   --depth: clamp(8px, .82vw, 13px);
   --book-ease: cubic-bezier(.19,.82,.22,1);
   position: relative;
@@ -37,10 +37,11 @@
   transform: translateZ(var(--radius)) rotateY(calc(var(--slot) * var(--step-angle) * -1))
     translateZ(calc(-1 * var(--radius))) rotateY(var(--turn, 0deg));
 }
-.book-slot[data-case="db"] { --slot: -1.5; --cover: #e0f1e7; --back: #b0d5be; --delay: 0ms; }
-.book-slot[data-case="hardware"] { --slot: -.5; --cover: #f7edda; --back: #e7cea1; --delay: 80ms; }
-.book-slot[data-case="tablet"] { --slot: .5; --cover: #dfedf6; --back: #b4cddd; --delay: 160ms; }
-.book-slot[data-case="watch"] { --slot: 1.5; --cover: #edebf4; --back: #d3cee8; --delay: 240ms; }
+.book-slot[data-case="db"] { --slot: -2; --cover: #e0f1e7; --back: #b0d5be; --delay: 0ms; }
+.book-slot[data-case="hardware"] { --slot: -1; --cover: #f7edda; --back: #e7cea1; --delay: 80ms; }
+.book-slot[data-case="tablet"] { --slot: 0; --cover: #dfedf6; --back: #b4cddd; --delay: 160ms; }
+.book-slot[data-case="watch"] { --slot: 1; --cover: #edebf4; --back: #d3cee8; --delay: 240ms; }
+.book-slot[data-case="chatbot"] { --slot: 2; --cover: #faf1c8; --back: #e8d999; --delay: 320ms; }
 .book {
   position: absolute;
   inset: 0;
@@ -86,7 +87,7 @@
   overflow: hidden;
   border-radius: 12px 30px 30px 12px;
   background: linear-gradient(140deg, #ffffff28, transparent 55%), var(--cover);
-  padding: clamp(40px, 4.3vw, 66px) 16% 18% 22%;
+  padding: clamp(32px, 3.4vw, 58px) 16% 18% 22%;
   box-shadow: inset 1px 0 #ffffff91, inset 0 0 0 1px #16372a08;
   backface-visibility: hidden;
 }
@@ -98,7 +99,7 @@
   background: linear-gradient(90deg,#243f3111, #fff3 34%, transparent 47%,#173b2d12 72%,#fff5 82%,transparent);
 }
 .book-cover strong {
-  font-size: clamp(34px, 3.24vw, 50px);
+  font-size: clamp(30px, 2.75vw, 44px);
   letter-spacing: -.045em;
   line-height: 1.35;
   display: block;
@@ -107,11 +108,11 @@
 }
 .book-description {
   display: block;
-  font-size: clamp(26px,2.16vw,32px);
+  font-size: clamp(25px,1.99vw,31px);
   line-height: 1.62;
   font-weight: 470;
   color: #364e46;
-  margin-top: 26px;
+  margin-top: 21px;
   letter-spacing: -.029em;
   text-wrap: pretty;
 }
@@ -130,7 +131,7 @@
   left: 11%; bottom: 8%;
   display: grid;
   place-items: center;
-  width: clamp(62px, 5.7vw, 86px);
+  width: clamp(58px, 5.2vw, 78px);
   aspect-ratio: 1;
   border-radius: 50%;
   color: var(--ink);
@@ -167,21 +168,21 @@
     to { transform: translateZ(0); }
   }
 }
-@media(min-width:921px) and (max-height:849px) {
+@media(min-width:1001px) and (max-height:849px) {
   .work-shelf { padding-block: clamp(24px,5svh,44px) 32px; }
   .book-stage { height: calc(var(--cover-height) * 1.48); }
   .shelf-title h2 { font-size:clamp(36px, 5.95svh, 48px); }
   .book-cover { padding-top: 21%; }
-  .book-cover strong { font-size:clamp(34px, min(3.24vw,5.6svh), 46px); }
-  .book-description { font-size:clamp(26px, min(2.16vw,3.82svh), 31px); margin-top:20px; }
+  .book-cover strong { font-size:clamp(30px, min(2.75vw,5.1svh), 44px); }
+  .book-description { font-size:clamp(25px, min(1.99vw,3.64svh), 31px); margin-top:20px; }
   .book-action { width: 16%; }
 }
-@media(max-width:1120px) and (min-width:921px) {
-  .work-shelf { --cover-width: 17.6vw; --cover-height: 272px; }
+@media(max-width:1240px) and (min-width:1001px) {
+  .work-shelf { --cover-height: clamp(244px,22.5vw,278px); }
   .book-cover { padding-inline: 20% 10%; }
   .book-description { line-height:1.5; margin-top: 20px; }
 }
-@media(max-width:920px) {
+@media(max-width:1000px) {
   .work-shelf {
     --cover-width: min(28vw,240px);
     --cover-height: clamp(275px,37.7vw,325px);
@@ -190,8 +191,9 @@
   }
   .book-slot[data-case="db"] { --slot: 0; }
   .book-slot[data-case="hardware"] { --slot: 1; }
-  .book-slot[data-case="tablet"] { --slot: -2; }
-  .book-slot[data-case="watch"] { --slot: -1; }
+  .book-slot[data-case="tablet"] { --slot: 2; }
+  .book-slot[data-case="watch"] { --slot: -2; }
+  .book-slot[data-case="chatbot"] { --slot: -1; }
   .book-cover strong { font-size:clamp(36px,5.3vw,46px); }
   .book-description { font-size:clamp(27px,3.7vw,30px); }
   .book-cover { padding: 24% 14% 14% 22%; }

@@ -15,9 +15,10 @@ const input = await Promise.all(
   ].map(content),
 );
 const site = input.join("\n");
-const roles = [...site.matchAll(/\bid: "(db|hardware|tablet|watch)"/g)].map((m) => m[1]);
-assert.deepEqual(roles, ["db", "hardware", "tablet", "watch"]);
-for (const id of roles) assert(site.includes(`<article id="${id}"`));
+const roles = [...site.matchAll(/\bid: "(\w+)"/g)].map((m) => m[1]);
+assert.deepEqual(roles, ["db", "hardware", "tablet", "watch", "chatbot"]);
+const articles = [...site.matchAll(/<article id="(\w+)"/g)].map((m) => m[1]);
+assert.deepEqual(articles, roles, "Landing, shelf and case order must match");
 const images = [...site.matchAll(/"\/(img\/[^"]+\.(?:svg|webp))"/g)].map((m) => m[1]);
 for (const icon of site.matchAll(/<Icon name="([^"]+)"/g)) images.push("icons/" + icon[1] + ".svg");
 for (const role of site.matchAll(/art: "(\w+)"/g)) images.push("img/roles/" + role[1] + ".webp");
@@ -30,7 +31,7 @@ const files = new Set([
   "examples/field-access.sql.txt",
 ]);
 for (const path of files) assert((await stat(file("public/" + path))).size > 0, path);
-for (const group of ["hardware/AEDalert", "hardware/GasPod", "tablet/", "watch/"]) {
+for (const group of ["hardware/AEDalert", "hardware/GasPod", "tablet/", "watch/", "chatbot/"]) {
   assert.equal([...files].filter((f) => f.startsWith("img/" + group)).length, 3, group);
 }
 for (const img of await readdir(file("public/img"), { recursive: true })) {
@@ -40,4 +41,4 @@ const erd = await content("public/img/erd.svg");
 await import("./render-erd.mjs");
 assert.equal(erd, await content("public/img/erd.svg"), "Regenerate the ERD with pnpm diagram");
 assert.equal(Math.round((1 - 1.43 / 11.32) * 100), 87);
-console.log("Verified the four roles, device photo counts, service screens, diagram and linked files.");
+console.log("Verified the five roles, device photo counts, service screens, diagram and linked files.");

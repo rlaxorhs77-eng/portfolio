@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type TouchEvent, type CSSProperties } from "react";
 import { roles } from "@/content/project";
 import { Icon } from "./icon";
 import { RoleObject } from "./role-object";
@@ -87,7 +87,7 @@ export function WorkLanding({ onOpen }: { onOpen: (index: number, trigger: HTMLE
   }
 
   return (
-    <div className="work-landing" ref={runway}>
+    <div className="work-landing" ref={runway} style={{ "--role-count": count } as CSSProperties}>
       <div ref={stops} className="role-stops" aria-hidden="true">
         {roles.map((item) => (
           <div key={item.id} />
@@ -154,9 +154,16 @@ export function WorkLanding({ onOpen }: { onOpen: (index: number, trigger: HTMLE
           <nav className="role-controls" aria-label="담당 업무 선택">
             <div className="role-select">
               {roles.map((item, i) => (
-                <button key={item.id} type="button" onClick={() => choose(i)} aria-pressed={active === i}>
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => choose(i)}
+                  aria-label={item.name}
+                  aria-pressed={active === i}
+                >
                   <span aria-hidden="true">0{i + 1}</span>
-                  {item.name}
+                  <span className="tab-name">{item.name}</span>
+                  <span className="tab-short">{item.name.replace("현장 ", "").replace("담당관 ", "")}</span>
                 </button>
               ))}
               <span

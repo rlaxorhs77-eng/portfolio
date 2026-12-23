@@ -124,13 +124,13 @@ export function Gallery({
 }: {
   items: Photo[];
   label: string;
-  variant: "watch" | "tablet" | "device" | "diagram";
+  variant: "watch" | "tablet" | "device" | "diagram" | "chatbot";
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState(0);
   const [open, setOpen] = useState(false);
   const [featured, setFeatured] = useState(0);
-  const thumb = variant === "tablet";
+  const thumb = variant === "tablet" || variant === "chatbot";
   const diagram = variant === "diagram";
   const photo = items[selected];
   function display(i: number) {
@@ -153,7 +153,13 @@ export function Gallery({
           onClick={() => display(featured)}
           aria-haspopup="dialog"
         >
-          <img loading="lazy" src={items[featured].src} width="1800" height="1125" alt={items[featured].alt} />
+          <img
+            loading="lazy"
+            src={items[featured].src}
+            width={variant === "tablet" ? 1800 : undefined}
+            height={variant === "tablet" ? 1125 : undefined}
+            alt={items[featured].alt}
+          />
           <span className="expand">
             <Icon name="arrow-up-right" />
           </span>

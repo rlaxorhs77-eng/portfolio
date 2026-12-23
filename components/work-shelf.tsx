@@ -17,7 +17,7 @@ export function WorkShelf({ onOpen }: ShelfProps) {
   useEffect(() => {
     const stage = rack.current!;
     const books = Array.from(stage.querySelectorAll<HTMLElement>(".book-slot"));
-    const compact = matchMedia("(max-width: 920px)");
+    const compact = matchMedia("(max-width: 1000px)");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let position = 0,
       destination = 0,
@@ -37,15 +37,16 @@ export function WorkShelf({ onOpen }: ShelfProps) {
 
     function render() {
       // Place the covers on the inside of a cylinder. A wrapping book turns
-      // edge-on before changing sides, so only four physical cards are needed.
+      // edge-on before changing sides, without duplicating the case content.
       const center = compact.matches ? 0 : (total - 1) / 2;
       books.forEach((book, index) => {
         const slot = wrap(index - position - center);
-        const edge = Math.max(0, (Math.abs(slot) - 1.5) * 2);
+        const edge = Math.max(0, (Math.abs(slot) - (total - 1) / 2) * 2);
         const fold = edge * edge * (3 - 2 * edge);
         book.style.setProperty("--slot", String(slot));
         book.style.setProperty("--turn", Math.sign(slot) * fold * -90 + "deg");
-        book.style.visibility = fold > 0.995 ? "hidden" : "visible";
+        book.style.visibility =
+          fold > 0.995 || (compact.matches && Math.abs(slot) > 1.77) ? "hidden" : "visible";
         book.style.zIndex = String(Math.round((total - Math.abs(slot)) * 100));
       });
     }
@@ -202,7 +203,7 @@ export function WorkShelf({ onOpen }: ShelfProps) {
         <h2 id="shelf-heading">업무별 문제 해결 사례</h2>
       </div>
       <div className="shelf-window">
-        <div ref={rack} className="book-stage" role="group" aria-label="업무 카드 네 장">
+        <div ref={rack} className="book-stage" role="group" aria-label={`업무 카드 ${total}장`}>
           {roles.map((role, i) => (
             <div key={role.id} data-case={role.id} className="book-slot">
               <button

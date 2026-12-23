@@ -36,6 +36,14 @@ export const roles = [
     word: "ML",
     summary: ["작업 중 작은 충격을 낙상으로 오인하지 않도록", "워치가 경보를 보내는 기준을 조정했습니다."],
   },
+  {
+    id: "chatbot",
+    name: "현장 챗봇",
+    art: "llm",
+    cover: "안전 규정에 대한 답변과 근거 조문 함께 보여주기",
+    word: "Chat",
+    summary: ["현장 날씨와 안전 규정을 물어보고", "답변의 근거까지 확인하는 챗봇을 만들었습니다."],
+  },
 ] as const;
 
 export type Photo = { src: string; caption: string; alt: string };
@@ -95,6 +103,24 @@ export const watch: Photo[] = [
   { src: "/img/watch/14.webp", caption: "심박 추이", alt: "시간에 따른 심박수 변화를 확인하는 그래프" },
 ];
 
+export const chatbot: Photo[] = [
+  {
+    src: "/img/chatbot/explanation.webp",
+    caption: "법령 설명",
+    alt: "현장 어시스턴트에 실내 온도와 습도 조절에 관한 규정을 질문하고 설명과 근거 조문을 확인하는 화면",
+  },
+  {
+    src: "/img/chatbot/article.webp",
+    caption: "조문 원문",
+    alt: "챗봇 답변과 대조할 수 있도록 따로 표시한 제560조 원문 발췌",
+  },
+  {
+    src: "/img/chatbot/weather.webp",
+    caption: "현장 날씨",
+    alt: "오늘 날씨를 묻자 챗봇이 현장의 체감온도와 풍속 등 조회한 수치를 정리한 시연 화면",
+  },
+];
+
 export const engineering = [
   {
     title: "DB 설계",
@@ -115,5 +141,10 @@ export const engineering = [
     title: "워치 ML",
     stack: "Wear OS · Kotlin · ONNX",
     text: "작업 동작, 충격, 움직임 회복을 판단하는 모델 3개를 학습하고 검증했습니다. 갤럭시 워치 기록으로 1.8G와 2.8G 두 기준을 비교했습니다. 충격 점수는 보조 자료로만 썼습니다. 위험 판정과 2.8G 이상 충격이 겹치면 30초 동안 취소 입력이나 움직임이 있는지 확인합니다. 충격이 약한 낙상은 놓칠 수 있어 기준 미달 기록도 남겼습니다.",
+  },
+  {
+    title: "현장 챗봇",
+    stack: "HyperCLOVA X · TypeScript · Next.js",
+    text: "현장 질문을 날씨, 가스, 법령 등 13개 유형으로 분류했습니다. 기상 수치는 서버에서 조회하고 AI는 설명을 작성하도록 했습니다. 법령은 조문 번호나 키워드로 검색하고, 저장된 자료에 없는 조문을 요청하면 검색 결과가 비어 있는지 검사했습니다.",
   },
 ] as const;

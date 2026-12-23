@@ -10,21 +10,22 @@ html:has(.cases article:target) { scroll-behavior: auto; }
 .work-landing::after {
   display: block;
   content: "";
-  height: calc(3 * var(--step));
+  height: calc((var(--role-count) - 1) * var(--step));
 }
 .role-stops {
   position: absolute;
   width: 1px;
-  height: calc(4 * var(--step));
+  height: calc(var(--role-count) * var(--step));
   top: calc(var(--step) * -.5);
   pointer-events: none;
 }
-.role-stops > div { height: 25%; }
+.role-stops > div { height: calc(100% / var(--role-count)); }
 .work-stage {
   --mint: #cdeee2;
   --sand: #ffe1b6;
   --sky: #cfe5fb;
   --iris: #e3dff8;
+  --lemon: #f9edb7;
   --tone: #143e33;
   --new: var(--mint);
   --old: var(--mint);
@@ -41,6 +42,8 @@ html:has(.cases article:target) { scroll-behavior: auto; }
 .work-stage[data-current="hardware"] { --new: var(--sand); --tone: #473019; }
 .work-stage[data-current="tablet"] { --new: var(--sky); --tone: #193959; }
 .work-stage[data-current="watch"] { --new: var(--iris); --tone: #2f2a51; }
+.work-stage[data-was="chatbot"] { --old: var(--lemon); }
+.work-stage[data-current="chatbot"] { --new: var(--lemon); --tone: #493e18; }
 .stage-color { position: absolute; z-index: -1; inset: 0; background: var(--new); }
 .stage-inner {
   min-height: calc(100svh - var(--head));
@@ -137,13 +140,13 @@ html:has(.cases article:target) { scroll-behavior: auto; }
 .role-select {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0,1fr));
+  grid-template-columns: repeat(var(--role-count), minmax(0,1fr));
   position: relative;
   isolation: isolate;
 }
 .role-select::after, .role-line { content: ""; position: absolute; bottom: 0; background: currentColor; }
 .role-select::after { width: 100%; height: 1px; opacity:.23; }
-.role-line { width: 25%; height: 3px; transition: transform .6s var(--ease-stage); }
+.role-line { width: calc(100% / var(--role-count)); height: 3px; transition: transform .6s var(--ease-stage); }
 .role-select button {
   padding: 12px 0 18px;
   font-size: clamp(16px,1.36vw,20px);
@@ -153,7 +156,7 @@ html:has(.cases article:target) { scroll-behavior: auto; }
   transition: opacity .25s;
   white-space: nowrap;
 }
-.role-select button span {
+.role-select button span[aria-hidden] {
   display: inline-block;
   margin-right: 9px;
   font-variant-numeric: tabular-nums;
@@ -162,6 +165,7 @@ html:has(.cases article:target) { scroll-behavior: auto; }
 }
 .role-select button[aria-pressed="true"] { font-weight: 750; opacity: 1; }
 .role-select button:hover { opacity: 1; }
+.role-select .tab-short { display:none; }
 .stage-arrows { display: flex; gap: 10px; }
 .stage-arrows button {
   display: grid; place-items: center; width: 53px; height: 53px; border-radius: 50%;
@@ -197,7 +201,7 @@ html:has(.cases article:target) { scroll-behavior: auto; }
 @media (max-width:1050px) {
   .stage-arrows button { width: 46px; height: 46px; }
   .role-controls { gap: 26px; }
-  .role-select button span { margin-right: 6px; }
+  .role-select button span[aria-hidden] { margin-right: 6px; }
 }
 @media (max-width:820px) {
   .work-landing { --step: clamp(300px, 54svh, 550px); }
@@ -220,7 +224,7 @@ html:has(.cases article:target) { scroll-behavior: auto; }
   .role-link { padding: 12px 22px; font-size: 15px; }
   .role-select { display:flex; justify-content: space-between; }
   .role-select button { min-height: 48px; font-size: clamp(12.5px,3.3vw,17px); padding: 8px 4px 14px; }
-  .role-select button span { display:none; }
+  .role-select button span[aria-hidden] { display:none; }
   .role-line { display:none; }
   .role-select button { border-bottom: 3px solid transparent; }
   .role-select button[aria-pressed="true"] { border-bottom-color: currentColor; }
@@ -230,6 +234,9 @@ html:has(.cases article:target) { scroll-behavior: auto; }
   }
 }
 @media (max-width:540px) {
+  .role-select .tab-name { display:none; }
+  .role-select .tab-short { display:inline; }
+  .role-select button { padding-inline: 2px; min-width: 44px; font-size: clamp(12px,3.45vw,15px); }
   .work-title h2 { font-size: 20px; }
   .work-title p { font-size: 12px; }
   .work-title span:before, .work-title span:after { margin: 0 6px; }

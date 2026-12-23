@@ -3,7 +3,7 @@ import { WorkShowcase } from "@/components/work-showcase";
 import { Header } from "@/components/header";
 import { Award, Demo, Diagram, Gallery, Hardware } from "@/components/gallery";
 import { Icon } from "@/components/icon";
-import { email, engineering, github, tablet, watch, youtube } from "@/content/project";
+import { chatbot, email, engineering, github, tablet, watch, youtube } from "@/content/project";
 
 function Project() {
   return (
@@ -125,6 +125,31 @@ function Work() {
             <div className="watch-media">
               <Gallery label="갤럭시 워치 서비스 화면" variant="watch" items={watch} />
               <p className="caption">갤럭시 워치 서비스 화면 · 앱 화면과 모듈 연동은 팀원이 맡았습니다.</p>
+            </div>
+          </div>
+        </article>
+        <article id="chatbot" aria-labelledby="chatbot-title">
+          <div className="wrap case">
+            <CaseStory
+              id="chatbot"
+              role="현장 챗봇"
+              title="답변과 근거를 한 화면에서"
+              scope="질문 분류, 법령 검색과 챗봇 답변 화면 구현"
+              situation="현장 관리자가 안전 규정을 물었을 때 요약만으로는 어느 조항에 근거한 답인지 확인하기 어려웠습니다."
+              task="관리자가 답변을 읽으면서 바로 해당 조문과 대조할 수 있어야 했습니다."
+              action="AI가 요약하는 과정에서 중요한 조건이 빠질 수 있어, 서버가 찾은 조문 원문을 AI의 설명과 구분해 표시했습니다."
+              result={
+                <>
+                  실내 온도와 습도 조절에 관한 질문에 <strong>설명과 근거 조문을 한 화면에</strong>{" "}
+                  표시했습니다. 질문 분류 시험에서는 대표 질문 28개가 모두 예상한 유형으로 분류됐습니다.
+                </>
+              }
+              job="현장 업무용 챗봇 개발 · 사내 문서 검색 시스템 구축"
+              contribution="작업자가 장비 모델명과 증상을 입력하면 해당 모델의 점검 절차와 매뉴얼 원문을 함께 찾아주는 챗봇을 만들겠습니다."
+            />
+            <div>
+              <Gallery label="현장 챗봇 시연 화면" variant="chatbot" items={chatbot} />
+              <p className="caption">VitAlGuard 현장 어시스턴트 · 프로젝트 시연 당시 화면</p>
             </div>
           </div>
         </article>
