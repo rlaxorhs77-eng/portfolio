@@ -2,6 +2,7 @@ export const youtube = "https://youtu.be/suM9BOJuzj0";
 export const github = "https://github.com/rlaxorhs77-eng";
 export const email = "rlaxorhs77@gmail.com";
 export const competition = "2026년 공공조달데이터·AI 활용 창업경진대회";
+export const watchRole = "워치 AI 모델";
 
 export const roles = [
   {
@@ -30,7 +31,7 @@ export const roles = [
   },
   {
     id: "watch",
-    name: "워치 ML",
+    name: watchRole,
     art: "ml",
     cover: "정상 동작을 낙상으로 오탐하는 경우 줄이기",
     word: "ML",
@@ -137,7 +138,7 @@ export const engineering = [
     text: "사진을 확대할 때 선이 그어지지 않게 펜과 손가락의 역할을 나눴습니다. 펜으로는 필기하고 손가락으로는 사진을 옮기거나 확대합니다. 전송함 20건과 자동 전송 10건의 시험 결과를 검토했습니다. 최종 검수에서는 앱 전체 자동 테스트 327건, 화면 미리보기 35건, 실기기 기능 시험 10건이 통과했습니다.",
   },
   {
-    title: "워치 ML",
+    title: watchRole,
     stack: "Wear OS · Kotlin · ONNX",
     text: "작업 동작, 충격, 움직임 회복을 판단하는 모델 3개를 학습하고 검증했습니다. 갤럭시 워치 기록으로 1.8G와 2.8G 두 기준을 비교했습니다. 충격 점수는 보조 자료로만 썼습니다. 위험 판정과 2.8G 이상 충격이 겹치면 30초 동안 취소 입력이나 움직임이 있는지 확인합니다. 충격이 약한 낙상은 놓칠 수 있어 기준 미달 기록도 남겼습니다.",
   },

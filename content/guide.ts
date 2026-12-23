@@ -1,4 +1,4 @@
-import { email, engineering, github, roles, youtube } from "./project";
+import { email, engineering, github, roles, watchRole, youtube } from "./project";
 import { cutaways } from "./cutaways";
 
 const areas = {
@@ -52,7 +52,7 @@ const pages: Record<Topic, { id: string; label: string; text: string; work?: str
   },
   watch: {
     id: "watch",
-    label: "워치 ML",
+    label: watchRole,
     text: "김태곤 님은 낙상 AI 모델 학습 및 검증을 맡았습니다. 워치 앱의 서비스 화면과 모듈 연동은 팀원이 맡았습니다.",
     work: "자동 선별 장비의 판정 검증에 활용할 수 있습니다. 작업자와 장비의 판정을 대조해 정상품을 걸러낸 경우와 불량을 놓친 경우를 나누고 같은 표본으로 개선 전후를 비교합니다.",
     questions: ["오탐은 얼마나 줄었나요?", "워치 모델의 한계는요?"],
@@ -87,7 +87,7 @@ const normalize = (value: string) =>
     .replace(/[^a-z0-9가-힣%]/g, "");
 const pageLink = (label: string, id: string) => ({ label, url: "#" + id });
 const topics = Object.keys(areas) as Topic[];
-const rolePrompts = ["DB 설계", "GasPod", "AED-alert", "태블릿 앱", "워치 ML", "현장 챗봇"];
+const rolePrompts = ["DB 설계", "GasPod", "AED-alert", "태블릿 앱", watchRole, "현장 챗봇"];
 
 function specific(topic: Topic, q: string): GuideReply {
   const entry = pages[topic];
@@ -148,6 +148,7 @@ function specific(topic: Topic, q: string): GuideReply {
       result.message =
         "기기가 멈췄는데도 화면에는 배터리가 63% 남았다고 표시됐습니다. 시제품을 직접 방전해 보니 예상한 3.0V보다 높은 3.7V에서 전송이 멈췄습니다. 3.7V를 잔량 0%의 기준으로 바꿨고, 전원 판정 자동 테스트 17건을 모두 통과했습니다.";
   } else if (topic === "watch") {
+    if (q === normalize(watchRole)) return result;
     if (/한계|미탐|놓치|놓친|놓칠/.test(q))
       result.message =
         "분석한 7일 동안 실제 낙상은 없었습니다. 그래서 오탐이 얼마나 줄었는지는 비교할 수 있지만, 실제 낙상을 얼마나 잡아내는지는 알 수 없습니다. 약한 충격의 낙상을 놓칠 가능성에 대비해 기준 미달 기록도 분석용으로 남겼습니다.";

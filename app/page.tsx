@@ -4,7 +4,7 @@ import { WorkShowcase } from "@/components/work-showcase";
 import { Header } from "@/components/header";
 import { Award, Demo, Diagram, Gallery, Hardware } from "@/components/gallery";
 import { Icon } from "@/components/icon";
-import { chatbot, email, engineering, github, tablet, watch, youtube } from "@/content/project";
+import { chatbot, email, engineering, github, tablet, watch, watchRole, youtube } from "@/content/project";
 
 function Introduction() {
   return (
@@ -174,7 +174,7 @@ function Work() {
           <div className="wrap case">
             <CaseStory
               id="watch"
-              role="워치 ML"
+              role={watchRole}
               title="낙상 오탐 약 87% 감소"
               scope="낙상 AI 모델 학습 및 검증"
               situation="실제 낙상이 한 건도 없었던 7일 동안 갤럭시 워치는 시간당 평균 11건 넘게 낙상 의심 신호를 기록했습니다."
