@@ -14,6 +14,7 @@ const input = await Promise.all(
     "components/mascot.tsx",
     "components/portfolio-guide.tsx",
     "components/cutaway.tsx",
+    "components/cover.tsx",
     "app/page.tsx",
     "components/gallery.tsx",
     "components/header.tsx",

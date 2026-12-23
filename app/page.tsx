@@ -1,53 +1,12 @@
 import { PortfolioGuide } from "@/components/portfolio-guide";
+import { Cover } from "@/components/cover";
 import { Closing } from "@/components/closing";
 import { CaseResults, CaseStory } from "@/components/case-story";
 import { WorkShowcase } from "@/components/work-showcase";
 import { Header } from "@/components/header";
-import { Award, Demo, Diagram, Gallery, Hardware, WatchGallery } from "@/components/gallery";
+import { Diagram, Gallery, Hardware, WatchGallery } from "@/components/gallery";
 import { Icon } from "@/components/icon";
 import { chatbot, email, engineering, github, tablet, training, watchRole, youtube } from "@/content/project";
-
-function Introduction() {
-  return (
-    <section id="intro" className="hello" aria-labelledby="headline">
-      <p>IoT 풀스택·DB 및 보안 개발자 김태곤</p>
-      <h1 id="headline">
-        <span>필요한 곳이라면 어디든</span>
-        <em>직접 발로 뛰는</em> 개발자가 되겠습니다.
-      </h1>
-      <a href="#work">
-        제가 맡은 일 보기
-        <Icon name="arrow-right" mod="down" />
-      </a>
-    </section>
-  );
-}
-
-function Project() {
-  return (
-    <section id="project" aria-labelledby="title" className="hero">
-      <img
-        className="scene"
-        src="/img/field.webp"
-        alt="팀 시연 영상에서 안전모와 조끼를 착용한 작업자가 해 질 무렵 현장을 나서는 장면"
-        fetchPriority="high"
-      />
-      <div className="wrap intro">
-        <Award />
-        <h2 id="title">
-          안전관리비 사용처를
-          <br />
-          현장 기록으로 검증
-        </h2>
-        <p>
-          저희 팀은 서류에 적힌 안전장비가 실제로 쓰였는지
-          <br className="wide" /> 장치 기록과 점검 사진으로 확인하는 <strong>VitAlGuard</strong>를 만들었습니다.
-        </p>
-        <Demo />
-      </div>
-    </section>
-  );
-}
 
 function Work() {
   return (
@@ -352,8 +311,7 @@ export default function Home() {
       </a>
       <Header />
       <main>
-        <Introduction />
-        <Project />
+        <Cover />
         <Work />
         <Engineering />
         <About />
