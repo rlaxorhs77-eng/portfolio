@@ -181,31 +181,24 @@ function Engineering() {
 function About() {
   return (
     <section id="about" aria-labelledby="about-title">
-      <div className="wrap about">
-        <div className="profile">
-          <h1 id="about-title">자기소개</h1>
-          <dl>
-            <div>
-              <dt>이름</dt>
-              <dd>김태곤</dd>
-            </div>
-            <div>
-              <dt>나이</dt>
-              <dd>만 27세</dd>
-            </div>
-            <div>
-              <dt>학력</dt>
-              <dd>전남대학교 경제학부 졸업 <span>철학과 부전공</span></dd>
-            </div>
-          </dl>
-        </div>
-        <div className="intro-story">
-          <h2>강점 : 맡은 업무에 대한 집요함.</h2>
-          <p>IoT기기를 만들면서 새로운 시도를 많이 했습니다.</p>
-          <p>처음 접해보는 부품, 납땜, 아크릴 커팅기는 기존에 코딩만 하던 방식에서 벗어나게끔 해준 동기였습니다.</p>
-          <p>프로젝트 중 한 파트일 뿐이지만 무리의 우두머리처럼 가장 앞단에서 데이터를 생성해 팀원에게 전달해야 하는 업무였기에 큰 책임감을 느꼈고, 이는 다시 맡은 바를 성공적으로 이끌어야겠다는 집요함으로 이어졌습니다.</p>
-          <p>결과적으로 배터리 상태 표시, 각 가스 센서 수치 표시를 성공적으로 관제 플랫폼에 올릴 수 있었습니다.</p>
-        </div>
+      <div className="wrap profile">
+        <h1 id="about-title">자기소개</h1>
+        <dl>
+          <div>
+            <dt>이름</dt>
+            <dd>김태곤</dd>
+          </div>
+          <div>
+            <dt>나이</dt>
+            <dd>만 27세</dd>
+          </div>
+          <div>
+            <dt>학력</dt>
+            <dd>
+              전남대학교 경제학부 졸업 <span>철학과 부전공</span>
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
   );
