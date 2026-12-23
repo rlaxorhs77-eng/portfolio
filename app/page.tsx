@@ -198,7 +198,11 @@ function Work() {
             />
             <div className="watch-media">
               <Gallery label="갤럭시 워치 서비스 화면" variant="watch" items={watch} />
-              <p className="caption">갤럭시 워치 서비스 화면 · 앱 화면과 모듈 연동은 팀원이 맡았습니다.</p>
+              <p className="caption">
+                갤럭시 워치 앱 안의 모델 기계학습을 맡아서 했습니다.
+                <br />
+                서비스 화면과 모듈 연동은 팀원이 맡아서 했습니다.
+              </p>
             </div>
           </div>
         </article>
