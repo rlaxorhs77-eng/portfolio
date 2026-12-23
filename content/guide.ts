@@ -1,4 +1,4 @@
-import { email, engineering, github, roles, watchRole, youtube } from "./project";
+import { email, engineering, github, roles, training, watchRole, youtube } from "./project";
 import { cutaways } from "./cutaways";
 
 const areas = {
@@ -235,6 +235,12 @@ export function answerPortfolio(question: string, last?: Topic): GuideReply {
     };
   if (/수상|무슨상|어떤상|받은상|대상|조달청장상|공모전|경진대회|상장/.test(q))
     return make(award + " " + project, "수상작 보기", "project", ["팀 구성은요?", "본인이 맡은 일은?"]);
+  if (/수료|스마트인재|엣지ai|헬스케어서비스개발자|교육과정|교육이력|교육시간/.test(q))
+    return make(
+      `김태곤 님은 2026년 10월 ${training.school}의 ${training.course}(${training.hours})을 수료했습니다.`,
+      "자기소개 보기",
+      "about",
+    );
   if (/학력|전공|학교|나이|몇살|대학|출신|졸업|자기소개/.test(q))
     return make(
       publicProfile + (/나이|몇살/.test(q) ? " 포트폴리오에 기재된 나이는 만 27세입니다." : ""),

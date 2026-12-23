@@ -2,6 +2,11 @@ export const youtube = "https://youtu.be/suM9BOJuzj0";
 export const github = "https://github.com/rlaxorhs77-eng";
 export const email = "rlaxorhs77@gmail.com";
 export const competition = "2026년 공공조달데이터·AI 활용 창업경진대회";
+export const training = {
+  school: "스마트인재개발원",
+  course: "엣지 AI 기반 헬스케어 서비스 개발자 과정",
+  hours: "1,040시간",
+} as const;
 export const watchRole = "워치 AI 모델";
 
 export const roles = [

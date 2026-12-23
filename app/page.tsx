@@ -5,7 +5,7 @@ import { WorkShowcase } from "@/components/work-showcase";
 import { Header } from "@/components/header";
 import { Award, Demo, Diagram, Gallery, Hardware, WatchGallery } from "@/components/gallery";
 import { Icon } from "@/components/icon";
-import { chatbot, email, engineering, github, tablet, watchRole, youtube } from "@/content/project";
+import { chatbot, email, engineering, github, tablet, training, watchRole, youtube } from "@/content/project";
 
 function Introduction() {
   return (
@@ -300,6 +300,12 @@ function About() {
             <dt>학력</dt>
             <dd>
               전남대학교 경제학부 졸업 <span>철학과 부전공</span>
+            </dd>
+          </div>
+          <div className="profile-training">
+            <dt>수료</dt>
+            <dd>
+              {training.school} <span>{training.course} ({training.hours})</span>
             </dd>
           </div>
         </dl>
