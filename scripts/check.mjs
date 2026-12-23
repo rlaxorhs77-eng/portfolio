@@ -4,7 +4,13 @@ import { readFile, readdir, stat } from "node:fs/promises";
 const file = (path) => new URL("../" + path, import.meta.url);
 const content = (path) => readFile(file(path), "utf8");
 const input = await Promise.all(
-  ["content/project.ts", "app/page.tsx", "components/gallery.tsx", "components/header.tsx"].map(content),
+  [
+    "components/work-landing.tsx",
+    "content/project.ts",
+    "app/page.tsx",
+    "components/gallery.tsx",
+    "components/header.tsx",
+  ].map(content),
 );
 const site = input.join("\n");
 const roles = [...site.matchAll(/\bid: "(db|hardware|tablet|watch)"/g)].map((m) => m[1]);

@@ -4,20 +4,34 @@ export const email = "rlaxorhs77@gmail.com";
 export const competition = "2026년 공공조달데이터·AI 활용 창업경진대회";
 
 export const roles = [
-  { id: "db", name: "DB 설계", art: "data", summary: "담당 현장에 따라 기록 열람 범위를 나눴습니다." },
+  {
+    id: "db",
+    name: "DB 설계",
+    art: "data",
+    word: "Data",
+    summary: ["여러 현장의 기록을 한곳에 모으고", "담당 현장의 자료만 볼 수 있게 했습니다."],
+  },
   {
     id: "hardware",
     name: "현장 하드웨어",
     art: "hardware",
-    summary: "가스 위험과 제세동기 상태를 빛과 소리로 알렸습니다.",
+    word: "IoT",
+    summary: ["가스 위험과 제세동기 상태를 현장에서", "바로 알리는 두 장치를 만들었습니다."],
   },
   {
     id: "tablet",
     name: "담당관 태블릿 앱",
     art: "app",
-    summary: "점검 사진을 찍고 전송하는 과정을 설계하고 검수했습니다.",
+    word: "App",
+    summary: ["통신이 끊겨도 점검 사진이 중복되지 않도록", "전송 절차를 설계하고 검수했습니다."],
   },
-  { id: "watch", name: "워치 ML", art: "ml", summary: "작업 동작을 낙상으로 잘못 판단하는 경우를 줄였습니다." },
+  {
+    id: "watch",
+    name: "워치 ML",
+    art: "ml",
+    word: "ML",
+    summary: ["작업 중 작은 충격을 낙상으로 오인하지 않도록", "워치가 경보를 보내는 기준을 조정했습니다."],
+  },
 ] as const;
 
 export type Photo = { src: string; caption: string; alt: string };
