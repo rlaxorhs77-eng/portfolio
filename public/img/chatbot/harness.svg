@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="770" viewBox="0 0 760 770" font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, sans-serif" fill="#16352e">
+  <title>작업 배치 질문을 처리하는 서버 규칙과 AI의 역할</title>
+  <defs>
+    <marker id="head" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <path fill="#44806a" d="M0 0 6 3.5 0 7Z"/>
+    </marker>
+  </defs>
+  <rect width="760" height="770" rx="24" fill="#f3f7f4"/>
+  <g text-anchor="middle">
+    <text x="380" y="53" font-size="31" font-weight="750">작업 배치 문의 처리 과정</text>
+    <rect x="68" y="88" width="624" height="194" rx="20" fill="white" stroke="#b2d2c5" stroke-width="2"/>
+    <text x="380" y="133" font-size="28" font-weight="700" fill="#126448">사내 서버 · 조회와 판정</text>
+    <text x="380" y="175" font-size="24">조회 권한을 확인하고 배치 기준을 적용합니다.</text>
+    <rect x="86" y="200" width="588" height="64" rx="14" fill="#eef4f0"/>
+    <text x="380" y="242" font-size="24" font-weight="630">실명과 심박수 등 원본 수치는 서버에 보관</text>
+    <path d="M380 282V348M380 472V513M380 634V675" stroke="#44806a" stroke-width="3" marker-end="url(#head)"/>
+    <text x="402" y="324" text-anchor="start" font-size="22" font-weight="620" fill="#126448">가명 · 등급 · 판정 근거</text>
+    <rect x="68" y="355" width="624" height="117" rx="20" fill="#155745"/>
+    <text x="380" y="401" font-size="28" font-weight="700" fill="#fff">HyperCLOVA X · 설명 작성</text>
+    <text x="380" y="442" font-size="24" fill="#fff">서버가 전달한 근거로 권고 이유를 설명합니다.</text>
+    <rect x="68" y="520" width="624" height="114" rx="20" fill="white" stroke="#b2d2c5" stroke-width="2"/>
+    <text x="380" y="563" font-size="28" font-weight="700" fill="#126448">사내 서버 · 답변 검사</text>
+    <text x="380" y="604" font-size="24">교정 후에도 규칙을 어기면 서버 권고문을 표시합니다.</text>
+    <rect x="150" y="682" width="460" height="65" rx="32.5" fill="#daeee4"/>
+    <text x="380" y="723" font-size="26" font-weight="700">감독관이 최종 배치를 결정합니다</text>
+  </g>
+</svg>

@@ -51,8 +51,12 @@ for (const group of ["hardware/AEDalert", "hardware/GasPod", "tablet/", "watch/"
   assert.equal([...files].filter((f) => f.startsWith("img/" + group)).length, 3, group);
 }
 assert.deepEqual([...files].filter((f) => f.startsWith("img/chatbot/")), [
-  "img/chatbot/explanation.webp",
   "img/chatbot/weather.webp",
+  "img/chatbot/harness.svg",
+]);
+assert.deepEqual([...files].filter((f) => f.startsWith("img/watch-mini/")), [
+  "img/watch-mini/motion.webp",
+  "img/watch-mini/recovery.webp",
 ]);
 for (const img of await readdir(file("public/img"), { recursive: true })) {
   if (/\.(?:svg|webp|jpg|png)$/.test(img)) assert(files.has("img/" + img), "Unlisted image: " + img);
@@ -60,5 +64,4 @@ for (const img of await readdir(file("public/img"), { recursive: true })) {
 const erd = await content("public/img/erd.svg");
 await import("./render-erd.mjs");
 assert.equal(erd, await content("public/img/erd.svg"), "Regenerate the ERD with pnpm diagram");
-assert.equal(Math.round((1 - 1.43 / 11.32) * 100), 87);
 console.log("Verified sections, five roles, device routes, photos, service screens, ERD and linked files.");

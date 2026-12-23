@@ -5,7 +5,7 @@ import { Icon } from "./icon";
 import { DeviceLink } from "./work-showcase";
 import { Cutaway } from "./cutaway";
 import { ZoomPhoto } from "./zoom-photo";
-import { aed, award, competition, erd, gas, type Photo, youtube } from "@/content/project";
+import { aed, award, competition, erd, gas, type Photo, watch, watchMiniApp, youtube } from "@/content/project";
 
 function Close() {
   return (
@@ -126,7 +126,7 @@ export function Gallery({
 }: {
   items: Photo[];
   label: string;
-  variant: "watch" | "tablet" | "device" | "diagram" | "chatbot";
+  variant: "watch" | "watch-mini" | "tablet" | "device" | "diagram" | "chatbot";
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState(0);
@@ -230,6 +230,38 @@ export function Gallery({
           </div>
         )}
       </dialog>
+    </div>
+  );
+}
+
+export function WatchGallery() {
+  const [mini, setMini] = useState(true);
+  return (
+    <div className="watch-media">
+      <div className="choices" role="group" aria-label="워치 화면 선택">
+        <button type="button" aria-pressed={mini} onClick={() => setMini(true)}>
+          학습용 미니앱
+        </button>
+        <button type="button" aria-pressed={!mini} onClick={() => setMini(false)}>
+          갤럭시 워치 서비스
+        </button>
+      </div>
+      {mini ? (
+        <Gallery key="mini" label="Apple Watch 학습용 미니앱" variant="watch-mini" items={watchMiniApp} />
+      ) : (
+        <Gallery key="service" label="갤럭시 워치 서비스 화면" variant="watch" items={watch} />
+      )}
+      <p className="caption">
+        {mini ? (
+          "Apple Watch 시뮬레이터에서 실행한 테스트용 미니앱"
+        ) : (
+          <>
+            갤럭시 워치 앱 안의 모델 기계학습을 맡아서 했습니다.
+            <br />
+            서비스 화면과 모듈 연동은 팀원이 맡아서 했습니다.
+          </>
+        )}
+      </p>
     </div>
   );
 }

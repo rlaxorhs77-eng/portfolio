@@ -2,9 +2,9 @@ import { PortfolioGuide } from "@/components/portfolio-guide";
 import { CaseResults, CaseStory } from "@/components/case-story";
 import { WorkShowcase } from "@/components/work-showcase";
 import { Header } from "@/components/header";
-import { Award, Demo, Diagram, Gallery, Hardware } from "@/components/gallery";
+import { Award, Demo, Diagram, Gallery, Hardware, WatchGallery } from "@/components/gallery";
 import { Icon } from "@/components/icon";
-import { chatbot, email, engineering, github, tablet, watch, watchRole, youtube } from "@/content/project";
+import { chatbot, email, engineering, github, tablet, watchRole, youtube } from "@/content/project";
 
 function Introduction() {
   return (
@@ -175,36 +175,28 @@ function Work() {
             <CaseStory
               id="watch"
               role={watchRole}
-              title="낙상 오탐 약 87% 감소"
-              scope="낙상 AI 모델 학습 및 검증"
-              situation="실제 낙상이 한 건도 없었던 7일 동안 갤럭시 워치는 시간당 평균 11건 넘게 낙상 의심 신호를 기록했습니다."
-              task="모델 학습에 필요한 작은 충격은 계속 기록하면서, 일상 동작이 경보로 이어지는 경우를 줄여야 했습니다."
-              action="충격이 감지되면 사용자의 활동을 2차적으로 감지하여 일상 동작과 낙상을 구분하는 규칙을 세웠습니다. 같은 워치 기록 1,431건에 변경 전후 기준을 적용해 갤럭시 워치의 낙상 오탐 횟수를 비교하고 낙상 기준을 변경했습니다."
+              title="낙상 AI 학습용 워치 미니앱 제작"
+              scope="동작 데이터 수집용 미니앱 개발 · AI 모델 3종 학습 및 검증"
+              situation="워치에는 망치질도 낙상도 큰 충격으로 기록됩니다. 나중에 수치만 보고는 어떤 동작이었는지 구분하기 어려웠습니다."
+              task="AI가 두 동작의 차이를 학습할 수 있도록 손목의 움직임과 실제 동작을 짝지어 기록해야 했습니다."
+              action="워치에서 ‘망치질’ 등 6가지 동작 중 하나를 먼저 고르면 동작 이름과 손목 움직임을 함께 저장하는 미니앱을 만들었습니다. 낙상 후 바로 일어난 경우와 움직이지 않은 경우도 구분해 기록했습니다."
               result={
-                <div className="watch-comparison">
+                <>
+                  4명의 동작 기록 586건과 1명의 회복 여부 기록 21건으로 <strong>AI 모델 3종</strong>을 학습했습니다.
                   <CaseResults
-                    label="갤럭시 워치의 시간당 낙상 오탐 후보"
+                    label="워치 AI 모델 3종과 각 모델의 역할"
                     rows={[
-                      ["기존 기준 1.8G", "시간당 11.32건"],
-                      ["변경 기준 2.8G", "시간당 1.43건"],
+                      ["작업 동작 판별", "망치질 같은 작업 동작을 낙상 후보에서 제외"],
+                      ["충격 판별", "낙상 때의 충격과 얼마나 비슷한지 점수로 계산"],
+                      ["회복 판별", "충격 후 10초 안에 다시 움직였는지 확인"],
                     ]}
                   />
-                  <strong className="watch-decrease">
-                    약 <span>87%</span> 감소
-                  </strong>
-                </div>
+                </>
               }
-              job="자동 선별 장비의 판정 검증 · 오류 데이터 분석"
-              contribution="수산물 선별 장비와 작업자의 판정을 대조해 정상품을 걸러낸 경우와 불량을 놓친 경우를 따로 집계하겠습니다. 같은 표본으로 기준 변경 전후를 비교하겠습니다."
+              job="AI 학습 데이터 수집 앱 개발 · 자동 선별 장비의 판정 검증"
+              contribution="수산물 선별 작업자가 등급을 고르면 사진과 등급이 함께 저장되는 앱을 만들겠습니다. 작업자와 장비의 판정이 다른 사례를 모아 AI 학습에 활용하겠습니다."
             />
-            <div className="watch-media">
-              <Gallery label="갤럭시 워치 서비스 화면" variant="watch" items={watch} />
-              <p className="caption">
-                갤럭시 워치 앱 안의 모델 기계학습을 맡아서 했습니다.
-                <br />
-                서비스 화면과 모듈 연동은 팀원이 맡아서 했습니다.
-              </p>
-            </div>
+            <WatchGallery />
           </div>
         </article>
         <article id="chatbot" aria-labelledby="chatbot-title">
@@ -212,30 +204,29 @@ function Work() {
             <CaseStory
               id="chatbot"
               role="현장 챗봇"
-              title="안전 규정의 예외 조건까지 확인하는 챗봇"
-              scope="질문 유형 분류, 법령 검색과 챗봇 답변 화면 구현"
-              situation="“실내 온도·습도 조절 의무를 한 문장으로 설명해 주세요.” 요약만 보면 예외 조건이 빠졌는지 확인하려고 규정집을 다시 찾아야 합니다."
-              task="현장 관리자가 한 화면에서 답변과 근거 조문을 대조할 수 있어야 했습니다."
-              action="AI가 조문을 다시 쓰면 표현이나 숫자가 달라질 수 있어 설명만 맡겼습니다. 원문은 서버에서 조문 번호나 키워드로 찾아 그대로 표시했습니다."
+              title="서버 규칙을 통해 사내 보안까지 챙긴 챗봇"
+              scope="챗봇의 데이터 조회 범위 설계와 답변 검증 규칙 구현"
+              situation="감독관이 작업자를 밀폐공간에 배치해도 되는지 물을 때, 작업자 기록을 통째로 AI에 보내면 이름과 심박수까지 외부에 노출될 수 있습니다."
+              task="감독관은 배치 권고와 그 이유를 확인하고, AI는 설명에 필요한 정보만 볼 수 있어야 했습니다."
+              action="AI가 DB를 직접 조회하지 않도록 서버에 입력과 답변을 검사하는 ‘하네스’를 만들었습니다. 서버가 조회 권한과 배치 기준을 확인하고, AI는 전달받은 근거로 권고 이유만 설명하게 했습니다."
               result={
                 <>
-                  시연에서 챗봇 답변 바로 아래에 제560조 원문을 표시했습니다. 원문이 있는 경우와 없는 경우도
-                  각각 시험했습니다.
+                  서버 규칙과 정보 처리에 관한 <strong>자동 테스트 27건</strong>을 모두 통과했습니다.
                   <CaseResults
-                    label="조문 번호별 검색 테스트"
+                    label="현장 챗봇의 정보 보호와 답변 검증"
                     rows={[
-                      ["제560조 검색", "해당 조문 1건만 표시"],
-                      ["미등록 조문 검색", "검색 결과 0건"],
+                      ["AI에 전달하기 전", "이름은 가명으로 바꾸고 심박수는 제외"],
+                      ["답변이 규칙을 어기면", "재검사도 통과하지 못하면 서버 권고문 표시"],
+                      ["최종 배치 결정", "감독관이 근거를 확인하고 결정"],
                     ]}
                   />
                 </>
               }
-              job="현장 업무용 챗봇 개발 · 사내 문서 검색 시스템 구축"
-              contribution="작업자가 장비 모델명과 오류 코드를 입력하면 점검 순서와 해당 매뉴얼 원문을 함께 보여주겠습니다. 근거를 찾지 못한 경우에는 담당자가 확인하도록 안내하겠습니다."
+              job="사내 업무용 AI 챗봇 개발 · 데이터 접근 권한 설계"
+              contribution="설비 오류 코드를 입력하면 작업자가 열람할 수 있는 매뉴얼에서 점검 절차를 찾는 챗봇을 만들겠습니다. 고객 정보와 납품 단가는 AI에 보내지 않겠습니다."
             />
             <div>
-              <Gallery label="현장 챗봇 시연 화면" variant="chatbot" items={chatbot} />
-              <p className="caption">VitAlGuard 현장 어시스턴트 · 프로젝트 시연 당시 화면</p>
+              <Gallery label="현장 챗봇 시연 화면과 서버 규칙" variant="chatbot" items={chatbot} />
             </div>
           </div>
         </article>

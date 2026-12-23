@@ -33,17 +33,17 @@ export const roles = [
     id: "watch",
     name: watchRole,
     art: "ml",
-    cover: "정상 동작을 낙상으로 오탐하는 경우 줄이기",
+    cover: "워치 미니앱으로 낙상 AI 학습 데이터 모으기",
     word: "ML",
-    summary: ["일상 동작을 낙상으로 잘못 판단하는지", "같은 워치 기록으로 두 기준을 비교했습니다."],
+    summary: ["워치 미니앱을 직접 만들어 동작을 기록하고", "그 데이터로 AI 모델 3종을 학습했습니다."],
   },
   {
     id: "chatbot",
     name: "현장 챗봇",
     art: "mascot",
-    cover: "안전 규정에 대한 답변과 근거 조문 함께 보여주기",
+    cover: "서버 규칙으로 AI가 볼 수 있는 사내 정보 제한하기",
     word: "Chat",
-    summary: ["현장 관리자가 안전 규정을 물으면", "챗봇 답변 아래에 근거 조문을 함께 보여줍니다."],
+    summary: ["서버가 허용한 정보만 AI에 전달하고", "답변이 사내 기준에 맞는지 검증했습니다."],
   },
 ] as const;
 
@@ -102,6 +102,18 @@ export const tablet: Photo[] = [
     alt: "태블릿 사진에 작업자 세 명의 안전모, 안전조끼, 안전화 착용 여부를 펜으로 표시한 시연 장면",
   },
 ];
+export const watchMiniApp: Photo[] = [
+  {
+    src: "/img/watch-mini/motion.webp",
+    caption: "동작 선택",
+    alt: "낙상, 망치질, 내려치기, 던지기, 걷기, 앉기 중 망치질을 선택한 워치 미니앱",
+  },
+  {
+    src: "/img/watch-mini/recovery.webp",
+    caption: "회복 여부 선택",
+    alt: "충격 후 10초간 손목 움직임을 기록하는 미니앱에서 회복과 비회복을 선택하는 화면",
+  },
+];
 export const watch: Photo[] = [
   { src: "/img/watch/07.webp", caption: "정상", alt: "갤럭시 워치의 심박수와 산소포화도, 피부 온도 요약" },
   { src: "/img/watch/11.webp", caption: "무동작", alt: "움직임이 없을 때의 워치 요약 화면" },
@@ -110,14 +122,14 @@ export const watch: Photo[] = [
 
 export const chatbot: Photo[] = [
   {
-    src: "/img/chatbot/explanation.webp",
-    caption: "법령 설명",
-    alt: "현장 어시스턴트에 실내 온도와 습도 조절에 관한 규정을 질문하고 설명과 근거 조문을 확인하는 화면",
+    src: "/img/chatbot/weather.webp",
+    caption: "현장 챗봇 시연",
+    alt: "파란 안전모를 쓴 마스코트와 함께 현장 날씨를 안내하는 VitAlGuard 현장 어시스턴트 시연 화면",
   },
   {
-    src: "/img/chatbot/weather.webp",
-    caption: "현장 날씨",
-    alt: "오늘 날씨를 묻자 챗봇이 현장의 체감온도와 풍속 등 조회한 수치를 정리한 시연 화면",
+    src: "/img/chatbot/harness.svg",
+    caption: "서버 규칙과 AI의 역할",
+    alt: "서버가 접근 권한과 배치 기준을 확인한 뒤 실명과 생체 수치를 뺀 판정 정보를 AI에 전달합니다. 서버가 설명을 검증하고 감독관이 최종 결정합니다.",
   },
 ];
 
@@ -139,12 +151,12 @@ export const engineering = [
   },
   {
     title: watchRole,
-    stack: "Wear OS · Kotlin · ONNX",
-    text: "작업 동작, 충격, 움직임 회복을 판단하는 모델 3개를 학습하고 검증했습니다. 갤럭시 워치 기록으로 1.8G와 2.8G 두 기준을 비교했습니다. 충격 점수는 보조 자료로만 썼습니다. 위험 판정과 2.8G 이상 충격이 겹치면 30초 동안 취소 입력이나 움직임이 있는지 확인합니다. 충격이 약한 낙상은 놓칠 수 있어 기준 미달 기록도 남겼습니다.",
+    stack: "watchOS · Swift · Core Motion · Core ML · Wear OS · ONNX",
+    text: "Apple Watch 미니앱으로 동작 이름과 손목 움직임을 함께 수집했습니다. 작업 동작 판별(work_veto)과 충격 판별(impact)은 3명의 기록으로 학습하고 나머지 1명의 기록으로 검증했습니다. 검증 대상을 바꿔 4회 반복했습니다. 회복 판별(recovery)은 1명의 기록으로만 검증했습니다. 실제 워치 시험에서 망치질에는 알림이 울리지 않았고 낙상 후 10초간 움직임이 없을 때는 알림이 울렸습니다.",
   },
   {
     title: "현장 챗봇",
     stack: "HyperCLOVA X · TypeScript · Next.js",
-    text: "현장 질문을 날씨, 가스, 법령 등 13개 유형으로 분류했습니다. 대표 질문 28개가 모두 예상한 유형으로 분류됐습니다. 날씨 질문에는 서버에서 조회한 기상 수치를 썼습니다. 조문 검색은 제560조와 수록되지 않은 제999조로 시험했습니다.",
+    text: "서버가 에이전트의 데이터 조회와 답변 검증을 맡습니다. 현장 질문은 허용된 13개 유형 안에서 처리하고, 조회 권한이 없는 항목은 모델에 보내지 않습니다. 작업 배치 질문에서는 서버가 DB를 조회해 권고안을 정하고 HyperCLOVA X는 그 근거를 설명합니다. 모델이 판정을 바꾸거나 배치를 단정하면 교정을 요청하고, 다시 실패하면 서버가 만든 안내문을 표시합니다.",
   },
 ] as const;
