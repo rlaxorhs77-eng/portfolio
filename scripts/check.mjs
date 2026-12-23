@@ -47,9 +47,13 @@ const files = new Set([
   "examples/field-access.sql.txt",
 ]);
 for (const path of files) assert((await stat(file("public/" + path))).size > 0, path);
-for (const group of ["hardware/AEDalert", "hardware/GasPod", "tablet/", "watch/", "chatbot/"]) {
+for (const group of ["hardware/AEDalert", "hardware/GasPod", "tablet/", "watch/"]) {
   assert.equal([...files].filter((f) => f.startsWith("img/" + group)).length, 3, group);
 }
+assert.deepEqual([...files].filter((f) => f.startsWith("img/chatbot/")), [
+  "img/chatbot/explanation.webp",
+  "img/chatbot/weather.webp",
+]);
 for (const img of await readdir(file("public/img"), { recursive: true })) {
   if (/\.(?:svg|webp|jpg|png)$/.test(img)) assert(files.has("img/" + img), "Unlisted image: " + img);
 }

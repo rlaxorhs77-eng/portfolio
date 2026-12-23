@@ -110,11 +110,6 @@ export const chatbot: Photo[] = [
     alt: "현장 어시스턴트에 실내 온도와 습도 조절에 관한 규정을 질문하고 설명과 근거 조문을 확인하는 화면",
   },
   {
-    src: "/img/chatbot/article.webp",
-    caption: "조문 원문",
-    alt: "챗봇 답변과 대조할 수 있도록 따로 표시한 제560조 원문 발췌",
-  },
-  {
     src: "/img/chatbot/weather.webp",
     caption: "현장 날씨",
     alt: "오늘 날씨를 묻자 챗봇이 현장의 체감온도와 풍속 등 조회한 수치를 정리한 시연 화면",
