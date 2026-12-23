@@ -63,7 +63,8 @@ assert.deepEqual([...files].filter((f) => f.startsWith("img/watch-mini/")), [
 for (const img of await readdir(file("public/img"), { recursive: true })) {
   if (/\.(?:svg|webp|jpg|png)$/.test(img)) assert(files.has("img/" + img), "Unlisted image: " + img);
 }
-const erd = await content("public/img/erd.svg");
+const diagrams = ["public/img/erd.svg", "public/img/erd-officer.svg"];
+const rendered = await Promise.all(diagrams.map(content));
 await import("./render-erd.mjs");
-assert.equal(erd, await content("public/img/erd.svg"), "Regenerate the ERD with pnpm diagram");
+assert.deepEqual(rendered, await Promise.all(diagrams.map(content)), "Regenerate the ERD with pnpm diagram");
 console.log("Verified sections, five roles, device routes, photos, service screens, ERD and linked files.");

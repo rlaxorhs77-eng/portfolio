@@ -1,23 +1,33 @@
--- VitAlGuard 현장 배정 원리를 설명하는 독립 실행 예제
--- PostgreSQL 또는 SQLite에서 실행할 수 있습니다.
--- 실데이터와 운영 정책은 포함하지 않았습니다.
--- 로그인하지 않은 경우에는 일치하는 배정이 없으므로 결과가 0입니다.
+-- VitAlGuard 신규 스키마의 현장 배정과 경보 조회 예제
+-- PostgreSQL 또는 SQLite에서 실행할 수 있는 가상 데이터입니다.
+-- 이 예제는 배정에 따른 조회 범위만 보여 줍니다. 실제 로그인 처리와 운영 권한 정책은 포함하지 않습니다.
+-- 조달청 담당관은 A·B 현장, 각 현장 안전 감독관은 해당 현장에만 배정합니다.
 WITH
-  accounts (person) AS (
-    VALUES ('조달청 담당관'), ('A 현장 안전 감독관'), ('B 현장 안전 감독관'), ('비로그인')
+  app_user (id, role) AS (
+    VALUES (1,'owner_officer'), (2,'site_manager'), (3,'site_manager')
   ),
-  site_member (person, site) AS (
-    VALUES ('조달청 담당관','A'), ('조달청 담당관','B'), ('A 현장 안전 감독관','A'), ('B 현장 안전 감독관','B')
+  site (id, name) AS (
+    VALUES (10,'A'), (20,'B')
   ),
-  alert (id, site) AS (
-    VALUES (1,'A'), (2,'B')
+  site_member (user_id, site_id) AS (
+    VALUES (1,10), (1,20), (2,10), (3,20)
+  ),
+  alert (id, site_id) AS (
+    VALUES (101,10), (102,20)
+  ),
+  -- 테스트용 로그인 목록입니다. 비로그인은 사용자 번호가 없습니다.
+  test_login (user_id, person) AS (
+    VALUES (1,'조달청 담당관'), (2,'A 현장 안전 감독관'), (3,'B 현장 안전 감독관'), (NULL,'비로그인')
   )
-SELECT a.person, COUNT(DISTINCT m.site) AS visible_sites,
+SELECT t.person, COUNT(DISTINCT s.id) AS visible_sites,
        COUNT(e.id) AS visible_alerts,
-       COUNT(CASE WHEN e.site = 'A' THEN 1 END) AS site_a_alerts,
-       COUNT(CASE WHEN e.site = 'B' THEN 1 END) AS site_b_alerts
-FROM accounts a
-LEFT JOIN site_member m ON m.person = a.person
-LEFT JOIN alert e ON e.site = m.site
-GROUP BY a.person
-ORDER BY a.person;
+       COUNT(CASE WHEN s.name = 'A' THEN e.id END) AS site_a_alerts,
+       COUNT(CASE WHEN s.name = 'B' THEN e.id END) AS site_b_alerts
+FROM test_login t
+LEFT JOIN app_user u ON u.id = t.user_id
+  AND u.role IN ('owner_officer', 'site_manager')
+LEFT JOIN site_member m ON m.user_id = u.id
+LEFT JOIN site s ON s.id = m.site_id
+LEFT JOIN alert e ON e.site_id = s.id
+GROUP BY t.person
+ORDER BY t.person;

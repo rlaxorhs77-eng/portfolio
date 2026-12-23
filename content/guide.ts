@@ -196,7 +196,7 @@ function specific(topic: Topic, q: string): GuideReply {
     result.link = { label: "가상 데이터 SQL 예제 열기", url: "/examples/field-access.sql.txt" };
   else if (topic === "db" && /erd|관계도/.test(q))
     result.message =
-      "계약, 장치, 경보, 점검 사진을 현장에 연결하고, 사용자는 배정된 현장을 통해 해당 기록을 조회합니다. DB 설계 사례에서 관계도를 확대해 볼 수 있습니다.";
+      "계정 번호로 담당 현장을 찾고, 그 현장에 연결된 경보만 조회합니다. DB 설계 사례에서 B 현장 안전 감독관과 조달청 담당관을 선택해 두 계정의 조회 범위를 비교할 수 있습니다.";
   return result;
 }
 

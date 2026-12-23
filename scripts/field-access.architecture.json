@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "현장 배정에 따른 경보 조회 권한",
+    "quality_profile": "showcase",
+    "viewBox": [
+      960,
+      460
+    ]
+  },
+  "components": [
+    {
+      "id": "app_user",
+      "label": "사용자 계정",
+      "sublabel": "app_user",
+      "type": "database",
+      "pos": [
+        85,
+        60
+      ],
+      "size": [
+        245,
+        100
+      ]
+    },
+    {
+      "id": "site_member",
+      "label": "현장 배정",
+      "sublabel": "site_member",
+      "type": "database",
+      "pos": [
+        630,
+        60
+      ],
+      "size": [
+        245,
+        100
+      ]
+    },
+    {
+      "id": "site",
+      "label": "현장",
+      "sublabel": "site",
+      "type": "database",
+      "pos": [
+        630,
+        300
+      ],
+      "size": [
+        245,
+        100
+      ]
+    },
+    {
+      "id": "alert",
+      "label": "경보",
+      "sublabel": "alert",
+      "type": "database",
+      "pos": [
+        85,
+        300
+      ],
+      "size": [
+        245,
+        100
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "app_user",
+      "to": "site_member",
+      "label": "계정 번호로 배정 확인"
+    },
+    {
+      "from": "site_member",
+      "to": "site",
+      "label": "담당 현장 확인",
+      "labelAt": [
+        753,
+        230
+      ]
+    },
+    {
+      "from": "site",
+      "to": "alert",
+      "label": "현장 번호로 경보 조회"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "조달청 담당관",
+      "items": [
+        "A·B 현장에 배정",
+        "두 현장의 경보 2건 조회"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "B 현장 안전 감독관",
+      "items": [
+        "B 현장에만 배정",
+        "B 현장의 경보 1건 조회"
+      ]
+    }
+  ]
+}

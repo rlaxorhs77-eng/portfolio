@@ -34,7 +34,7 @@ Amplify가 `amplify.yml`을 따라 정적 결과물 `out/`을 배포합니다. �
 - 첫 화면은 `components/cover.tsx`와 `app/cover.css`에서 관리합니다. F 키로 전체 화면을 전환할 수 있습니다.
 - 문장과 자료는 `app/page.tsx` 및 `content/project.ts`에서 수정합니다.
 - 단면도 원본 비율은 1:1입니다. 렌더링 구도가 바뀌면 `content/cutaways.ts`에서 부품 좌표를 이미지 왼쪽 위 기준 백분율로 갱신합니다. `side`와 `level`은 큰 화면에서 말풍선을 배치할 방향과 높이입니다.
-- `public/examples/erd.mmd.txt`에는 옵시디언의 전체 골격만 담았습니다. 관계가 바뀌면 `scripts/render-erd.mjs`의 한글 이름과 배치를 맞춘 뒤 `pnpm diagram`을 실행합니다.
+- `public/examples/erd.mmd.txt`에는 옵시디언의 신규 스키마 중 계정·현장 배정·현장·경보의 관련 필드만 담았습니다. Archify로 검증한 조회 순서는 `scripts/field-access.architecture.json`에 있습니다. 관계가 바뀌면 두 파일과 `scripts/render-erd.mjs`를 맞춘 뒤 `pnpm diagram`을 실행합니다.
 - `public/examples/field-access.sql.txt`는 가상 데이터로 배정과 경보 조회를 설명하는 독립 예제입니다. 로컬에서 `sqlite3 :memory: < public/examples/field-access.sql.txt`로 실행할 수 있습니다.
 - 새 글자 추가 시 fonttools와 brotli를 설치한 환경에서 `python3 scripts/subset-font.py <PretendardVariable.woff2 경로>`로 폰트를 갱신합니다. 미포함 글자는 기기 기본 글꼴로 표시됩니다.
 - 공개 자료와 라이선스는 [자료 출처](./THIRD_PARTY_ASSETS.md)에 정리했습니다. 팀 저장소와 개별 현장의 운영 자료는 포함하지 않습니다.

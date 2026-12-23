@@ -154,8 +154,8 @@ export function Gallery({
   const [selected, setSelected] = useState(0);
   const [open, setOpen] = useState(false);
   const [featured, setFeatured] = useState(0);
-  const thumb = variant === "tablet" || variant === "chatbot";
   const diagram = variant === "diagram";
+  const thumb = diagram || variant === "tablet" || variant === "chatbot";
   const photo = items[selected];
   function display(i: number) {
     setSelected(i);
@@ -180,8 +180,8 @@ export function Gallery({
           <img
             loading="lazy"
             src={items[featured].src}
-            width={variant === "tablet" ? 1800 : undefined}
-            height={variant === "tablet" ? 1125 : undefined}
+            width={variant === "tablet" ? 1800 : diagram ? 1024 : undefined}
+            height={variant === "tablet" ? 1125 : diagram ? 894 : undefined}
             alt={items[featured].alt}
           />
           <span className="expand">
@@ -203,17 +203,13 @@ export function Gallery({
             {!thumb && (
               <span className="frame">
                 <img src={src} alt={alt} loading="lazy" />
-                {diagram && (
-                  <span className="expand">
-                    <Icon name="arrow-up-right" />
-                  </span>
-                )}
               </span>
             )}
             <span>{caption}</span>
           </button>
         ))}
       </div>
+      {diagram && <p className="caption">현장별 경보 조회 권한 · 신규 스키마 ERD 발췌</p>}
       <dialog
         ref={ref}
         aria-label={label + " 확대 보기"}
@@ -240,7 +236,7 @@ export function Gallery({
                   </button>
                 )}
                 <span>
-                  {items.length > 1 ? `${selected + 1} / ${items.length}` : "현장 중심의 주요 관계 9개"}
+                  {selected + 1} / {items.length}
                 </span>
                 {items.length > 1 && (
                   <button aria-label="다음 사진" type="button" onClick={() => move(1)}>
@@ -316,5 +312,5 @@ function DeviceTabs({ gasStory, aedStory, initialUnit }: Stories & { initialUnit
 }
 
 export function Diagram() {
-  return <Gallery label="데이터베이스 관계도" variant="diagram" items={[erd]} />;
+  return <Gallery label="계정별 현장 경보 조회 권한" variant="diagram" items={erd} />;
 }

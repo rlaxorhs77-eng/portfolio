@@ -212,7 +212,7 @@ function Engineering() {
           </p>
           <div className="references">
             <a href="/examples/erd.mmd.txt" className="link" target="_blank" rel="noreferrer">
-              ERD 원문
+              경보 조회 권한 ERD
               <Icon name="arrow-up-right" />
             </a>
             <a href="/examples/field-access.sql.txt" className="link" target="_blank" rel="noreferrer">
