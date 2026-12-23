@@ -3,7 +3,7 @@ import { cutaways } from "./cutaways";
 
 const areas = {
   db: /데이터베이스|데이타베이스|db|postgres|sql|erd|보안|권한|조회범위|접근제어|rls|스키마|테이블/,
-  gas: /가스|gaspod|센서|배터리|잔량|63%|37v|esp32|산소|온습도|아크릴|납땜|전압|충전|펌웨어|mq7|mq136|sen0322|bme280|일산화탄소|황화수소|음소거/,
+  gas: /가스|gaspod|센서|배터리|잔량|63%|37v|esp32|산소|온습도|아크릴|3d프린팅|프로토타입|납땜|전압|충전|펌웨어|mq7|mq136|sen0322|bme280|일산화탄소|황화수소|음소거/,
   aed: /aed|제세동|심장충격기|경광등|라즈베리|raspberry|전극패드|패드교체|수동경보|슬라이드스위치/,
   tablet:
     /태블릿|테블릿|태블렛|타블렛|tablet|점검사진|사진전송|사진을보|결과불명|중복|재전송|전송이력|등록여부|스타일러스|펜입력|필기|오프라인|compose/,
@@ -31,7 +31,7 @@ const pages: Record<Topic, { id: string; label: string; text: string; work: stri
     id: "hardware",
     label: "GasPod",
     text: "GasPod는 산소, 일산화탄소, 황화수소와 온습도를 측정하는 시제품입니다. 김태곤 님은 제어 프로그램과 케이스를 만들고 배터리 잔량을 보정했습니다. 측정값은 5초마다 서버로 보냅니다.",
-    work: "장비 제어 프로그램 개발과 출하 전 기능 검사에 기여할 수 있습니다. 전원과 통신 조건을 바꾸며 실제 장치와 화면의 표시가 일치하는지 검증하는 일입니다.",
+    work: "김태곤 님은 센서 장치 제어 프로그램 개발을 맡을 수 있습니다. 아크릴 커팅기와 3D 프린팅 기술로 현장에 맞는 프로토타입을 만들어 개발 효율을 높일 수 있습니다.",
     questions: ["배터리가 63%인데 왜 꺼졌나요?", "GasPod 안에는 어떤 부품이 있나요?"],
   },
   aed: {
@@ -98,7 +98,8 @@ function specific(topic: Topic, q: string): GuideReply {
   const tech = engineering.find((tech) => tech.title === roles.find((role) => role.id === entry.id)?.name);
   const detail =
     /왜|어떻게|방식|원인|방법|동작|자세|설명|문제|테스트|검증|결과|성과|개선|확인|오류|얼마|비교|수치|줄였|수정|효과/;
-  if (/기여할|할수있|활용할|어떻게활용|직무|회사에서|입사후|제조업|제조현장/.test(q))
+  if (/기여할|할수있|활용할|어떻게활용|직무|회사에서|입사후|제조업|제조현장/.test(q) ||
+      (topic === "gas" && /아크릴커팅기|3d프린팅|프로토타입|개발효율/.test(q)))
     result.message = entry.work;
   else if (/기술|스택|프레임워크|언어|stack|라이브러리|무슨툴|뭘썼|사용한|개발환경/.test(q) && tech)
     result.message = entry.label + "에 사용한 기술은 " + tech.stack + "입니다. " + tech.text;
