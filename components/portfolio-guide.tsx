@@ -87,7 +87,7 @@ export function PortfolioGuide() {
             <Mascot />
             <div>
               <h2>포트폴리오 도우미</h2>
-              <p>김태곤 · VitAlGuard</p>
+              <p>제작자 : 김태곤 · VitAlGuard</p>
             </div>
             {messages.length > 0 && (
               <button className="restart" type="button" onClick={resetConversation}>
