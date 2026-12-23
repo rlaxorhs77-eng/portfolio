@@ -70,7 +70,7 @@ export function PortfolioGuide() {
     <div className="portfolio-guide">
       <button
         className="guide-launch"
-        aria-label="Q/A 포트폴리오에 대해 질문하기"
+        aria-label="포트폴리오에 대해 질문하기"
         aria-expanded={open}
         aria-controls="guide"
         type="button"
@@ -79,7 +79,13 @@ export function PortfolioGuide() {
         hidden={open}
       >
         <Mascot />
-        <span className="guide-badge">Q/A</span>
+        <svg className="guide-bubble" viewBox="0 0 52 44" aria-hidden="true" fill="currentColor" stroke="white">
+          <path
+            d="M15 1.5h22A13.5 13.5 0 0 1 50.5 15v8A13.5 13.5 0 0 1 37 36.5H23L12 42a1 1 0 0 1-1.45-1.05l.8-4.95A13.5 13.5 0 0 1 1.5 23v-8A13.5 13.5 0 0 1 15 1.5Z"
+            strokeWidth="2.5"
+          />
+          <path d="M16 12h20M16 19h20M16 26h20" strokeWidth="3" strokeLinecap="round" />
+        </svg>
       </button>
       {open && (
         <aside id="guide" aria-label="포트폴리오 도우미" ref={panel} tabIndex={-1}>

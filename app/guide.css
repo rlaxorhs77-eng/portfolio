@@ -2,7 +2,7 @@
 .guide-launch:not([hidden]) { display:flex; flex-direction:column; align-items:center; position:relative; filter:drop-shadow(0 4px 9px #102d2728); }
 .guide-launch .vg-mascot { width:80px; transition:transform .24s; }
 .guide-launch:hover .vg-mascot {transform:translateY(-4px);}
-.guide-badge { position:relative; font-size:13px;font-weight:690; color:white; background:#123c33; box-shadow:0 0 0 2px #fff; padding:4px 12px; border-radius:20px; margin-top:-9px; }
+.guide-bubble { position:relative; display:block; width:52px; height:auto; color:#123c33; margin-top:-13px; }
 #guide {
   width:min(392px,94vw); max-width:calc(100vw - 24px); height:min(612px,100dvh - 52px);
   background:#fff; border-radius:22px; box-shadow:0 20px 72px #0b211c32,0 2px 12px #1539320f;
@@ -36,7 +36,7 @@ html:has(dialog[open]) .portfolio-guide {display:none;}
 @media(max-width:1140px){
   .portfolio-guide {right:12px;bottom:14px;}
   .guide-launch .vg-mascot {width:62px;}
-  .guide-badge {font-size:11px;padding:2px 8px;}
+  .guide-bubble {width:42px;margin-top:-10px;}
 }
 @media(min-width:821px) and (max-width:1480px){
   .work-stage .role-controls, .footer-row .foot-links { padding-right: 72px; }
@@ -44,7 +44,7 @@ html:has(dialog[open]) .portfolio-guide {display:none;}
 @media(max-width:820px){
   .portfolio-guide { bottom:max(env(safe-area-inset-bottom),14px);right:10px; }
   .guide-launch .vg-mascot {width:55px;}
-  .guide-badge { margin-top:-5px; }
+  .guide-bubble {width:38px;margin-top:-9px;}
   .work-stage .stage-inner {padding-bottom:max(94px,calc(env(safe-area-inset-bottom) + 80px));}
   .work-stage .role-display {padding-block:14px;gap:15px;}
   #guide {width:min(390px,100vw - 20px); max-width:none;height:min(610px,100dvh - 36px);}
