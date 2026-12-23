@@ -200,7 +200,6 @@ export function WorkShelf({ onOpen }: ShelfProps) {
     >
       <div className="shelf-title wrap">
         <h2 id="shelf-heading">업무별 문제 해결 사례</h2>
-        <p>카드를 열면 제가 내린 판단과 결과, 제조 현장에서 맡을 수 있는 일을 볼 수 있습니다.</p>
       </div>
       <div className="shelf-window">
         <div ref={rack} className="book-stage" role="group" aria-label="업무 카드 네 장">

@@ -13,8 +13,7 @@
 }
 .shelf-title { text-align: center; }
 .shelf-title h2 { font-size: clamp(35px, 3.8vw, 58px); line-height: 1.18; font-weight: 770; letter-spacing: -.056em; }
-.shelf-title p { margin-top: 17px; font-size: clamp(16px, 1.24vw, 19px); line-height: 1.6; color: var(--muted); text-wrap: balance; }
-.shelf-window { margin-top: clamp(8px,1.7svh,24px); }
+.shelf-window { margin-top: clamp(8px,1.25svh,16px); }
 .book-stage {
   height: calc(var(--cover-height)*1.55);
   position: relative;
@@ -172,7 +171,6 @@
   .work-shelf { padding-block: clamp(24px,5svh,44px) 32px; }
   .book-stage { height: calc(var(--cover-height) * 1.48); }
   .shelf-title h2 { font-size:clamp(36px, 5.95svh, 48px); }
-  .shelf-title p { margin-top: 12px; font-size:16px; }
   .book-cover { padding-top: 21%; }
   .book-cover strong { font-size:clamp(34px, min(3.24vw,5.6svh), 46px); }
   .book-description { font-size:clamp(26px, min(2.16vw,3.82svh), 31px); margin-top:20px; }
@@ -203,7 +201,6 @@
   .work-shelf { --cover-width: min(61vw,263px); --cover-height: min(83vw,355px); padding-block:48px; }
   .book-stage { height: calc(var(--cover-height) * 1.36); }
   .shelf-title h2 { font-size:clamp(27px,7.6vw,36px); }
-  .shelf-title p { font-size:14px; margin: 12px auto 0; max-width: 24em; }
   .book-cover strong { font-size:clamp(38px,10.9vw,48px); }
   .book-description { font-size:clamp(27px,7.6vw,32px); line-height:1.52; }
   .book-action { width: 17%; }
@@ -214,7 +211,6 @@
 @media(max-width:680px) and (max-height:680px) {
   .work-shelf { padding-block: 26px; }
   .book-stage { height: calc(var(--cover-height) * 1.25); }
-  .shelf-title p { margin-top: 8px; }
 }
 /* The existing case content is revealed in the top layer, not on the scroll track. */
 .case-panel {
