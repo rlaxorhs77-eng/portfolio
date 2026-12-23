@@ -69,3 +69,8 @@ Pretendard 및 21st.dev 조건은 2026-10-08 제공된 조사와 작업 지시�
 창밖 풍경 네 장과 참새·까치 동작 시트는 작업실용으로 ImageGen에서 생성했습니다. 방과 세 캐릭터의 걷기 시트는 같은 Blender 편집본에서 렌더링했습니다.
 
 작업실 TV의 10초 이동 버튼은 Google Material Symbols Rounded의 `replay_10`, `forward_10` (24px) SVG 윤곽선을 사용합니다. 원본은 [Google Material Design Icons](https://github.com/google/material-design-icons/tree/master/symbols/web)이며 Apache License 2.0 전문은 `public/licenses/material-symbols.txt`에 있습니다.
+
+## 2026-12-23 기술 스택
+
+- `components/skill-art/*.webp`는 기술 분야를 설명하기 위해 Blender에서 직접 모델링하고 렌더링한 예시 모형 6종이다. 워치와 태블릿 화면에는 기존 프로젝트의 `public/img/watch/normal.webp`와 `public/img/tablet/alerts.webp`를 사용했다.
+- 트리거, TLS, 개인정보 암호화, 로그인, API 아이콘은 `components/ui-icon.tsx`에 직접 작성한 SVG다.
