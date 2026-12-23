@@ -24,7 +24,7 @@ export function CaseStory(props: Story) {
       <h3 id={props.id + "-title"}>{props.role}</h3>
       <h4>{props.title}</h4>
       <p className="scope">
-        <b>제 역할</b>
+        <b>맡은 역할</b>
         {props.scope}
       </p>
       <dl className="star">
