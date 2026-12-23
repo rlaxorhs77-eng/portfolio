@@ -1,5 +1,5 @@
 import { CaseStory } from "@/components/case-story";
-import { WorkLanding } from "@/components/work-landing";
+import { WorkShowcase } from "@/components/work-showcase";
 import { Header } from "@/components/header";
 import { Award, Demo, Diagram, Gallery, Hardware } from "@/components/gallery";
 import { Icon } from "@/components/icon";
@@ -16,11 +16,11 @@ function Project() {
       />
       <div className="wrap intro">
         <Award />
-        <h1 id="title">
+        <h2 id="title">
           안전관리비, 현장에서
           <br />
           제대로 쓰였을까요?
-        </h1>
+        </h2>
         <p>
           저희 팀은 서류에 적힌 안전장비가 실제로 쓰였는지
           <br className="wide" /> 장치 기록과 점검 사진으로 확인하는 <strong>VitAlGuard</strong>를 만들었습니다.
@@ -34,8 +34,7 @@ function Project() {
 function Work() {
   return (
     <section id="work" aria-labelledby="work-heading">
-      <WorkLanding />
-      <div className="cases">
+      <WorkShowcase>
         <article id="db" aria-labelledby="db-title">
           <div className="wrap case">
             <CaseStory
@@ -129,7 +128,7 @@ function Work() {
             </div>
           </div>
         </article>
-      </div>
+      </WorkShowcase>
     </section>
   );
 }
@@ -184,11 +183,13 @@ function About() {
     <section id="about" aria-labelledby="about-title">
       <div className="wrap about">
         <div>
-          <h2 id="about-title">자기소개</h2>
-          <h3>
+          <p className="about-heading" id="about-title">
+            자기소개
+          </p>
+          <h1>
             맡은 일에 대한 애착이
             <br />제 책임감의 출발점입니다.
-          </h3>
+          </h1>
         </div>
         <div>
           <p>
@@ -196,9 +197,9 @@ function About() {
             값이 담당자의 화면에 어떻게 표시되는지까지 확인하게 됩니다.
           </p>
           <p>
-            GasPod 시연을 준비할 때 장치와 관제 화면이 같은 가스 농도를 서로 다른 위험 단계로 표시했습니다.
-            팀원과 양쪽의 기준값을 하나씩 대조해 예전 기준이 남은 곳을 찾아내고, 같은 상황에서 같은 경고가
-            뜨도록 맞췄습니다.
+            가스 감지기 GasPod의 시연을 준비할 때 장치와 관제 화면이 같은 가스 농도를 서로 다른 위험 단계로
+            표시했습니다. 팀원과 양쪽의 기준값을 하나씩 대조해 예전 기준이 남은 곳을 찾아내고, 같은 상황에서
+            같은 경고가 뜨도록 맞췄습니다.
           </p>
           <p>
             제조 현장에서도 장비 한 대가 출하된 뒤 어디서 어떻게 쓰이는지 살피겠습니다. 문제가 생기면 원인을
@@ -230,7 +231,7 @@ function Contact() {
             팀 시연 영상
             <Icon name="arrow-up-right" />
           </a>
-          <a href="#project">
+          <a href="#about">
             맨 위로
             <Icon name="arrow-right" mod="up" />
           </a>
@@ -248,10 +249,10 @@ export default function Home() {
       </a>
       <Header />
       <main>
+        <About />
         <Project />
         <Work />
         <Engineering />
-        <About />
       </main>
       <Contact />
     </>

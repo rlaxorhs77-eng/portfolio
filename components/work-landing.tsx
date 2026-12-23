@@ -8,7 +8,7 @@ import { RoleObject } from "./role-object";
 const count = roles.length;
 const bound = (value: number) => Math.max(0, Math.min(count - 1, value));
 
-export function WorkLanding() {
+export function WorkLanding({ onOpen }: { onOpen: (index: number, trigger: HTMLElement) => void }) {
   const runway = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const stops = useRef<HTMLDivElement>(null);
@@ -136,7 +136,17 @@ export function WorkLanding() {
                   <br /> {role.summary[1]}
                 </p>
               </div>
-              <a className="role-link" href={"#" + role.id} aria-label={role.name + " 사례 보기"}>
+              <a
+                className="role-link"
+                href={"#" + role.id}
+                aria-label={role.name + " 사례 보기"}
+                aria-haspopup="dialog"
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  onOpen(active, event.currentTarget);
+                }}
+              >
                 사례 보기 <Icon name="arrow-right" mod="down" />
               </a>
             </div>

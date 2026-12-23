@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import "./work-landing.css";
+import "./work-shelf.css";
 
 const title = "김태곤 포트폴리오 | VitAlGuard 현장 안전관리";
 const description =

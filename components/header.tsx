@@ -4,14 +4,14 @@ import { useEffect, useState } from "react";
 import { Icon } from "./icon";
 
 const links = [
+  ["about", "자기소개"],
   ["project", "프로젝트 소개"],
   ["work", "제가 맡은 일"],
   ["engineering", "개발 기록"],
-  ["about", "자기소개"],
 ] as const;
 
 export function Header() {
-  const [current, setCurrent] = useState("project");
+  const [current, setCurrent] = useState("about");
   useEffect(() => {
     let observer: IntersectionObserver;
     function connect() {
@@ -30,12 +30,12 @@ export function Header() {
     }
     const bottom = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) setCurrent("about");
+        if (entry.intersectionRatio >= 0.95) setCurrent("engineering");
         else if (
-          entry.boundingClientRect.top > innerHeight &&
-          document.getElementById("engineering")!.getBoundingClientRect().top < 150
+          document.getElementById("engineering")!.getBoundingClientRect().top > 150 &&
+          document.getElementById("work")!.getBoundingClientRect().top <= 150
         )
-          setCurrent("engineering");
+          setCurrent("work");
       },
       { threshold: 0.95 },
     );
@@ -51,13 +51,19 @@ export function Header() {
   return (
     <header>
       <div className="wrap head-row">
-        <a className="brand" href="#project">
+        <a className="brand" href="#about">
           <b aria-hidden="true">tg.</b>김태곤<span>포트폴리오</span>
         </a>
         <nav aria-label="페이지 목차">
           {links.map(([id, name]) => (
             <a key={id} href={"#" + id} aria-current={current === id ? "location" : undefined}>
-              {name}
+              {id === "project" ? (
+                <>
+                  프로젝트<span> 소개</span>
+                </>
+              ) : (
+                name
+              )}
             </a>
           ))}
         </nav>
