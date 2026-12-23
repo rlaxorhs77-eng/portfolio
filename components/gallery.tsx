@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { Icon } from "./icon";
+import { ZoomPhoto } from "./zoom-photo";
 import { aed, award, competition, erd, gas, type Photo, youtube } from "@/content/project";
 
 function Close() {
@@ -77,8 +78,9 @@ export function Award() {
         </>
       }
     >
-      <img src={award.src} alt={award.alt} />
-      <p>2026. 8. 3.　팀 VitAlGuard · {award.caption}</p>
+      <ZoomPhoto photo={award}>
+        <p>2026. 8. 3.　팀 VitAlGuard · {award.caption}</p>
+      </ZoomPhoto>
     </MediaDialog>
   );
 }
@@ -126,7 +128,6 @@ export function Gallery({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [selected, setSelected] = useState(0);
-  const [zoom, setZoom] = useState(false);
   const [open, setOpen] = useState(false);
   const [featured, setFeatured] = useState(0);
   const thumb = variant === "tablet";
@@ -135,13 +136,11 @@ export function Gallery({
   function display(i: number) {
     setSelected(i);
     setOpen(true);
-    setZoom(false);
     ref.current?.showModal();
   }
   function move(step: number) {
     const i = (selected + step + items.length) % items.length;
     setSelected(i);
-    setZoom(false);
     if (thumb) setFeatured(i);
   }
   return (
@@ -203,30 +202,23 @@ export function Gallery({
               <strong aria-live="polite">{photo.caption}</strong>
               <Close />
             </div>
-            <div key={photo.src} className={zoom ? "enlarged zoom" : "enlarged"}>
-              <button
-                type="button"
-                aria-label={zoom ? "원래 크기로" : "더 크게 보기"}
-                onClick={() => setZoom(!zoom)}
-              >
-                <img src={photo.src} alt={photo.alt} />
-              </button>
-            </div>
-            <div className="gallery-bottom">
-              {items.length > 1 && (
-                <button aria-label="이전 사진" type="button" onClick={() => move(-1)}>
-                  <Icon name="arrow-right" mod="previous" />
-                </button>
-              )}
-              <span>
-                {items.length > 1 ? `${selected + 1} / ${items.length}` : "현장 중심의 주요 관계 9개"}
-              </span>
-              {items.length > 1 && (
-                <button aria-label="다음 사진" type="button" onClick={() => move(1)}>
-                  <Icon name="arrow-right" />
-                </button>
-              )}
-            </div>
+            <ZoomPhoto key={photo.src} photo={photo}>
+              <div className="gallery-bottom">
+                {items.length > 1 && (
+                  <button aria-label="이전 사진" type="button" onClick={() => move(-1)}>
+                    <Icon name="arrow-right" mod="previous" />
+                  </button>
+                )}
+                <span>
+                  {items.length > 1 ? `${selected + 1} / ${items.length}` : "현장 중심의 주요 관계 9개"}
+                </span>
+                {items.length > 1 && (
+                  <button aria-label="다음 사진" type="button" onClick={() => move(1)}>
+                    <Icon name="arrow-right" />
+                  </button>
+                )}
+              </div>
+            </ZoomPhoto>
           </div>
         )}
       </dialog>
@@ -247,7 +239,9 @@ export function Hardware() {
       </div>
       <Gallery key={unit} variant="device" label={unit ? "AED-alert" : "GasPod"} items={unit ? aed : gas} />
       <p className="caption" aria-live="polite">
-        {unit ? "제세동기 배터리와 전극 패드 상태를 알리는 경광등과 부저" : "가스와 온습도를 측정하고 빛과 소리로 알리는 시제품"}
+        {unit
+          ? "제세동기 배터리와 전극 패드 상태를 알리는 경광등과 부저"
+          : "가스와 온습도를 측정하고 빛과 소리로 알리는 시제품"}
       </p>
     </div>
   );
