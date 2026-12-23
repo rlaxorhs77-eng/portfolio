@@ -41,6 +41,8 @@
 .skill-slide {
   grid-area: 1 / 1; min-width: 0; position: relative; display: grid; grid-template-columns: 47% 53%;
   align-items: center; padding: 24px var(--gutter); background: var(--background); visibility: hidden;
+  /* Keep outgoing text below the incoming slide, even when it comes later in the DOM. */
+  z-index: 0;
 }
 .skill-slide[data-phase="current"] { visibility: visible; z-index: 1; }
 .skill-copy { position: relative; z-index: 1; }
@@ -81,13 +83,23 @@
   .skill-tabs button::after { transition: transform .25s; }
   .skill-stage:has([data-phase="outgoing"]) { --timing: .52s cubic-bezier(.35,.04,.18,1); }
   .skill-slide[data-phase="outgoing"] { animation: skill-leave var(--timing); }
+  .skill-slide[data-phase="outgoing"] .skill-copy { animation: skill-copy-leave var(--timing); }
   .skill-slide[data-phase="current"] { animation: skill-enter var(--timing); }
   .skill-slide[data-phase="current"] .skill-copy { animation: skill-copy var(--timing); }
   .skill-slide[data-phase="current"] .skill-art { animation: skill-art var(--timing); }
 }
 @keyframes skill-leave { from, to { visibility: visible; } }
 @keyframes skill-enter { from { clip-path: var(--origin); } to { clip-path: inset(0); } }
-@keyframes skill-copy { from { transform: translateX(calc(17% * var(--sign))); } }
+/* Hand the text over once, so a wipe never pairs a name with the other slide's description. */
+@keyframes skill-copy-leave {
+  from { opacity: 1; }
+  24%, to { opacity: 0; transform: translateX(calc(-6% * var(--sign))); }
+}
+@keyframes skill-copy {
+  from { transform: translateX(calc(17% * var(--sign))); }
+  0%, 24% { opacity: 0; }
+  80%, to { opacity: 1; }
+}
 @keyframes skill-art { from { transform: translateX(calc(31% * var(--sign))); } }
 
 @media (min-width: 861px) and (max-width: 1090px) {
