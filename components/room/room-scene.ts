@@ -179,8 +179,9 @@ export async function createDisplay(
     } else {
       destHeight = Math.max(1.75, 2.95 / aspect);
       const shelfAim = 1.45 - (width < 480 ? 0.3 : 0.23) * destHeight;
-      wantedAim.set(-1.66, shelfAim, -2.07);
-      wantedPosition.set(-1.66, shelfAim, 0.25);
+      const shelfX = mode === "skills" ? -2.44 : mode === "trophy" ? -1.07 : -1.66;
+      wantedAim.set(shelfX, shelfAim, -2.07);
+      wantedPosition.set(shelfX, shelfAim, 0.25);
     }
     const f = snap || reduced.matches ? 1 : 1 - Math.exp(-5.8 * dt);
     aim.lerp(wantedAim, f);

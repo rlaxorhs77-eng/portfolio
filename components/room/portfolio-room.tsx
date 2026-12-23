@@ -9,6 +9,7 @@ import { clockInterval, handAngles, type HandAngles } from "./room-clock";
 import { PreviewClock } from "./room-preview-clock";
 import { RoomStick } from "./room-stick";
 import { personas, seasons, exhibitNames, type Persona, type Season } from "./room-content";
+import { RoomSkills, RoomAward } from "./room-shelf";
 import { RoomGallery } from "./room-gallery";
 import { RoomPlayer } from "./room-player";
 import { video as film } from "@/content/media";
@@ -301,7 +302,7 @@ export function PortfolioRoom() {
                 ? "/room/room-preview.webp"
                 : "/room/room-" + persona.toLowerCase() + ".webp"
             }
-            alt="창호 창, 세이지색 소파, 꽃병과 액자가 있는 선반, TV를 놓은 한국식 방의 3D 모형"
+            alt="창호 창, 세이지색 소파, 액자와 트로피가 있는 선반, TV를 놓은 한국식 방의 3D 모형"
             width="1120"
             height="800"
             loading="lazy"
@@ -335,11 +336,11 @@ export function PortfolioRoom() {
               ‹ 방으로
             </button>
           )}
-          {view === "photos" && state === "flat" && (
+          {(view === "photos" || view === "skills" || view === "trophy") && state === "flat" && (
             <img
               className="room-window-still"
               src="/room/shelf-front.webp"
-              alt="액자, 꽃병과 나무 선반을 정면에서 본 모습"
+              alt="두 액자와 금빛 트로피를 놓은 나무 선반"
             />
           )}
           {view === "switch" && (
@@ -417,6 +418,12 @@ export function PortfolioRoom() {
                   사업 기획 사례 보기 ↗
                 </a>
               </section>
+            </>
+          )}
+          {(view === "skills" || view === "trophy") && (
+            <>
+              <div className="room-veil" aria-hidden="true" />
+              {view === "skills" ? <RoomSkills /> : <RoomAward />}
             </>
           )}
           {view === "photos" && (

@@ -34,6 +34,8 @@ export const exhibitNames = {
   sofa: "소파",
   bed: "침대",
   photos: "액자",
+  skills: "액자2",
+  trophy: "트로피",
   switch: "계절 스위치",
   window: "창문",
   desk: "노트북",

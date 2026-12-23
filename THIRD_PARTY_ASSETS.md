@@ -64,6 +64,8 @@ Pretendard 및 21st.dev 조건은 2026-10-08 제공된 조사와 작업 지시�
 
 작업실 전용 모델과 캐릭터를 사용한다. 장치 사진은 기존 GasPod와 AED-alert 실물 사진에서 발췌했다. TV에는 기존 팀 시연 영상의 3분 37초 웹용 판본을 재생한다. 웹 렌더러 Three.js의 MIT 고지는 `public/licenses/three.txt`에 있다.
 
+트로피는 이 작업실용으로 설계한 모델입니다. 상호작용 화면에서는 팀 GitHub의 수상 기록에 실린 성명 마스킹 상장 사진을 기존 수상 증빙과 공유합니다.
+
 창밖 풍경 네 장과 참새·까치 동작 시트는 작업실용으로 ImageGen에서 생성했습니다. 방과 세 캐릭터의 걷기 시트는 같은 Blender 편집본에서 렌더링했습니다.
 
 작업실 TV의 10초 이동 버튼은 Google Material Symbols Rounded의 `replay_10`, `forward_10` (24px) SVG 윤곽선을 사용합니다. 원본은 [Google Material Design Icons](https://github.com/google/material-design-icons/tree/master/symbols/web)이며 Apache License 2.0 전문은 `public/licenses/material-symbols.txt`에 있습니다.

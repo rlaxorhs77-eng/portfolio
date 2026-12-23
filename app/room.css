@@ -976,3 +976,114 @@
     padding: 3px 9px;
   }
 }
+
+.room-stage:is([data-view="skills"], [data-view="trophy"]) {
+  display: grid;
+  place-items: center;
+  padding: 52px 0;
+}
+.room-stage:is([data-view="skills"], [data-view="trophy"]) .room-window-still {
+  object-fit: cover;
+  object-position: 50% 34%;
+}
+.room-shelf-card {
+  position: relative;
+  z-index: 2;
+  width: min(79%, 530px);
+  padding: 20px clamp(18px, 2.8vw, 32px) 16px;
+  text-align: center;
+  border: 1px solid #c7bba0;
+  border-radius: 14px;
+  background: #faf5e6;
+  color: #3e4135;
+  box-shadow:
+    0 12px 32px #30271c36,
+    inset 0 0 0 3px #fffcf2;
+}
+.room-shelf-card h3 {
+  margin: 0;
+  font-size: clamp(22px, 2.3vw, 31px);
+  line-height: 1.2;
+  color: #293f33;
+  letter-spacing: -0.035em;
+}
+.room-skill-sheet {
+  margin: 14px 0 12px;
+  padding: 12px 0 10px;
+  border-block: 1px solid #dacfba;
+}
+.room-skill-sheet h4 {
+  margin: 0;
+  color: #46684e;
+  font-size: 19px;
+}
+.room-skill-sheet p,
+.room-award figcaption {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.room-skill-sheet ul {
+  width: fit-content;
+  min-width: min(235px, 100%);
+  margin: 14px auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.room-skill-sheet li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+}
+.room-skill-sheet li + li {
+  border-top: 1px dotted #d4ccb5;
+}
+.room-skill-sheet li .ui-icon {
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+}
+.room-skill-sheet small,
+.room-skill-sheet strong {
+  display: block;
+}
+.room-skill-sheet small {
+  color: #625e50;
+  font-size: 13px;
+}
+.room-award {
+  width: min(75%, 510px);
+}
+.room-award figure {
+  margin: 12px 0 8px;
+}
+.room-award figure img {
+  display: block;
+  margin: auto;
+  width: auto;
+  max-width: 100%;
+  height: clamp(160px, 24vw, 296px);
+  object-fit: contain;
+  box-shadow: 0 2px 9px #44321e35;
+}
+.room-award figcaption {
+  margin-top: 10px;
+}
+.room-award .room-panel-action {
+  margin: 4px 0 0;
+}
+@media (max-width: 600px) {
+  .room-stage:is([data-view="skills"], [data-view="trophy"]) {
+    min-height: 485px;
+  }
+  .room-shelf-card {
+    width: 88%;
+    padding: 16px;
+  }
+  .room-award figure img {
+    height: 218px;
+  }
+}
