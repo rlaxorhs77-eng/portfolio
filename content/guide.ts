@@ -22,7 +22,7 @@ export type GuideReply = {
 const chargingResult = "충전기를 연결해 전압이 3.70V에서 4.03V로 오르자 관제 화면에 ‘충전’이 표시됐습니다. 충전 중에는 잔량과 남은 사용 시간을 숨겼습니다.";
 const signalLossResult = "최근 5분간 GasPod에서 전압을 받지 못하면 상세 화면에 ‘수신 부족’이 뜨고, 잔량 칸에는 ‘—’가 표시됩니다. 마지막 수치를 현재 잔량으로 오해하지 않도록 했습니다.";
 const aedPurpose = "워치가 낙상을 감지하면 AED-alert가 빛과 소리로 주변 작업자에게 제세동기 위치를 알립니다.";
-const pages: Record<Topic, { id: string; label: string; text: string; work: string; questions: string[] }> = {
+const pages: Record<Topic, { id: string; label: string; text: string; work?: string; questions: string[] }> = {
   db: {
     id: "db",
     label: "DB 설계",
@@ -41,7 +41,6 @@ const pages: Record<Topic, { id: string; label: string; text: string; work: stri
     id: "hardware",
     label: "AED-alert",
     text: aedPurpose + " 김태곤 님은 제세동기가 있는 곳에서 빨간 경광등이 깜빡이고 부저 4개가 차례로 울리도록 시제품을 만들었습니다.",
-    work: "현장 알림 장치 개발과 경광등·부저 제어를 맡을 수 있습니다. 설비마다 알림 장치를 연결하면 작업자가 빛과 소리로 어느 설비에 이상이 생겼는지 바로 찾을 수 있습니다.",
     questions: ["왜 빛과 소리를 함께 썼나요?", "AED-alert 단면도 보여주세요"],
   },
   tablet: {
@@ -108,7 +107,7 @@ function specific(topic: Topic, q: string): GuideReply {
     /기여할|할수있|활용할|어떻게활용|직무|회사에서|입사후|제조업|제조현장/.test(q) ||
     (topic === "gas" && /아크릴커팅기|3d프린팅|프로토타입|개발효율/.test(q))
   )
-    result.message = entry.work;
+    result.message = entry.work ?? entry.text;
   else if (/기술|스택|프레임워크|언어|stack|라이브러리|무슨툴|뭘썼|사용한|개발환경/.test(q) && tech)
     result.message = entry.label + "에 사용한 기술은 " + tech.stack + "입니다. " + tech.text;
   else if (topic === "gas" || topic === "aed") {

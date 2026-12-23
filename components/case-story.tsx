@@ -10,9 +10,7 @@ type Story = {
   action: string;
   result: ReactNode;
   caveat?: string;
-  job: string;
-  contribution: ReactNode;
-};
+} & ({ job: string; contribution: ReactNode } | { job?: never; contribution?: never });
 
 export function CaseStory(props: Story) {
   const steps = [
@@ -40,16 +38,18 @@ export function CaseStory(props: Story) {
           </div>
         ))}
       </dl>
-      <dl className="future">
-        <div>
-          <dt>할 수 있는 직무</dt>
-          <dd>{props.job}</dd>
-        </div>
-        <div>
-          <dt>회사에 기여할 수 있는 방안</dt>
-          <dd>{props.contribution}</dd>
-        </div>
-      </dl>
+      {props.job && (
+        <dl className="future">
+          <div>
+            <dt>할 수 있는 직무</dt>
+            <dd>{props.job}</dd>
+          </div>
+          <div>
+            <dt>회사에 기여할 수 있는 방안</dt>
+            <dd>{props.contribution}</dd>
+          </div>
+        </dl>
+      )}
     </div>
   );
 }
