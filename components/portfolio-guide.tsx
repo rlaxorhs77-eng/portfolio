@@ -71,6 +71,7 @@ export function PortfolioGuide() {
       <button
         className="guide-launch"
         aria-label="포트폴리오에 대해 질문하기"
+        aria-describedby="guide-greeting"
         aria-expanded={open}
         aria-controls="guide"
         type="button"
@@ -88,6 +89,10 @@ export function PortfolioGuide() {
           <path d="M16 18h20M16 25h20M16 32h20" strokeWidth="3" strokeLinecap="round" />
         </svg>
       </button>
+      <div id="guide-greeting" role="tooltip">
+        <strong>저는 포트폴리오 도우미에요!</strong>{" "}
+        편하게 포트폴리오를 둘러보실 수 있도록 도와드릴게요!
+      </div>
       {open && (
         <aside id="guide" aria-label="포트폴리오 도우미" ref={panel} tabIndex={-1}>
           <div className="guide-head">
