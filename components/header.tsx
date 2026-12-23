@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Icon } from "./icon";
 
 const links = [
   ["project", "프로젝트 소개"],
   ["work", "제가 맡은 일"],
   ["engineering", "개발 기록"],
   ["about", "자기소개"],
+  ["contact", "연락하기"],
 ] as const;
 
 export function Header() {
@@ -20,7 +20,7 @@ export function Header() {
       const top = Math.min(150, Math.floor(innerHeight * 0.27));
       const last = footer.getBoundingClientRect().bottom <= innerHeight + 2;
       const visible = sections.filter((node) => node.getBoundingClientRect().top <= top).at(-1);
-      setCurrent(last ? "about" : (visible?.id ?? "intro"));
+      setCurrent(last ? "contact" : (visible?.id ?? "intro"));
     }
     function connect() {
       observer?.disconnect();
@@ -60,10 +60,6 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <a className="contact" href="#contact">
-          <Icon name="mail" />
-          연락하기
-        </a>
       </div>
     </header>
   );

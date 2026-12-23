@@ -50,15 +50,13 @@ h2 { font-size: clamp(1.85rem,2.65vw,2.25rem); }
 .previous { transform: rotate(180deg); }
 header { position: sticky; z-index: 4; top: 0; background: #fff; box-shadow: 0 1px 0 #0e2e230c; }
 .head-row { min-height: var(--head); display: flex; align-items: center; justify-content: space-between; gap: 26px; }
-.brand, .head-row nav, .contact, .link, .references, .foot-links, .foot-links a, .address { display: flex; align-items: center; }
+.brand, .head-row nav, .link, .references, .foot-links, .foot-links a, .address { display: flex; align-items: center; }
 .brand { font-size: 22px; font-weight: 770; letter-spacing: -.045em; white-space: nowrap; gap: 10px; }
 .brand b { color: var(--green); font-size: 30px; font-weight: 830; letter-spacing: -.07em; line-height: 1; padding-bottom: 5px; }
 .brand span { font-size: 14px; font-weight: 520; color: var(--muted); letter-spacing: -.01em; }
 .head-row nav { gap: clamp(22px,3vw,46px); font-size: 15px; font-weight: 560; }
 .head-row nav a { padding: 9px 0; color: #4b5b56; transition: color .2s; }
 .head-row nav a[aria-current], .head-row nav a:hover { color: var(--green); font-weight: 710; }
-.contact { gap: 8px; padding: 9px 18px; border-radius: 32px; background: var(--ink); color: white; font-size: 14px; font-weight: 590; transition: background .25s; }
-.contact:hover { background: var(--green); }
 
 /* Opening frame from the team's demonstration */
 .hero { position: relative; isolation: isolate; color: white; background: #112720; overflow: hidden; }
@@ -299,8 +297,7 @@ dialog[open] { animation: fade .2s ease-out; }
 @media(max-width:680px) {
   :root { --head: 62px; --gutter: 5.4vw; }
   .head-row nav { margin-left:auto; gap:13px; }
-  .head-row nav a span, .contact .icon { display: none; }
-  .contact { padding: 7px 13px; font-size: 13px; }
+  .head-row nav a span { display: none; }
   .brand { gap: 7px; font-size: 18px; }
   .brand b { font-size: 25px; }
   .head-row nav a { font-size: 13px; }
@@ -369,7 +366,6 @@ dialog[open] { animation: fade .2s ease-out; }
   .head-row nav a[href="#engineering"] { display:none; }
   .head-row { gap: 10px; }
   .head-row nav { gap: 11px; }
-  .contact { padding-inline: 10px; }
 }
 @media(max-width:390px) {
   .head-row { gap: 10px; }
@@ -380,7 +376,6 @@ dialog[open] { animation: fade .2s ease-out; }
 @media(max-width:355px) {
   .intro>p { font-size: 14px; }
   .head-row nav { gap: 9px; }
-  .contact { padding: 6px 9px; }
   .brand b { display:none; }
   .foot-links { flex-wrap: wrap; }
   .device .shot { font-size: 12px; }
