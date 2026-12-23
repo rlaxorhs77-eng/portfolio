@@ -70,7 +70,7 @@ export function PortfolioGuide() {
     <div className="portfolio-guide">
       <button
         className="guide-launch"
-        aria-label="포트폴리오에 대해 질문하기"
+        aria-label="Q/A 포트폴리오에 대해 질문하기"
         aria-expanded={open}
         aria-controls="guide"
         type="button"
@@ -79,7 +79,7 @@ export function PortfolioGuide() {
         hidden={open}
       >
         <Mascot />
-        <span className="guide-badge">질문하기</span>
+        <span className="guide-badge">Q/A</span>
       </button>
       {open && (
         <aside id="guide" aria-label="포트폴리오 도우미" ref={panel} tabIndex={-1}>
