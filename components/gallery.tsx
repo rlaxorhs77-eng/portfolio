@@ -209,7 +209,7 @@ export function Gallery({
           </button>
         ))}
       </div>
-      {diagram && <p className="caption">현장별 경보 조회 권한 · 신규 스키마 ERD 발췌</p>}
+      {diagram && <p className="caption">신규 DB 설계 기반 · 현장별 경보 조회 권한 구조도</p>}
       <dialog
         ref={ref}
         aria-label={label + " 확대 보기"}

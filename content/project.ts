@@ -77,8 +77,8 @@ export const award: Photo = {
 export const erd: Photo[] = [
   {
     src: "/img/erd.svg",
-    caption: "B 현장 안전 담당관",
-    alt: "사용자 계정 (B현장 안전 담당관). B 현장에만 배정돼 A 현장 경보를 볼 수 없고 B 현장 경보 1건을 조회합니다.",
+    caption: "B 현장 안전 감독관",
+    alt: "사용자 계정 (B 현장 안전 감독관). B 현장에만 배정돼 A 현장 경보를 볼 수 없고 B 현장 경보 1건을 조회합니다.",
   },
   {
     src: "/img/erd-officer.svg",

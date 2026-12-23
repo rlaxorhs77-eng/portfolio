@@ -98,11 +98,11 @@ const arrow = (id, tint) =>
   `<marker id="${id}" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L13 7 0 14Z" fill="${tint}"/></marker>`;
 
 function diagram(officer) {
-  const account = officer ? "조달청 담당관" : "B현장 안전 담당관";
+  const account = spec.cards[officer ? 0 : 1];
   const left = officer ? "#126348" : "#51626e";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 894" width="1024" height="894" font-family="system-ui,sans-serif" letter-spacing="-.7">
-    <title>${spec.meta.title} · ${account}</title>
-    <desc>${spec.cards[officer ? 0 : 1].items.join(". ")}</desc>
+    <title>${spec.meta.title} · ${account.title}</title>
+    <desc>${account.items.join(". ")}</desc>
     <defs>
       ${colors}${arrow("go", "#148963")}${arrow("stop", "#96a8aa")}
       ${linear("ground", "#ffffff", "#dcebe5")}
@@ -124,7 +124,7 @@ function diagram(officer) {
     ${block(248, 776, officer ? "alert" : "off", officer ? "alert" : "lock", 2)}
     ${block(776, 776, "alert", "alert", 2)}
     <g transform="translate(386 95)" text-anchor="end">
-      <text font-size="32" font-weight="750" fill="#143e36">${nodes.app_user.label}<tspan font-size="27" font-weight="650" fill="#2359ae"> (${account})</tspan></text>
+      <text font-size="32" font-weight="750" fill="#143e36">${nodes.app_user.label}<tspan font-size="27" font-weight="650" fill="#2359ae"> (${account.title})</tspan></text>
       <text y="34" font-family="monospace" font-size="23" fill="#4b6661">${nodes.app_user.sublabel}</text>
     </g>
     ${label(657, 328, nodes.site_member.label, "site_member", "start")}
