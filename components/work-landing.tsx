@@ -143,6 +143,9 @@ export function WorkLanding() {
             </div>
           </div>
           <nav className="role-controls" aria-label="담당 업무 선택">
+            <button className="stage-arrow" type="button" onClick={() => choose(active - 1)} aria-label="이전 업무">
+              <Icon name="arrow-right" mod="previous" />
+            </button>
             <div className="role-select">
               {roles.map((item, i) => (
                 <button
@@ -163,14 +166,9 @@ export function WorkLanding() {
                 style={{ transform: `translateX(${active * 100}%)` }}
               />
             </div>
-            <div className="stage-arrows">
-              <button type="button" onClick={() => choose(active - 1)} aria-label="이전 업무">
-                <Icon name="arrow-right" mod="previous" />
-              </button>
-              <button type="button" onClick={() => choose(active + 1)} aria-label="다음 업무">
-                <Icon name="arrow-right" />
-              </button>
-            </div>
+            <button className="stage-arrow" type="button" onClick={() => choose(active + 1)} aria-label="다음 업무">
+              <Icon name="arrow-right" />
+            </button>
           </nav>
         </div>
       </div>
