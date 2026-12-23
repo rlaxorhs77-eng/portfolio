@@ -10,7 +10,7 @@ export const roles = [
     art: "data",
     cover: "담당 현장에 따라 기록 열람 범위 나누기",
     word: "Data",
-    summary: ["여러 현장의 기록을 한곳에 모으고", "담당 현장의 자료만 볼 수 있게 했습니다."],
+    summary: ["조달청 담당관은 여러 현장을,", "현장 안전 감독관은 맡은 현장만 보게 했습니다."],
   },
   {
     id: "hardware",

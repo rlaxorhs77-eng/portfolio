@@ -4,16 +4,18 @@
 -- 로그인하지 않은 경우에는 일치하는 배정이 없으므로 결과가 0입니다.
 WITH
   accounts (person) AS (
-    VALUES ('담당관'), ('관리자 A'), ('관리자 B'), ('비로그인')
+    VALUES ('조달청 담당관'), ('A 현장 안전 감독관'), ('B 현장 안전 감독관'), ('비로그인')
   ),
   site_member (person, site) AS (
-    VALUES ('담당관','A'), ('담당관','B'), ('관리자 A','A'), ('관리자 B','B')
+    VALUES ('조달청 담당관','A'), ('조달청 담당관','B'), ('A 현장 안전 감독관','A'), ('B 현장 안전 감독관','B')
   ),
   alert (id, site) AS (
     VALUES (1,'A'), (2,'B')
   )
 SELECT a.person, COUNT(DISTINCT m.site) AS visible_sites,
-       COUNT(e.id) AS visible_alerts, MIN(m.site) AS first_site
+       COUNT(e.id) AS visible_alerts,
+       COUNT(CASE WHEN e.site = 'A' THEN 1 END) AS site_a_alerts,
+       COUNT(CASE WHEN e.site = 'B' THEN 1 END) AS site_b_alerts
 FROM accounts a
 LEFT JOIN site_member m ON m.person = a.person
 LEFT JOIN alert e ON e.site = m.site

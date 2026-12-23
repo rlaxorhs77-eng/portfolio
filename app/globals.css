@@ -100,6 +100,12 @@ header { position: sticky; z-index: 4; top: 0; background: #fff; box-shadow: 0 1
 .star dt::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
 .star dd, .future dd { color: var(--text); text-wrap: pretty; }
 .star strong { font-weight: 740; color: var(--green); }
+.access-results { display: grid; gap: 5px; margin-block: 10px; font-size: .95em; }
+.access-results li { display: grid; grid-template-columns: 10em 1fr; align-items: baseline; gap: 8px; }
+.access-results span { font-weight: 620; color: var(--ink); }
+@media (max-width: 460px) {
+  .access-results li { grid-template-columns: 1fr; gap: 0; }
+}
 .star small { display: block; margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--muted); }
 .future { border-top: 1px solid #19382d2b; padding-top: 21px; display: grid; gap: 14px; }
 .future dt { color: var(--green); font-weight: 730; font-size: 16px; }
