@@ -247,7 +247,7 @@ export function Hardware() {
       </div>
       <Gallery key={unit} variant="device" label={unit ? "AED-alert" : "GasPod"} items={unit ? aed : gas} />
       <p className="caption" aria-live="polite">
-        {unit ? "제세동기 위치를 알리는 경광등과 부저" : "가스와 온습도를 측정하고 빛과 소리로 알리는 시제품"}
+        {unit ? "제세동기 배터리와 전극 패드 상태를 알리는 경광등과 부저" : "가스와 온습도를 측정하고 빛과 소리로 알리는 시제품"}
       </p>
     </div>
   );
