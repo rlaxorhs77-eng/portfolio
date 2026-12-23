@@ -223,8 +223,8 @@ function Work() {
                   />
                 </>
               }
-              job="사내 업무용 AI 챗봇 개발 · 데이터 접근 권한 설계"
-              contribution="설비 오류 코드를 입력하면 작업자가 열람할 수 있는 매뉴얼에서 점검 절차를 찾는 챗봇을 만들겠습니다. 고객 정보와 납품 단가는 AI에 보내지 않겠습니다."
+              job="서비스 웹 AI 챗봇 개발 · 구매자 정보 보안 설계"
+              contribution="회사 서비스 웹의 AI 챗봇 및 AI 검색 기능 설계 및 검증을 통해 고객 정보와 같은 민감 정보를 철저히 지키겠습니다."
             />
             <div>
               <Gallery label="현장 챗봇 시연 화면과 서버 규칙" variant="chatbot" items={chatbot} />
