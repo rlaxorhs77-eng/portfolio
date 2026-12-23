@@ -199,6 +199,7 @@ function About() {
             </dd>
           </div>
         </dl>
+        <p className="profile-role">IoT 풀스택·DB 및 보안 개발자</p>
       </div>
     </section>
   );
