@@ -96,9 +96,9 @@ export const tablet: Photo[] = [
     alt: "태블릿으로 안전모와 주황색 안전조끼를 착용한 작업자 세 명을 촬영하는 시연 장면",
   },
   {
-    src: "/img/tablet/05.webp",
-    caption: "전송 이력",
-    alt: "완료, 실패, 결과 불명, 전송 중으로 전송 이력을 구분한 화면",
+    src: "/img/tablet/note.webp",
+    caption: "노트 기능",
+    alt: "태블릿 사진에 작업자 세 명의 안전모, 안전조끼, 안전화 착용 여부를 펜으로 표시한 시연 장면",
   },
 ];
 export const watch: Photo[] = [
