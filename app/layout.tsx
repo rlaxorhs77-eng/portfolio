@@ -35,10 +35,32 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
 
+// Run before the browser can scroll to a saved offset or fragment and
+// before WorkShowcase reads the URL to open a bookmarked case.
+const startAtTopOnReload = `
+  if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+    const previous = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+
+    // Some browsers queue the previous scroll offset before this script runs.
+    // Keep the document one viewport tall until that restoration pass finishes.
+    const guard = document.createElement("style");
+    guard.textContent = "html, body { height: 100%; overflow: clip; scroll-behavior: auto; }";
+    document.head.append(guard);
+    const release = () => {
+      guard.remove();
+      history.scrollRestoration = previous;
+    };
+    window.addEventListener("pageshow", () => requestAnimationFrame(release), { once: true });
+  }
+`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ko">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: startAtTopOnReload }} />
         <link rel="preload" href="/field-sans.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>{children}</body>
