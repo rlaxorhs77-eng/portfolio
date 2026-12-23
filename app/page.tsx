@@ -100,7 +100,6 @@ export default function Home() {
                   <summary className="inline-action">정차 중 합류 지점 검색이 막힌 이유<UiIcon name="chevron" /></summary>
                   <p>차를 세운 뒤에도 합류 지점을 검색하면 정차가 필요하다는 오류가 났습니다. 앱은 정차 중 5초마다 위치를 보냈지만 서버는 최근 10초 안에 측정한 위치 3건으로 정차를 판단했습니다. 세 번째 위치가 조금만 늦게 도착해도 첫 기록이 빠졌습니다.</p>
                   <p>앱과 Node.js 서버에서 최신 위치의 유효 시간은 10초로 유지하고, 세 기록이 쌓이는 시간은 2~15초까지 허용하도록 바꿨습니다. 전송이 지연돼도 주소를 검색하고 합류 지점을 저장할 수 있는지 자동 테스트로 확인했습니다.</p>
-                  <a className="inline-action" href="https://github.com/VitAlGuard-jodal/HD-app/blob/v0.2.2/server/src/location_quality.ts#L46-L58" target="_blank" rel="noopener noreferrer">정차 판정 코드 보기<UiIcon name="external" /></a>
                 </details>
               </div>
             </li>
