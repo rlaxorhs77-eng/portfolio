@@ -106,7 +106,15 @@ header { position: sticky; z-index: 4; top: 0; background: #fff; box-shadow: 0 1
 @media (max-width: 460px) {
   .case-results li { grid-template-columns: 1fr; gap: 0; }
 }
-.star small { display: block; margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.watch-comparison { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.watch-comparison .case-results { flex: 2 1 220px; margin: 0; gap: 6px; }
+.watch-comparison .case-results li { grid-template-columns: 1fr auto; font-variant-numeric: tabular-nums; }
+.watch-comparison .case-results li:first-child strong { color: var(--text); font-weight: 560; }
+.watch-decrease {
+  flex: 1 0 auto; padding: 13px 16px; text-align: center; white-space: nowrap;
+  background: #dcefe5; border-radius: 12px; line-height: 1.15;
+}
+.watch-decrease span { font-size: 1.85em; font-weight: 800; letter-spacing: -.045em; }
 .future { border-top: 1px solid #19382d2b; padding-top: 21px; display: grid; gap: 14px; }
 .future dt { color: var(--green); font-weight: 730; font-size: 16px; }
 .future dd { margin-top: 3px; font-size: 16px; line-height: 1.62; }
@@ -275,7 +283,7 @@ dialog[open] { animation: fade .2s ease-out; }
   .star > div { grid-template-columns: 47px 1fr; gap: 9px; }
   .star dt { gap: 7px; }
   .star dt::before { width: 5px; height: 5px; }
-  .story .scope,.star small,.technical .small,.caption { font-size: 13.5px; }
+  .story .scope,.technical .small,.caption { font-size: 13.5px; }
   .future { padding-top: 16px; gap: 12px; }
   .future dt { font-size: 15.5px; }
   .cases article { padding-block: 46px 54px; }

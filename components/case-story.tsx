@@ -9,7 +9,6 @@ type Story = {
   task: string;
   action: string;
   result: ReactNode;
-  caveat?: string;
 } & ({ job: string; contribution: ReactNode } | { job?: never; contribution?: never });
 
 export function CaseStory(props: Story) {
@@ -31,10 +30,7 @@ export function CaseStory(props: Story) {
         {steps.map(([label, description]) => (
           <div key={label}>
             <dt>{label}</dt>
-            <dd>
-              {description}
-              {label === "결과" && props.caveat && <small>{props.caveat}</small>}
-            </dd>
+            <dd>{description}</dd>
           </div>
         ))}
       </dl>
