@@ -1,13 +1,16 @@
 "use client";
 
-import { Children, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Children, createContext, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { roles } from "@/content/project";
 import { WorkLanding } from "./work-landing";
 import { WorkShelf } from "./work-shelf";
 
+export const DeviceLink = createContext("");
+
 export function WorkShowcase({ children }: { children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLElement | null>(null);
+  const [deviceLink, setDeviceLink] = useState("");
   const [selected, setSelected] = useState<number | null>(null);
   const open = useCallback((index: number, source: HTMLElement | null) => {
     trigger.current = source;
@@ -17,10 +20,13 @@ export function WorkShowcase({ children }: { children: ReactNode }) {
   useEffect(() => {
     // Keep existing bookmarks to individual cases usable.
     function followLink() {
-      const index = roles.findIndex((role) => location.hash === "#" + role.id);
+      const route = location.hash.slice(1);
+      const isDevice = ["hardware", "aed", "gas-cutaway", "aed-cutaway"].includes(route);
+      const index = roles.findIndex((role) => role.id === (isDevice ? "hardware" : route));
       if (index < 0) return;
       const shelf = document.getElementById("cases");
       shelf?.scrollIntoView({ behavior: "instant", block: "start" });
+      setDeviceLink(isDevice ? route : "");
       open(index, null);
     }
     followLink();
@@ -65,10 +71,11 @@ export function WorkShowcase({ children }: { children: ReactNode }) {
         }}
         onClose={(event) => {
           if (event.target !== event.currentTarget) return;
-          if (!trigger.current && roles.some((role) => location.hash === "#" + role.id)) {
+          if (!trigger.current && (deviceLink || roles.some((role) => location.hash === "#" + role.id))) {
             history.replaceState(history.state, "", "#cases");
           }
           trigger.current?.focus({ preventScroll: true });
+          setDeviceLink("");
           setSelected(null);
         }}
       >
@@ -80,13 +87,15 @@ export function WorkShowcase({ children }: { children: ReactNode }) {
             onClick={() => dialog.current?.close()}
           />
         </div>
-        <div className="cases">
-          {Children.map(children, (child, index) => (
-            <div className="case-page" hidden={index !== selected}>
-              {child}
-            </div>
-          ))}
-        </div>
+        <DeviceLink.Provider value={deviceLink}>
+          <div className="cases">
+            {Children.map(children, (child, index) => (
+              <div className="case-page" hidden={index !== selected}>
+                {child}
+              </div>
+            ))}
+          </div>
+        </DeviceLink.Provider>
       </dialog>
     </>
   );

@@ -211,15 +211,12 @@ dialog[open] { animation: fade .2s ease-out; }
 .certificate p { text-align: left; }
 #about { background: #e9f1eb; padding-block: clamp(34px,3.2vw,52px); }
 .profile { display: grid; grid-template-columns: 23% 1fr; align-items: center; }
-.profile h1 { color: var(--green); font-size: clamp(23px,2vw,30px); font-weight: 720; }
+.profile h2 { color: var(--green); font-size: clamp(23px,2vw,30px); font-weight: 720; }
 .profile dl { display: grid; grid-template-columns: 1fr 1fr 2.35fr; gap: 24px; }
 .profile dt { color: var(--muted); font-size: 15px; font-weight: 550; }
 .profile dd { font-size: 18px; font-weight: 640; line-height: 1.6; }
 .profile dd span { display: inline-block; color: var(--text); font-size: .92em; font-weight: 480; }
 .profile dd span::before { content: "·"; margin-inline: 3px 7px; }
-.profile-role { grid-column: -2 / -1; margin-top: 15px; color: var(--green); font-size: 18px; font-weight: 660; }
-.profile-goal { grid-column: -2 / -1; display: flex; align-items: baseline; gap: 14px; margin-top: 8px; font-size: 17px; line-height: 1.6; text-wrap: balance; }
-.profile-goal strong { flex: none; color: var(--muted); font-size: 15px; font-weight: 550; }
 @keyframes fade { from {opacity: 0;} to {opacity: 1;} }
 @media(max-width:1110px) {
   :root { --gutter: 4.4vw; --head: 68px; }
@@ -246,7 +243,6 @@ dialog[open] { animation: fade .2s ease-out; }
   .technical { grid-template-columns: 1fr; gap: 24px; }
   .foot-links { gap: 18px; }
   .profile { grid-template-columns: 1fr; gap: 15px; }
-  .profile-role, .profile-goal { margin-top: 0; }
   .profile dl { grid-template-columns: auto auto 1fr; gap: 10px 42px; }
   .head-row nav { gap: 20px; font-size: 14px; }
   .head-row { gap: 12px; }
@@ -298,15 +294,12 @@ dialog[open] { animation: fade .2s ease-out; }
   summary { padding: 17px 0; font-size: 17px; }
   #about { padding-block: 30px 36px; }
   .profile { gap: 13px; }
-  .profile h1 { font-size: 17px; }
+  .profile h2 { font-size: 17px; }
   .profile dl { grid-template-columns: auto 1fr; gap: 7px 30px; }
   .profile dl > div { display: grid; grid-template-columns: 2.75rem 1fr; }
   .profile dl > div:last-child { grid-column: 1 / -1; }
   .profile dd { font-size: 15.5px; }
   .profile dt { font-size: 14px; }
-  .profile-role { font-size: 16px; }
-  .profile-goal { gap: 0; font-size: 15.5px; }
-  .profile-goal strong { width: 2.75rem; font-size: 14px; }
   .footer-row,.film-note { flex-direction: column; align-items: flex-start; }
   footer { padding-block: 38px; }
   .foot-links { gap: 16px; }

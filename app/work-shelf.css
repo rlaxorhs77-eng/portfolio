@@ -4,7 +4,7 @@
   --cover-height: clamp(244px, min(21.75vw, 39.5svh), 338px);
   --radius: calc(var(--cover-width) * 3.78);
   --step-angle: 16.5deg;
-  --depth: clamp(8px, .82vw, 13px);
+  --depth: calc(var(--cover-width)*.13);
   --book-ease: cubic-bezier(.19,.82,.22,1);
   position: relative;
   background: #fcfcf9;
@@ -17,9 +17,7 @@
 .book-stage {
   height: calc(var(--cover-height)*1.55);
   position: relative;
-  perspective: var(--radius);
-  perspective-origin: center center;
-  transform-style: preserve-3d;
+  isolation: isolate;
   touch-action: pan-y pinch-zoom;
   cursor: grab;
   user-select: none;
@@ -34,7 +32,9 @@
   margin-left: calc(-.5 * var(--cover-width));
   margin-top: calc(-.5 * var(--cover-height));
   transform-style: preserve-3d;
-  transform: translateZ(var(--radius)) rotateY(calc(var(--slot) * var(--step-angle) * -1))
+  /* The five origins coincide at the viewer. Keep each book in its own
+     3D context so a neighbour's spine cannot paint through the cover. */
+  transform: perspective(var(--radius)) translateZ(var(--radius)) rotateY(calc(var(--slot) * var(--step-angle) * -1))
     translateZ(calc(-1 * var(--radius))) rotateY(var(--turn, 0deg));
 }
 .book-slot[data-case="db"] { --slot: -2; --cover: #e0f1e7; --back: #b0d5be; --delay: 0ms; }
@@ -49,7 +49,7 @@
   height: 100%;
   display: block;
   border: 0;
-  border-radius: 6px 15px 15px 6px;
+  border-radius: 3px 6px 6px 3px;
   background: transparent;
   text-align: left;
   transform-style: preserve-3d;
@@ -59,7 +59,6 @@
 }
 .book-block, .book-cover, .book-edge { display: block; position: absolute; inset: 0; pointer-events: none; }
 .book-block {
-  background: var(--back);
   border-radius: inherit;
   box-shadow: 0 16px 30px -15px #1733292e,0 32px 30px -30px #15342542;
   transform: translateZ(calc(-1 * var(--depth)));
@@ -67,13 +66,16 @@
 }
 .book-edge { width: var(--depth); }
 .book-edge.left {
-  background: linear-gradient(90deg, var(--back), var(--cover));
+  background: linear-gradient(90deg,#0003,#fff2 36%,#0001 80%,#0004),var(--back);
+  display: grid;place-items:center;
+  border-block: 5px solid #19392e2e;
+  font-size: clamp(10px,.94vw,14px); font-weight:740;
   transform-origin: left;
   transform: rotateY(90deg);
 }
 .book-edge.right {
   left: auto;
-  margin-block: 6px;
+  margin-block: 3px;
   background: repeating-linear-gradient(to right,#f6f4ee 0 1px,#dcdcd3 1px 2px);
   transform-origin: right;
   transform: rotateY(-90deg);
@@ -85,18 +87,17 @@
   transform-origin: top left;
   transform: scale(.5);
   overflow: hidden;
-  border-radius: 12px 30px 30px 12px;
+  border-radius: 6px 12px 12px 6px;
   background: linear-gradient(140deg, #ffffff28, transparent 55%), var(--cover);
-  padding: clamp(32px, 3.4vw, 58px) 16% 18% 22%;
+  padding: 17% 16% 0 22%;
   box-shadow: inset 1px 0 #ffffff91, inset 0 0 0 1px #16372a08;
-  backface-visibility: hidden;
 }
 .book-cover::before {
   content: "";
   position:absolute;
   inset: 0 auto 0 0;
-  width: 7%;
-  background: linear-gradient(90deg,#243f3111, #fff3 34%, transparent 47%,#173b2d12 72%,#fff5 82%,transparent);
+  width: 8%; z-index: 2;
+  background: linear-gradient(90deg,#162f2944, #fff4 21%, #fafafa14 44%,#14241e2e 68%,#fff4 76%, transparent);
 }
 .book-cover strong {
   font-size: clamp(30px, 2.75vw, 44px);
@@ -116,26 +117,37 @@
   letter-spacing: -.029em;
   text-wrap: pretty;
 }
-.book-cover img {
-  position: absolute;
-  right: 0;
-  bottom: 4%;
-  width: 73%;
-  height: auto;
-  filter: drop-shadow(0 26px 18px #132f271c);
-  transition: transform .54s var(--book-ease);
+.book-edge.left > span { writing-mode:vertical-rl; white-space:nowrap; letter-spacing:.08em; transform:scaleX(-1); }
+.book-cover::after {
+  content:""; position:absolute;inset:0; z-index:3; pointer-events:none;
+  background:linear-gradient(112deg,#ffffff16 0%,#ffffff04 37%,transparent 44%,#05291b18), url('/paper.svg');
+  mix-blend-mode: multiply;opacity:.6;box-shadow:inset 0 0 0 2px #25322415; border-radius:inherit;
 }
-[data-case="tablet"] .book-cover img { width: 79%; bottom: 2%; right: -1%; }
+.cover-imprint {
+  display:flex; align-items:baseline; justify-content:space-between; letter-spacing:.005em;
+  font-size: clamp(18px,1.48vw,24px); line-height:1.35; font-weight:670;
+  color:#2d5148; margin-bottom:7%; border-bottom:1.4px solid #17372b45; padding-bottom:4%;
+}
+.cover-imprint span { font-variant-numeric:tabular-nums; font-weight:760; }
+.cover-print {
+  display:block; position:absolute;inset:auto 0 0;height:48%;overflow:hidden;
+  background:var(--back);border-top:1px solid #33493924;
+}
+.cover-print > img { height:100%;width:100%;object-fit:cover; transition:transform .45s var(--book-ease); }
+.cover-print .vg-mascot { height:105%; width:auto; margin:auto; top:1%; filter:drop-shadow(0 15px 10px #082a2f22); }
+[data-case="chatbot"] .cover-print { background:linear-gradient(130deg,#e2ede2,#a2c6bc); }
+[data-case="tablet"] .cover-print img {object-position:61% center;}
+.book-cover .book-description { margin-top:4%; line-height:1.47; }
 .book-action {
   position: absolute;
-  left: 11%; bottom: 8%;
+  left: 10%; bottom: 5%;
   display: grid;
   place-items: center;
   width: clamp(58px, 5.2vw, 78px);
   aspect-ratio: 1;
   border-radius: 50%;
   color: var(--ink);
-  background: #ffffffde;
+  background: #fffffff0;
   transition: color .3s,background .3s;
 }
 .book-action .icon { width: 61%; height: 61%; }
@@ -144,7 +156,7 @@
   .book-stage:not([data-dragging]) .book:hover {
     transform: translateY(-4.5%) translateZ(calc(var(--cover-width) * .13)) rotateY(calc(var(--slot) * 4deg));
   }
-  .book:hover .book-cover img { transform: translateY(-4%) rotate(-3deg); }
+  .book:hover .cover-print > img { transform: scale(1.07); }
   .book:hover .book-block { box-shadow: 0 27px 40px -17px #15372947; }
 }
 .book:is(:focus-visible,:hover) .book-action { background: var(--ink); color: white; }
@@ -172,7 +184,7 @@
   .work-shelf { padding-block: clamp(24px,5svh,44px) 32px; }
   .book-stage { height: calc(var(--cover-height) * 1.48); }
   .shelf-title h2 { font-size:clamp(36px, 5.95svh, 48px); }
-  .book-cover { padding-top: 21%; }
+  .book-cover { padding-top: 15%; }
   .book-cover strong { font-size:clamp(30px, min(2.75vw,5.1svh), 44px); }
   .book-description { font-size:clamp(25px, min(1.99vw,3.64svh), 31px); margin-top:20px; }
   .book-action { width: 16%; }
@@ -196,15 +208,22 @@
   .book-slot[data-case="chatbot"] { --slot: -1; }
   .book-cover strong { font-size:clamp(36px,5.3vw,46px); }
   .book-description { font-size:clamp(27px,3.7vw,30px); }
-  .book-cover { padding: 24% 14% 14% 22%; }
+  .book-cover { padding: 15% 14% 10% 22%; }
   .book-action { width: 16%; }
 }
 @media(max-width:680px) {
-  .work-shelf { --cover-width: min(61vw,263px); --cover-height: min(83vw,355px); padding-block:48px; }
+  .work-shelf {
+    --cover-width: min(55vw,254px);
+    --cover-height: min(83vw,355px);
+    --radius: calc(var(--cover-width) * 2.05);
+    --step-angle: 29.2deg;
+    padding-block:48px;
+  }
+  .book-cover {padding-inline:20% 11%;}
   .book-stage { height: calc(var(--cover-height) * 1.36); }
   .shelf-title h2 { font-size:clamp(27px,7.6vw,36px); }
-  .book-cover strong { font-size:clamp(38px,10.9vw,48px); }
-  .book-description { font-size:clamp(27px,7.6vw,32px); line-height:1.52; }
+  .book-cover strong { font-size:clamp(36px,10.7vw,48px); }
+  .book-description { font-size:clamp(26px,7.5vw,32px); line-height:1.52; }
   .book-action { width: 17%; }
   .shelf-controls { gap:16px; }
   .shelf-controls > span { font-size:14px; }
@@ -213,6 +232,17 @@
 @media(max-width:680px) and (max-height:680px) {
   .work-shelf { padding-block: 26px; }
   .book-stage { height: calc(var(--cover-height) * 1.25); }
+}
+@media (max-width:1240px) and (min-width:1001px) {
+  .book-cover { padding-top: 14%; }
+  .cover-print { height: 44%; }
+  .cover-imprint {margin-bottom: 5%; }
+}
+@media (max-width:1000px) {
+  .cover-imprint {font-size: clamp(18px,3vw,23px);}
+}
+@media(max-width:680px) {
+  .cover-imprint {font-size: clamp(20px,5.3vw,25px);}
 }
 /* The existing case content is revealed in the top layer, not on the scroll track. */
 .case-panel {

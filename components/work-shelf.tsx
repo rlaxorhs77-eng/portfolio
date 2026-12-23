@@ -2,9 +2,17 @@
 
 import { useEffect, useRef } from "react";
 import { roles } from "@/content/project";
+import { Mascot } from "./mascot";
 import { Icon } from "./icon";
 
 type ShelfProps = { onOpen: (index: number, trigger: HTMLElement) => void };
+const covers = {
+  db: "/img/covers/database.webp",
+  hardware: "/img/hardware/GasPod1.webp",
+  tablet: "/img/covers/tablet.webp",
+  watch: "/img/covers/watch.webp",
+  chatbot: null,
+} as const;
 const total = roles.length;
 const wrap = (position: number) => ((((position + total / 2) % total) + total) % total) - total / 2;
 const clamp = (value: number, limit: number) => Math.max(-limit, Math.min(limit, value));
@@ -44,7 +52,9 @@ export function WorkShelf({ onOpen }: ShelfProps) {
         const edge = Math.max(0, (Math.abs(slot) - (total - 1) / 2) * 2);
         const fold = edge * edge * (3 - 2 * edge);
         book.style.setProperty("--slot", String(slot));
-        book.style.setProperty("--turn", Math.sign(slot) * fold * -90 + "deg");
+        const flip = Math.sin(Math.PI * slot) ** 2;
+        const yaw = (compact.matches ? 9 : 6) * slot + Math.sign(slot) * flip * 29;
+        book.style.setProperty("--turn", -(yaw * (1 - fold) + Math.sign(slot) * fold * 90) + "deg");
         book.style.visibility =
           fold > 0.995 || (compact.matches && Math.abs(slot) > 1.77) ? "hidden" : "visible";
         book.style.zIndex = String(Math.round((total - Math.abs(slot)) * 100));
@@ -217,12 +227,23 @@ export function WorkShelf({ onOpen }: ShelfProps) {
                 }}
               >
                 <span className="book-block" aria-hidden="true" />
-                <span className="book-edge left" aria-hidden="true" />
+                <span className="book-edge left" aria-hidden="true">
+                  <span>{role.name}</span>
+                </span>
                 <span className="book-edge right" aria-hidden="true" />
                 <span className="book-cover">
+                  <span className="cover-imprint" aria-hidden="true">
+                    VitAlGuard <span>0{i + 1}</span>
+                  </span>
                   <strong>{role.name}</strong>
                   <span className="book-description">{role.cover}</span>
-                  <img src={`/img/roles/${role.art}.webp`} width={840} height={740} alt="" draggable={false} />
+                  <span className="cover-print" aria-hidden="true">
+                    {role.id === "chatbot" ? (
+                      <Mascot />
+                    ) : (
+                      <img src={covers[role.id]} alt="" loading="lazy" draggable={false} />
+                    )}
+                  </span>
                   <span className="book-action">
                     <Icon name="arrow-up-right" />
                   </span>

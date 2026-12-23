@@ -1,7 +1,9 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useContext, useRef, useState, type ReactNode } from "react";
 import { Icon } from "./icon";
+import { DeviceLink } from "./work-showcase";
+import { Cutaway } from "./cutaway";
 import { ZoomPhoto } from "./zoom-photo";
 import { aed, award, competition, erd, gas, type Photo, youtube } from "@/content/project";
 
@@ -232,8 +234,15 @@ export function Gallery({
   );
 }
 
-export function Hardware({ gasStory, aedStory }: { gasStory: ReactNode; aedStory: ReactNode }) {
-  const [unit, setUnit] = useState(0);
+type Stories = { gasStory: ReactNode; aedStory: ReactNode };
+
+export function Hardware(props: Stories) {
+  const route = useContext(DeviceLink);
+  return <DeviceTabs key={route} {...props} initialUnit={route.startsWith("aed") ? 1 : 0} />;
+}
+
+function DeviceTabs({ gasStory, aedStory, initialUnit }: Stories & { initialUnit: number }) {
+  const [unit, setUnit] = useState(initialUnit);
   return (
     <div className="wrap case device-case">
       <div className="choices" role="group" aria-label="장치별 사례와 사진 선택">
@@ -246,11 +255,7 @@ export function Hardware({ gasStory, aedStory }: { gasStory: ReactNode; aedStory
       {unit ? aedStory : gasStory}
       <div className="devices">
         <Gallery key={unit} variant="device" label={unit ? "AED-alert" : "GasPod"} items={unit ? aed : gas} />
-        <p className="caption" aria-live="polite">
-          {unit
-            ? "AED-alert · 제세동기 배터리와 전극 패드 상태를 빛과 소리로 알리는 장치"
-            : "GasPod · 산소, 일산화탄소, 황화수소와 온습도를 측정하는 시제품"}
-        </p>
+        <Cutaway device={unit ? "aed" : "gas"} />
       </div>
     </div>
   );

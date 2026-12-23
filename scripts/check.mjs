@@ -9,23 +9,39 @@ const input = await Promise.all(
     "components/work-showcase.tsx",
     "components/work-shelf.tsx",
     "content/project.ts",
+    "content/cutaways.ts",
+    "components/mascot.tsx",
+    "components/portfolio-guide.tsx",
+    "components/cutaway.tsx",
     "app/page.tsx",
     "components/gallery.tsx",
     "components/header.tsx",
   ].map(content),
 );
 const site = input.join("\n");
+const guide = (await content("content/guide.ts")) + (await content("components/portfolio-guide.tsx"));
+assert.deepEqual(
+  [...site.matchAll(/<section id="(\w+)"/g)].map((m) => m[1]).filter((id) => id !== "cases"),
+  ["intro", "project", "work", "engineering", "about"],
+);
+for (const route of ["gas-cutaway", "aed-cutaway"]) {
+  assert(site.includes('"' + route + '"'), "Missing device route: " + route);
+}
+assert(!/\b(?:fetch|localStorage|sessionStorage|XMLHttpRequest|sendBeacon)\b/.test(guide),
+  "The portfolio guide should keep questions in memory and answer locally");
 const roles = [...site.matchAll(/\bid: "(\w+)"/g)].map((m) => m[1]);
 assert.deepEqual(roles, ["db", "hardware", "tablet", "watch", "chatbot"]);
 const articles = [...site.matchAll(/<article id="(\w+)"/g)].map((m) => m[1]);
 assert.deepEqual(articles, roles, "Landing, shelf and case order must match");
 const images = [...site.matchAll(/"\/(img\/[^"]+\.(?:svg|webp))"/g)].map((m) => m[1]);
 for (const icon of site.matchAll(/<Icon name="([^"]+)"/g)) images.push("icons/" + icon[1] + ".svg");
-for (const role of site.matchAll(/art: "(\w+)"/g)) images.push("img/roles/" + role[1] + ".webp");
+for (const role of site.matchAll(/art: "(\w+)"/g))
+  if (role[1] !== "mascot") images.push("img/roles/" + role[1] + ".webp");
 const files = new Set([
   ...images,
   "demo.mp4",
   "og.jpg",
+  "paper.svg",
   "field-sans.woff2",
   "examples/erd.mmd.txt",
   "examples/field-access.sql.txt",
@@ -41,4 +57,4 @@ const erd = await content("public/img/erd.svg");
 await import("./render-erd.mjs");
 assert.equal(erd, await content("public/img/erd.svg"), "Regenerate the ERD with pnpm diagram");
 assert.equal(Math.round((1 - 1.43 / 11.32) * 100), 87);
-console.log("Verified the five roles, device photo counts, service screens, diagram and linked files.");
+console.log("Verified sections, five roles, device routes, photos, service screens, ERD and linked files.");

@@ -39,7 +39,7 @@ export const roles = [
   {
     id: "chatbot",
     name: "현장 챗봇",
-    art: "llm",
+    art: "mascot",
     cover: "안전 규정에 대한 답변과 근거 조문 함께 보여주기",
     word: "Chat",
     summary: ["현장 관리자가 안전 규정을 물으면", "챗봇 답변 아래에 근거 조문을 함께 보여줍니다."],

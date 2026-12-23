@@ -1,9 +1,26 @@
+import { PortfolioGuide } from "@/components/portfolio-guide";
 import { CaseResults, CaseStory } from "@/components/case-story";
 import { WorkShowcase } from "@/components/work-showcase";
 import { Header } from "@/components/header";
 import { Award, Demo, Diagram, Gallery, Hardware } from "@/components/gallery";
 import { Icon } from "@/components/icon";
 import { chatbot, email, engineering, github, tablet, watch, youtube } from "@/content/project";
+
+function Introduction() {
+  return (
+    <section id="intro" className="hello" aria-labelledby="headline">
+      <p>IoT 풀스택·DB 및 보안 개발자 김태곤</p>
+      <h1 id="headline">
+        <span>필요한 곳이라면 어디든</span>
+        <em>직접 발로 뛰는</em> 개발자가 되겠습니다.
+      </h1>
+      <a href="#work">
+        제가 맡은 일 보기
+        <Icon name="arrow-right" mod="down" />
+      </a>
+    </section>
+  );
+}
 
 function Project() {
   return (
@@ -265,7 +282,7 @@ function About() {
   return (
     <section id="about" aria-labelledby="about-title">
       <div className="wrap profile">
-        <h1 id="about-title">자기소개</h1>
+        <h2 id="about-title">자기소개</h2>
         <dl>
           <div>
             <dt>이름</dt>
@@ -282,11 +299,6 @@ function About() {
             </dd>
           </div>
         </dl>
-        <p className="profile-role">IoT 풀스택·DB 및 보안 개발자</p>
-        <p className="profile-goal">
-          <strong>포부</strong>
-          <span>필요한 곳이라면 어디든 직접 발로 뛰는 개발자가 되겠습니다.</span>
-        </p>
       </div>
     </section>
   );
@@ -312,7 +324,7 @@ function Contact() {
             팀 시연 영상
             <Icon name="arrow-up-right" />
           </a>
-          <a href="#about">
+          <a href="#intro">
             맨 위로
             <Icon name="arrow-right" mod="up" />
           </a>
@@ -330,12 +342,14 @@ export default function Home() {
       </a>
       <Header />
       <main>
-        <About />
+        <Introduction />
         <Project />
         <Work />
         <Engineering />
+        <About />
       </main>
       <Contact />
+      <PortfolioGuide />
     </>
   );
 }

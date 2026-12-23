@@ -1,16 +1,17 @@
 "use client";
 
+import { Mascot } from "./mascot";
 import { useLayoutEffect, useRef } from "react";
 
 // Sample the opaque pixels of the portfolio's own renders. The final frame
 // is a regular high-resolution image, even when canvas isn't available.
-function samples(source: HTMLImageElement) {
+function samples(sources: HTMLImageElement[]) {
   const sample = document.createElement("canvas");
   sample.width = 88;
-  sample.height = 78;
+  sample.height = sources.length > 1 ? 88 : 78;
   const ctx = sample.getContext("2d");
   if (!ctx) return [];
-  ctx.drawImage(source, 0, 0, sample.width, sample.height);
+  for (const source of sources) ctx.drawImage(source, 0, 0, sample.width, sample.height);
   const { data } = ctx.getImageData(0, 0, sample.width, sample.height);
   const points = [];
   for (let i = 0; i < data.length; i += 4) {
@@ -32,10 +33,11 @@ function samples(source: HTMLImageElement) {
 }
 
 export function RoleObject({ art, animate }: { art: string; animate: boolean }) {
-  const photo = useRef<HTMLImageElement>(null);
+  const photo = useRef<HTMLDivElement>(null);
   const layer = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
     const image = photo.current!;
+    const images = Array.from(image.querySelectorAll("img"));
     const canvas = layer.current!;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!animate || reduced.matches) return;
@@ -52,7 +54,7 @@ export function RoleObject({ art, animate }: { art: string; animate: boolean }) 
       if (cancelled) return;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
-      const points = samples(image);
+      const points = samples(images);
       if (!points.length) return;
       const ratio = Math.min(devicePixelRatio, 2);
       const w = (canvas.width = Math.round(canvas.clientWidth * ratio));
@@ -84,10 +86,12 @@ export function RoleObject({ art, animate }: { art: string; animate: boolean }) 
       };
       draw(start);
     }
-    if (image.complete && image.naturalWidth) assemble();
-    else image.addEventListener("load", assemble, { once: true });
+    if (images.every((img) => img.complete && img.naturalWidth)) assemble();
+    else
+      Promise.all(images.map((img) => img.decode()))
+        .then(assemble)
+        .catch(stop);
     return () => {
-      image.removeEventListener("load", assemble);
       reduced.removeEventListener("change", stop);
       stop();
     };
@@ -95,7 +99,13 @@ export function RoleObject({ art, animate }: { art: string; animate: boolean }) 
 
   return (
     <div className="object" aria-hidden="true">
-      <img ref={photo} width="840" height="740" src={`/img/roles/${art}.webp`} alt="" draggable={false} />
+      <div ref={photo}>
+        {art === "mascot" ? (
+          <Mascot />
+        ) : (
+          <img width="840" height="740" src={`/img/roles/${art}.webp`} alt="" draggable={false} />
+        )}
+      </div>
       <canvas ref={layer} />
     </div>
   );
