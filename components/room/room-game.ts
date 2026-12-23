@@ -225,10 +225,11 @@ export async function createGame(
     let closest: Exhibit | null = null,
       distance = 0.6;
     for (const key of exhibits) {
-      const [x, z] = layout.exhibits[key].stop;
+      const exhibit = layout.exhibits[key];
+      const [x, z] = exhibit.stop;
       let d = Math.hypot(x - player.x, z - player.z);
-      if (key === "sofa")
-        for (const [ax, az] of layout.exhibits.sofa.access)
+      if ("access" in exhibit)
+        for (const [ax, az] of exhibit.access)
           d = Math.min(d, Math.hypot(ax - player.x, az - player.z));
       if (d < distance) {
         closest = key;

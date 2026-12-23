@@ -2,44 +2,25 @@ import type { RefObject } from "react";
 import { useEffect, useState } from "react";
 
 type Glyph = "play" | "pause" | "back" | "next" | "muted" | "sound" | "full";
+// Material Symbols Rounded: the arrow and the numerals form one font-independent outline.
+const seekPaths = {
+  back: "M360-500h-30q-13 0-21.5-8.5T300-530q0-13 8.5-21.5T330-560h60q13 0 21.5 8.5T420-530v180q0 13-8.5 21.5T390-320q-13 0-21.5-8.5T360-350v-150Zm140 180q-17 0-28.5-11.5T460-360v-160q0-17 11.5-28.5T500-560h80q17 0 28.5 11.5T620-520v160q0 17-11.5 28.5T580-320h-80Zm20-60h40v-120h-40v120ZM480-80q-75 0-140.5-28.5t-114-77q-48.5-48.5-77-114T120-440q0-17 11.5-28.5T160-480q17 0 28.5 11.5T200-440q0 117 81.5 198.5T480-160q117 0 198.5-81.5T760-440q0-117-81.5-198.5T480-720h-6l34 34q12 12 11.5 28T508-630q-12 12-28.5 12.5T451-629L348-732q-12-12-12-28t12-28l103-103q12-12 28.5-11.5T508-890q11 12 11.5 28T508-834l-34 34h6q75 0 140.5 28.5t114 77q48.5 48.5 77 114T840-440q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-80Z",
+  next: "M480-80q-75 0-140.5-28.5t-114-77q-48.5-48.5-77-114T120-440q0-75 28.5-140.5t77-114q48.5-48.5 114-77T480-800h6l-34-34q-12-12-11.5-28t11.5-28q12-12 28.5-12.5T509-891l103 103q12 12 12 28t-12 28L509-629q-12 12-28.5 11.5T452-630q-11-12-11.5-28t11.5-28l34-34h-6q-117 0-198.5 81.5T200-440q0 117 81.5 198.5T480-160q117 0 198.5-81.5T760-440q0-17 11.5-28.5T800-480q17 0 28.5 11.5T840-440q0 75-28.5 140.5t-77 114q-48.5 48.5-114 77T480-80ZM360-500h-30q-13 0-21.5-8.5T300-530q0-13 8.5-21.5T330-560h60q13 0 21.5 8.5T420-530v180q0 13-8.5 21.5T390-320q-13 0-21.5-8.5T360-350v-150Zm140 180q-17 0-28.5-11.5T460-360v-160q0-17 11.5-28.5T500-560h80q17 0 28.5 11.5T620-520v160q0 17-11.5 28.5T580-320h-80Zm20-60h40v-120h-40v120Z",
+} as const;
+
 function Glyph({ name }: { name: Glyph }) {
-  const paths: Record<Glyph, React.ReactNode> = {
+  if (name === "back" || name === "next") {
+    return (
+      <svg viewBox="0 -960 960 960" width="26" height="26" fill="currentColor" aria-hidden="true">
+        <path d={seekPaths[name]} />
+      </svg>
+    );
+  }
+  const paths: Record<Exclude<Glyph, "back" | "next">, React.ReactNode> = {
     play: <path d="M7 4.5 21 12 7 19.5Z" fill="currentColor" stroke="none" />,
     pause: (
       <>
         <path d="M8 5v14m8-14v14" strokeWidth="4" />
-      </>
-    ),
-    back: (
-      <>
-        <path d="M8 5H3V1M3.6 5.4A9 9 0 1 1 3.1 15" />
-        <text
-          x="12"
-          y="16"
-          textAnchor="middle"
-          fill="currentColor"
-          stroke="none"
-          fontSize="8"
-          fontWeight="800"
-        >
-          10
-        </text>
-      </>
-    ),
-    next: (
-      <>
-        <path d="M16 5h5V1m-.6 4.4A9 9 0 1 0 20.9 15" />
-        <text
-          x="12"
-          y="16"
-          textAnchor="middle"
-          fill="currentColor"
-          stroke="none"
-          fontSize="8"
-          fontWeight="800"
-        >
-          10
-        </text>
       </>
     ),
     muted: (

@@ -9,6 +9,12 @@ export type Credit = Readonly<{
 
 export const credits = [
   {
+    id: "room-seek-icons", category: "작업실 TV의 10초 이동 버튼", files: ["replay_10", "forward_10"],
+    source: "Google Material Symbols Rounded", sourceUrl: "https://github.com/google/material-design-icons/tree/master/symbols/web",
+    channel: "공식 SVG", received: "2026-12-23", license: "Apache License 2.0", licenseUrl: "/licenses/material-symbols.txt",
+    notice: "라이선스 전문 수록", changes: "원본 경로를 버튼 색상으로 표시", ai: "", check: "SVG 원본과 대조", privateSource: false,
+  },
+  {
     id: "room-art", category: "3D 작업실과 사진첩",
     files: ["public/room/"], source: "작업실 전용 CAD·3D 모델, VitAlGuard 장치 실물 사진 및 팀 시연 영상",
     sourceUrl: "", channel: "포트폴리오 작업실", received: "2026-12-16", license: "작업실 모델 및 프로젝트 자료의 저작권은 각 제작자에게 있습니다.", licenseUrl: "",
