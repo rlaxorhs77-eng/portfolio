@@ -14,6 +14,11 @@
 
 팀 프로젝트 자산은 팀원의 포트폴리오 소개용으로 게시합니다. 별도 허락 없는 재사용과 재배포는 허용하지 않습니다.
 
+## GasPod 단면도 설명
+
+- 밀폐공간 질식 사고 원인 순위는 [밀폐공간 질식재해예방 안전작업 가이드 16쪽](https://jeonnam.cak.or.kr/download.do?uuid=08d223c3-5233-436a-8427-0ddbf304da60.pdf#page=16)의 2016~2025년 유해인자별 발생 건수를 기준으로 했습니다.
+- 황화수소가 낮은 곳에 모일 수 있다는 설명은 [미국 산업안전보건청의 황화수소 자료](https://www.osha.gov/hydrogen-sulfide/)를 참고했습니다.
+
 ## 글꼴과 아이콘
 
 - [Pretendard Variable](https://github.com/orioncactus/pretendard) 1.3.9에서 사용 문자를 추출한 Field Sans입니다. [SIL OFL 1.1](public/licenses/pretendard.txt)이 적용됩니다.

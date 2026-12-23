@@ -1,44 +1,51 @@
 "use client";
 
 import { useContext, useEffect, useRef, useState } from "react";
-import { cutaways, type Part } from "@/content/cutaways";
+import { cutaways, type Callout } from "@/content/cutaways";
 import { DeviceLink } from "./work-showcase";
 import { Icon } from "./icon";
 import { ZoomPhoto } from "./zoom-photo";
 
-function leader({ x, y, side, level }: Part) {
-  // The 100 x 100 image is centred inside the 192 x 100 diagram.
-  const dx = side === "left" ? -1 : 1;
-  const end = side === "left" ? 44.5 : 147.5;
-  const run = Math.min(Math.abs(y - level) * 0.9, Math.abs(x + 46 - end) - 4);
-  return `M ${x + 46} ${y} L ${x + 46 + run * dx} ${level} H ${end}`;
+function branches({ x, y, targets }: Callout) {
+  return targets?.map((p) => `M${x} ${y} ${p.via} L${p.x} ${p.y}`).join(" ") ?? "";
 }
 
-function Pins({ parts }: { parts: Part[] }) {
+function leader(p: Callout) {
+  const { x, y, side, level } = p;
+  const dx = side === "left" ? -1 : 1;
+  const end = side === "left" ? -1.5 : 101.5;
+  const run = Math.min(Math.abs(y - level) * 0.9, Math.abs(x - end) - 4);
+  return `M ${x} ${y} L ${x + run * dx} ${level} H ${end} ${branches(p)}`;
+}
+
+function Pins({ notes }: { notes: Callout[] }) {
   const [chosen, setChosen] = useState(0);
   const [highlight, setHighlight] = useState<number | null>(null);
-  const point = parts[chosen];
-  const choose = (i: number) => setChosen((i + parts.length) % parts.length);
+  const point = notes[chosen];
+  const choose = (i: number) => setChosen((i + notes.length) % notes.length);
   return (
     <>
       <div className="cut-guides" data-highlight={highlight !== null}>
         <svg className="cut-leaders" viewBox="0 0 192 100" aria-hidden="true">
-          {parts.map((p, i) => (
-            <g key={p.name} className={highlight === i ? "lit" : undefined}>
+          {notes.map((p, i) => (
+            <g key={p.name} transform="translate(46 0)" className={highlight === i ? "lit" : undefined}>
               <path d={leader(p)} stroke="white" strokeWidth="3.5" />
               <path d={leader(p)} stroke="currentColor" strokeWidth="1.35" />
-              <circle
-                cx={p.x + 46}
-                cy={p.y}
-                r={highlight === i ? 1.18 : 0.86}
-                fill="currentColor"
-                stroke="white"
-                strokeWidth=".32"
-              />
+              {(p.targets ?? [p]).map((anchor) => (
+                <circle
+                  key={anchor.x}
+                  cx={anchor.x}
+                  cy={anchor.y}
+                  r={highlight === i ? 1.18 : 0.86}
+                  fill="currentColor"
+                  stroke="white"
+                  strokeWidth=".32"
+                />
+              ))}
             </g>
           ))}
         </svg>
-        {parts.map((p, i) => (
+        {notes.map((p, i) => (
           <button
             type="button"
             className={`cut-note ${p.side} ${highlight === i ? "lit" : ""}`}
@@ -56,36 +63,41 @@ function Pins({ parts }: { parts: Part[] }) {
         ))}
       </div>
       <div className="cut-compact">
-        {parts.map((p, i) => (
-          <button
-            className="cut-pin"
-            key={p.name}
-            type="button"
-            aria-label={p.name}
-            aria-pressed={chosen === i}
-            style={{ top: p.y + "%", left: p.x + "%" }}
-            onClick={() => choose(i)}
-          >
-            {i + 1}
-          </button>
-        ))}
-        <svg aria-hidden="true" className="mobile-leader" viewBox="0 0 100 100">
-          <path
-            d={`M${point.x} ${point.y} L${point.side === "left" ? 3 : 97} ${point.y + 5} V96 Q${point.side === "left" ? 3 : 97} 101 ${point.side === "left" ? 9 : 91} 101 H50 V106`}
-          />
-        </svg>
+        <div className="pin-map">
+          {notes.map((p, i) => (
+            <button
+              className="cut-pin"
+              key={p.name}
+              type="button"
+              aria-label={p.name}
+              aria-pressed={chosen === i}
+              style={{ top: p.y + "%", left: p.x + "%" }}
+              onClick={() => choose(i)}
+            >
+              {i + 1}
+            </button>
+          ))}
+          <svg aria-hidden="true" className="mobile-leader" viewBox="0 0 100 100">
+            <path
+              d={`M${point.x} ${point.y} L${point.side === "left" ? 3 : 97} ${point.y + 5} V96 Q${point.side === "left" ? 3 : 97} 101 ${point.side === "left" ? 9 : 91} 101 H50 V106 ${branches(point)}`}
+            />
+            {point.targets?.map(({ x, y }) => (
+              <circle key={x} cx={x} cy={y} r="1.55" fill="#116148" stroke="white" strokeWidth=".5" />
+            ))}
+          </svg>
+        </div>
         <div className="cut-float" aria-live="polite">
           <b>{point.name}</b>
           <span>{point.use}</span>
         </div>
         <div className="pin-navigation">
-          <button type="button" aria-label="이전 부품" onClick={() => choose(chosen - 1)}>
+          <button type="button" aria-label="이전 설명" onClick={() => choose(chosen - 1)}>
             <Icon name="arrow-right" mod="previous" />
           </button>
           <span>
-            부품 {chosen + 1} / {parts.length}
+            설명 {chosen + 1} / {notes.length}
           </span>
-          <button type="button" aria-label="다음 부품" onClick={() => choose(chosen + 1)}>
+          <button type="button" aria-label="다음 설명" onClick={() => choose(chosen + 1)}>
             <Icon name="arrow-right" />
           </button>
         </div>
@@ -163,7 +175,7 @@ export function Cutaway({ device }: { device: keyof typeof cutaways }) {
           {visible && (
             <div className="cut-board">
               <img className="cut-model" src={model.src} alt={model.alt} width="1800" height="1800" />
-              <Pins parts={model.parts} />
+              <Pins key={device} notes={model.notes} />
             </div>
           )}
         </div>
