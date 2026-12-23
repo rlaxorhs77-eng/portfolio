@@ -103,8 +103,7 @@ html:has(dialog[open]) .portfolio-guide {display:none;}
   .work-stage .role-art {height:24svh;}
   .work-stage .object {max-width:27svh;}
   .work-stage[data-current="chatbot"] .object {max-width:24svh;}
-  .work-stage .role-summary {margin-block:8px 12px;}
-  .work-stage .role-link {padding-block:9px;}
+  .work-stage .role-summary {margin-top:8px;}
 }
 @media (max-width:360px) {
   .guide-head .restart {font-size:11px;}

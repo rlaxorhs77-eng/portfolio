@@ -8,7 +8,7 @@ import { RoleObject } from "./role-object";
 const count = roles.length;
 const bound = (value: number) => Math.max(0, Math.min(count - 1, value));
 
-export function WorkLanding({ onOpen }: { onOpen: (index: number, trigger: HTMLElement) => void }) {
+export function WorkLanding() {
   const runway = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const stops = useRef<HTMLDivElement>(null);
@@ -140,19 +140,6 @@ export function WorkLanding({ onOpen }: { onOpen: (index: number, trigger: HTMLE
                   ))}
                 </dl>
               </div>
-              <a
-                className="role-link"
-                href={"#" + role.id}
-                aria-label={role.name + " 사례 보기"}
-                aria-haspopup="dialog"
-                onClick={(event) => {
-                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-                  event.preventDefault();
-                  onOpen(active, event.currentTarget);
-                }}
-              >
-                사례 보기 <Icon name="arrow-right" mod="down" />
-              </a>
             </div>
           </div>
           <nav className="role-controls" aria-label="담당 업무 선택">

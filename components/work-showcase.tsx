@@ -60,7 +60,7 @@ export function WorkShowcase({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <WorkLanding onOpen={open} />
+      <WorkLanding />
       <WorkShelf onOpen={open} />
       <dialog
         ref={dialog}
