@@ -171,6 +171,7 @@
 .shelf-controls button:hover { background: var(--ink); color: white; }
 @media(prefers-reduced-motion: no-preference) {
   .book-stage[data-ready] .book { animation: open-book .78s var(--delay) var(--book-ease) backwards; }
+  .book-stage[data-ready="false"] .book { animation-play-state: paused; }
   @keyframes open-book {
     from { transform: translateY(7%) rotateY(77deg); }
     to { transform: translateZ(0); }

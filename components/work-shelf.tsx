@@ -70,23 +70,37 @@ export function WorkShelf({ onOpen }: ShelfProps) {
       if (!raf) raf = requestAnimationFrame(update);
     }
     turn.current = (step) => settle(destination + step);
+    // Keep the books in the opening pose until the covers are in view.
+    // Short landscape screens may not be tall enough to fit the whole rack.
+    let reveal: IntersectionObserver | undefined;
+    let threshold = 0;
+    function showBooks() {
+      stage.dataset.ready = "true";
+      reveal?.disconnect();
+    }
     function measure() {
       pitch = books[0].offsetWidth * 1.08;
       render();
+      if (stage.dataset.ready === "true") return;
+      const next = Math.min(0.85, (innerHeight * 0.75) / stage.offsetHeight);
+      if (threshold === next) return;
+      threshold = next;
+      reveal?.disconnect();
+      reveal = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.intersectionRatio >= threshold)) showBooks();
+        },
+        { threshold },
+      );
+      reveal.observe(stage);
     }
+    stage.dataset.ready = reduced.matches ? "true" : "false";
     const resize = new ResizeObserver(measure);
     resize.observe(stage);
     compact.addEventListener("change", measure);
+    window.addEventListener("resize", measure);
+    stage.addEventListener("focusin", showBooks, { once: true });
     measure();
-    const reveal = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        stage.dataset.ready = "true";
-        reveal.disconnect();
-      },
-      { threshold: 0.15 },
-    );
-    reveal.observe(stage);
 
     function down(event: PointerEvent) {
       if (!event.isPrimary || event.button !== 0) return;
@@ -155,6 +169,7 @@ export function WorkShelf({ onOpen }: ShelfProps) {
       if (!dragged.current) release(event);
     }
     function wheel(event: WheelEvent) {
+      if (stage.dataset.ready !== "true") return;
       if (event.ctrlKey || drag || (!event.shiftKey && Math.abs(event.deltaX) <= Math.abs(event.deltaY)))
         return;
       const dx = event.deltaX || event.deltaY;
@@ -178,7 +193,9 @@ export function WorkShelf({ onOpen }: ShelfProps) {
       clearTimeout(wheelEnd);
       cancelAnimationFrame(raf);
       resize.disconnect();
-      reveal.disconnect();
+      reveal?.disconnect();
+      window.removeEventListener("resize", measure);
+      stage.removeEventListener("focusin", showBooks);
       compact.removeEventListener("change", measure);
       stage.removeEventListener("pointerdown", down);
       stage.removeEventListener("pointermove", move);
