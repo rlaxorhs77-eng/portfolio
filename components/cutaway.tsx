@@ -166,9 +166,6 @@ export function Cutaway({ device }: { device: keyof typeof cutaways }) {
               <Pins parts={model.parts} />
             </div>
           )}
-          <p className="cut-source">
-            설계 도면과 실물 사진을 바탕으로 재구성한 부품 배치도입니다. 배선은 생략했습니다.
-          </p>
         </div>
         <dialog
           ref={zoomPanel}

@@ -36,9 +36,6 @@
 .cut-guides .lit path:last-of-type { stroke-width: 2.3; }
 .cut-note.lit { border-color:var(--green); box-shadow:0 0 0 1px var(--green),0 4px 12px #152f2312; }
 .cut-note.lit b { color:var(--green); }
-.cut-paper .cut-source {
-  color:#53685e; font-size:12px; text-align:center; line-height:1.5; margin: 10px auto 0; text-wrap:balance;
-}
 .cut-zoom .enlarged { background:#edf3f0; }
 .cut-compact { display:none; }
 .case-panel .cutaway :focus-visible { outline-color: var(--green); }
@@ -74,7 +71,6 @@
   .pin-navigation {position:absolute;top:calc(100% + 92px);width:100%;display:flex;align-items:center;justify-content:center;gap:16px;}
   .pin-navigation span {font-size:14px;font-weight:600;min-width:84px;text-align:center;font-variant-numeric:tabular-nums;}
   .pin-navigation button {width:44px;min-height:44px;padding:0;font-size:17px;}
-  .cut-paper .cut-source {font-size:11px;max-width:30em;}
 }
 @media (max-width:365px) {
   .cut-top h4 {font-size:15px;}
