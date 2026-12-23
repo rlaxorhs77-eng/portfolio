@@ -53,3 +53,16 @@ export function CaseStory(props: Story) {
     </div>
   );
 }
+
+export function CaseResults({ label, rows }: { label: string; rows: [string, string][] }) {
+  return (
+    <ul className="case-results" aria-label={label}>
+      {rows.map(([condition, outcome]) => (
+        <li key={condition}>
+          <span>{condition}</span>
+          <strong>{outcome}</strong>
+        </li>
+      ))}
+    </ul>
+  );
+}

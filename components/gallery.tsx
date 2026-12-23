@@ -232,23 +232,26 @@ export function Gallery({
   );
 }
 
-export function Hardware() {
+export function Hardware({ gasStory, aedStory }: { gasStory: ReactNode; aedStory: ReactNode }) {
   const [unit, setUnit] = useState(0);
   return (
-    <div className="devices">
-      <div className="choices" role="group" aria-label="장치 사진 선택">
+    <div className="wrap case device-case">
+      <div className="choices" role="group" aria-label="장치별 사례와 사진 선택">
         {["GasPod", "AED-alert"].map((name, i) => (
           <button type="button" key={name} aria-pressed={unit === i} onClick={() => setUnit(i)}>
             {name}
           </button>
         ))}
       </div>
-      <Gallery key={unit} variant="device" label={unit ? "AED-alert" : "GasPod"} items={unit ? aed : gas} />
-      <p className="caption" aria-live="polite">
-        {unit
-          ? "제세동기 배터리와 전극 패드 상태를 알립니다. 통신이 끊겨도 해제 신호를 받을 때까지 직전 경보를 유지합니다."
-          : "가스와 온습도를 측정하고 빛과 소리로 알리는 시제품"}
-      </p>
+      {unit ? aedStory : gasStory}
+      <div className="devices">
+        <Gallery key={unit} variant="device" label={unit ? "AED-alert" : "GasPod"} items={unit ? aed : gas} />
+        <p className="caption" aria-live="polite">
+          {unit
+            ? "AED-alert · 제세동기 배터리와 전극 패드 상태를 빛과 소리로 알리는 장치"
+            : "GasPod · 산소, 일산화탄소, 황화수소와 온습도를 측정하는 시제품"}
+        </p>
+      </div>
     </div>
   );
 }
